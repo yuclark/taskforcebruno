@@ -3,8 +3,35 @@
 @custom-variant dark (html.dark &);
 
 @theme {
-  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --tfb-bg: #F7F6F3;
+  --tfb-surface: #FFFFFF;
+  --tfb-surface-subtle: #F1EFEA;
+  --tfb-border: #E5E1D8;
+  --tfb-border-strong: #D4CEC3;
+  --tfb-ink: #18181B;
+  --tfb-ink-muted: #57534E;
+  --tfb-brand: #6B0F1A;
+  --tfb-brand-hover: #520B13;
+  --tfb-brass: #A67C1E;
+}
+
+html.dark {
+  --tfb-bg: #0E0E11;
+  --tfb-surface: #16161B;
+  --tfb-surface-subtle: #1E1E24;
+  --tfb-border: #272730;
+  --tfb-border-strong: #363642;
+  --tfb-ink: #F4F4F5;
+  --tfb-ink-muted: #A1A1AA;
+  --tfb-brand: #991B2E;
+  --tfb-brand-hover: #B02137;
+  --tfb-brass: #DFBE6F;
 }
 
 @layer base {
@@ -12,6 +39,7 @@
     -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
     color-scheme: light;
+    text-rendering: optimizeLegibility;
   }
 
   html.dark {
@@ -20,23 +48,31 @@
 
   body {
     @apply font-sans antialiased m-0 p-0;
-    background-color: #F3EFE9;
-    color: #1E293B;
+    background-color: var(--tfb-bg);
+    color: var(--tfb-ink);
     overflow-x: hidden;
+    caret-color: var(--tfb-brand);
   }
 
-  html.dark body {
-    background-color: #0C0C0E;
-    color: #ECECEF;
+  ::selection {
+    background-color: rgba(107, 15, 26, 0.16);
+    color: #18181B;
   }
 
-  /* Smooth theme transition only during active toggle */
-  html.theme-transition *,
-  html.theme-transition *::before,
-  html.theme-transition *::after {
-    transition-property: background-color, border-color, color, fill, stroke !important;
-    transition-duration: 180ms !important;
-    transition-timing-function: ease-out !important;
+  html.dark ::selection {
+    background-color: rgba(223, 190, 111, 0.24);
+    color: #FAFAFA;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button,
+  a[href] {
+    touch-action: manipulation;
   }
 
   button:not(:disabled),
@@ -49,7 +85,7 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid #5C0612;
+    outline: 2px solid var(--tfb-brand);
     outline-offset: 2px;
   }
 
@@ -58,20 +94,20 @@
   html.dark input:focus-visible,
   html.dark select:focus-visible,
   html.dark textarea:focus-visible {
-    outline-color: #D4AF37;
+    outline-color: var(--tfb-brass);
   }
 
   /* Native dropdown option readability in dark mode */
   html.dark select,
   html.dark option {
-    background-color: #18181B;
+    background-color: #16161B;
     color: #F4F4F5;
   }
 
-  /* Subtle custom scrollbars across desktop browsers */
+  /* Subtle custom scrollbars */
   ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
   }
 
   ::-webkit-scrollbar-track {
@@ -79,12 +115,12 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(92, 6, 18, 0.18);
+    background: rgba(24, 24, 27, 0.16);
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(92, 6, 18, 0.34);
+    background: rgba(24, 24, 27, 0.3);
   }
 
   html.dark ::-webkit-scrollbar-thumb {
@@ -97,117 +133,102 @@
 }
 
 /* ============================================================================
-   Neutral Graphite Dark Mode Surface & Semantic Palette Layer
-   Clean, matte, institutional zinc/charcoal hierarchy (zero purple tint or
-   neon glow) using `:where(...)` so explicit `dark:*` utilities always win.
+   Neutral Obsidian Dark Mode Surface & Semantic Palette Layer
+   Elevation via matte lightness steps + crisp hairline borders (zero neon glow).
+   Uses `:where(...)` so explicit `dark:*` utilities always take precedence.
    ============================================================================ */
 @layer utilities {
-  :root:not(.dark) :where(.tfb-surface-canvas) {
-    background-color: #F3EFE9;
+  .font-editorial {
+    font-family: var(--font-serif);
   }
 
-  /* Primary elevated surfaces (4-tier neutral graphite hierarchy with subtle top hairline) */
+  /* Primary elevated surfaces */
   .dark :where(.bg-white:not(.tfb-keep-light)) {
-    background-color: #17171B;
+    background-color: #16161B;
   }
   .dark :where(.bg-white\/95:not(.tfb-keep-light)) {
-    background-color: rgba(23, 23, 27, 0.96);
+    background-color: rgba(22, 22, 27, 0.96);
   }
   .dark :where(.bg-white\/90:not(.tfb-keep-light)) {
-    background-color: rgba(23, 23, 27, 0.92);
+    background-color: rgba(22, 22, 27, 0.92);
   }
   .dark :where(.bg-white\/80:not(.tfb-keep-light)) {
-    background-color: #1D1D22;
+    background-color: #1B1B21;
   }
   .dark :where(.bg-white\/60:not(.tfb-keep-light)) {
-    background-color: rgba(32, 32, 38, 0.75);
+    background-color: rgba(28, 28, 34, 0.78);
   }
 
-  /* Subtle tactile top specular edge on dark cards */
-  .dark :where(.bg-white.rounded-2xl:not(.tfb-keep-light)),
-  .dark :where(.bg-white.rounded-3xl:not(.tfb-keep-light)) {
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 3px rgba(0, 0, 0, 0.35);
-  }
-
-  /* Elevated modal dialogs float clearly above page cards */
+  /* Floating dialog surfaces rise clearly above page surfaces */
   .dark :where([role="dialog"] > .bg-white:not(.tfb-keep-light)),
   .dark :where([role="dialog"] > form.bg-white:not(.tfb-keep-light)) {
-    background-color: #1C1C22;
-    border-color: #303039;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 28px 64px -12px rgba(0, 0, 0, 0.78);
+    background-color: #1B1B22;
+    border-color: #2E2E38;
+    box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.76);
   }
 
-  /* Secondary / recessed surfaces (inputs, stat tiles, comment trays, table headers) */
-  .dark :where(.bg-slate-50:not(.tfb-keep-light)) {
-    background-color: #111114;
-  }
-  .dark :where(.bg-slate-50\/90:not(.tfb-keep-light)) {
+  /* Secondary / recessed surfaces */
+  .dark :where(.bg-slate-50:not(.tfb-keep-light)),
+  .dark :where(.bg-\[\#F7F6F3\]:not(.tfb-keep-light)),
+  .dark :where(.bg-\[\#F1EFEA\]:not(.tfb-keep-light)) {
     background-color: #121216;
   }
-  .dark :where(.bg-slate-50\/80:not(.tfb-keep-light)) {
-    background-color: #121216;
-  }
-  .dark :where(.bg-slate-50\/70:not(.tfb-keep-light)) {
-    background-color: #121216;
-  }
-  .dark :where(.bg-slate-50\/60:not(.tfb-keep-light)) {
-    background-color: #111114;
-  }
+  .dark :where(.bg-slate-50\/90:not(.tfb-keep-light)),
+  .dark :where(.bg-slate-50\/80:not(.tfb-keep-light)),
+  .dark :where(.bg-slate-50\/70:not(.tfb-keep-light)),
+  .dark :where(.bg-slate-50\/60:not(.tfb-keep-light)),
   .dark :where(.bg-slate-50\/50:not(.tfb-keep-light)) {
     background-color: #121216;
   }
-  .dark :where(.bg-slate-100:not(.tfb-keep-light)) {
-    background-color: #1E1E24;
+  .dark :where(.bg-slate-100:not(.tfb-keep-light)),
+  .dark :where(.bg-stone-100:not(.tfb-keep-light)),
+  .dark :where(.bg-stone-100\/90:not(.tfb-keep-light)) {
+    background-color: #1E1E25;
   }
   .dark :where(.bg-slate-100\/70:not(.tfb-keep-light)) {
-    background-color: rgba(30, 30, 36, 0.85);
+    background-color: rgba(30, 30, 37, 0.85);
   }
-  .dark :where(.bg-slate-200:not(.tfb-keep-light)) {
-    background-color: #282830;
-  }
+  .dark :where(.bg-slate-200:not(.tfb-keep-light)),
   .dark :where(.bg-slate-200\/70:not(.tfb-keep-light)) {
-    background-color: rgba(40, 40, 48, 0.85);
-  }
-  .dark :where(.bg-stone-100\/90:not(.tfb-keep-light)) {
-    background-color: #1E1E24;
+    background-color: #282831;
   }
 
-  /* Neutralize cool-blue slate dark blocks so QR cards & secondary buttons match neutral graphite */
   .dark :where(.bg-slate-900:not(.tfb-keep-light)) {
-    background-color: #1A1A20;
+    background-color: #18181E;
   }
   .dark :where(.bg-slate-800:not(.tfb-keep-light)) {
-    background-color: #24242B;
+    background-color: #22222A;
   }
   .dark :where(.bg-slate-800\/90:not(.tfb-keep-light)),
   .dark :where(.bg-slate-800\/70:not(.tfb-keep-light)),
   .dark :where(.bg-slate-800\/60:not(.tfb-keep-light)),
   .dark :where(.bg-slate-800\/50:not(.tfb-keep-light)) {
-    background-color: rgba(34, 34, 42, 0.82);
+    background-color: rgba(34, 34, 42, 0.84);
   }
   .dark :where(.hover\:bg-slate-800):hover,
   .dark :where(.hover\:bg-slate-700):hover,
   .dark :where(.hover\:bg-black):hover {
-    background-color: #2C2C35;
+    background-color: #2C2C36;
   }
 
-  /* Interactive hover & focus surface transitions */
+  /* Hover & focus surface states */
   .dark :where(.hover\:bg-slate-50):hover,
   .dark :where(.hover\:bg-slate-50\/80):hover,
   .dark :where(.hover\:bg-slate-50\/70):hover,
-  .dark :where(.hover\:bg-slate-50\/50):hover {
-    background-color: #202026;
+  .dark :where(.hover\:bg-slate-50\/50):hover,
+  .dark :where(.hover\:bg-\[\#F1EFEA\]):hover {
+    background-color: #202028;
   }
   .dark :where(.hover\:bg-slate-100):hover,
   .dark :where(.hover\:bg-slate-100\/60):hover {
-    background-color: #282830;
+    background-color: #282831;
   }
   .dark :where(.hover\:bg-slate-200):hover {
-    background-color: #32323B;
+    background-color: #32323D;
   }
   .dark :where(.hover\:bg-white):hover,
   .dark :where(.hover\:bg-white\/60):hover {
-    background-color: #23232A;
+    background-color: #22222A;
   }
   .dark :where(.focus\:bg-white):focus,
   .dark :where(.focus-within\:bg-white):focus-within {
@@ -215,7 +236,8 @@
   }
 
   /* Crisp hairline borders & dividers */
-  .dark :where(.border-slate-100:not(.tfb-keep-light)) {
+  .dark :where(.border-slate-100:not(.tfb-keep-light)),
+  .dark :where(.border-stone-100:not(.tfb-keep-light)) {
     border-color: rgba(255, 255, 255, 0.07);
   }
   .dark :where(.border-slate-200:not(.tfb-keep-light)),
@@ -224,95 +246,106 @@
   .dark :where(.border-slate-200\/70:not(.tfb-keep-light)),
   .dark :where(.border-slate-200\/60:not(.tfb-keep-light)),
   .dark :where(.border-slate-200\/50:not(.tfb-keep-light)),
-  .dark :where(.border-stone-200\/90:not(.tfb-keep-light)) {
-    border-color: #27272F;
+  .dark :where(.border-stone-200:not(.tfb-keep-light)),
+  .dark :where(.border-stone-200\/90:not(.tfb-keep-light)),
+  .dark :where(.border-\[\#E5E1D8\]:not(.tfb-keep-light)) {
+    border-color: #272730;
   }
   .dark :where(.border-slate-300:not(.tfb-keep-light)),
   .dark :where(.border-slate-300\/80:not(.tfb-keep-light)) {
-    border-color: #363640;
+    border-color: #363642;
   }
   .dark :where(.border-slate-700),
   .dark :where(.border-slate-700\/60),
   .dark :where(.border-slate-700\/50),
   .dark :where(.border-slate-800) {
-    border-color: #2D2D36;
+    border-color: #2D2D38;
   }
   .dark :where(.hover\:border-slate-200):hover {
-    border-color: #383844;
+    border-color: #383846;
   }
-  .dark :where(.divide-slate-100 > :not(:last-child)) {
-    border-color: rgba(255, 255, 255, 0.065);
+  .dark :where(.divide-slate-100 > :not(:last-child)),
+  .dark :where(.divide-\[\#E5E1D8\] > :not(:last-child)) {
+    border-color: rgba(255, 255, 255, 0.07);
   }
   .dark :where(.divide-slate-200 > :not(:last-child)) {
-    border-color: #27272F;
+    border-color: #272730;
   }
 
-  /* Tactile form controls in dark mode with warm gold focus ring */
+  /* Form controls in dark mode */
   .dark :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) {
-    border-color: #2C2C35;
+    border-color: #2C2C36;
   }
   .dark :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea):focus {
     border-color: #DFBE6F;
     box-shadow: 0 0 0 3px rgba(223, 190, 111, 0.16);
   }
 
-  /* Neutral high-legibility typography */
+  /* High-legibility neutral typography */
   .dark :where(.text-slate-950:not(.tfb-keep-light)),
-  .dark :where(.text-slate-900:not(.tfb-keep-light)) {
-    color: #F4F4F6;
+  .dark :where(.text-slate-900:not(.tfb-keep-light)),
+  .dark :where(.text-zinc-900:not(.tfb-keep-light)) {
+    color: #F4F4F5;
   }
-  .dark :where(.text-slate-800:not(.tfb-keep-light)) {
-    color: #E4E4E9;
+  .dark :where(.text-slate-800:not(.tfb-keep-light)),
+  .dark :where(.text-zinc-800:not(.tfb-keep-light)) {
+    color: #E4E4E7;
   }
-  .dark :where(.text-slate-700:not(.tfb-keep-light)) {
-    color: #D4D4DC;
+  .dark :where(.text-slate-700:not(.tfb-keep-light)),
+  .dark :where(.text-zinc-700:not(.tfb-keep-light)) {
+    color: #D4D4D8;
   }
-  .dark :where(.text-slate-600:not(.tfb-keep-light)) {
-    color: #A8A8B3;
+  .dark :where(.text-slate-600:not(.tfb-keep-light)),
+  .dark :where(.text-zinc-600:not(.tfb-keep-light)),
+  .dark :where(.text-stone-600:not(.tfb-keep-light)) {
+    color: #A1A1AA;
   }
-  .dark :where(.text-slate-500:not(.tfb-keep-light)) {
-    color: #9E9EA9;
+  .dark :where(.text-slate-500:not(.tfb-keep-light)),
+  .dark :where(.text-zinc-500:not(.tfb-keep-light)),
+  .dark :where(.text-stone-500:not(.tfb-keep-light)) {
+    color: #9A9AA6;
   }
-  .dark :where(.text-slate-400:not(.tfb-keep-light)) {
-    color: #9696A2;
+  .dark :where(.text-slate-400:not(.tfb-keep-light)),
+  .dark :where(.text-zinc-400:not(.tfb-keep-light)) {
+    color: #8E8E9B;
   }
   .dark :where(.text-slate-300:not(.tfb-keep-light)) {
     color: #52525C;
   }
-  .dark :where(.placeholder-slate-400)::placeholder {
-    color: #7D7D88;
+  .dark :where(.placeholder-slate-400)::placeholder,
+  .dark :where(.placeholder-zinc-400)::placeholder {
+    color: #71717A;
   }
   .dark :where(.hover\:text-slate-900):hover,
   .dark :where(.hover\:text-slate-800):hover,
   .dark :where(.hover\:text-slate-700):hover,
-  .dark :where(.hover\:text-slate-600):hover {
-    color: #FAFAFC;
+  .dark :where(.hover\:text-slate-600):hover,
+  .dark :where(.hover\:text-zinc-900):hover {
+    color: #FAFAFA;
   }
 
-  /* Lifted Brand Crimson CTAs & restrained warm gold accents on dark surfaces */
+  /* Lifted Brand Crimson CTAs & warm brass accents on dark surfaces */
   .dark :where(button.bg-\[\#5C0612\]:not(.tfb-keep-light)),
-  .dark :where(a.bg-\[\#5C0612\]:not(.tfb-keep-light)) {
-    background-color: #881527;
-    border-color: rgba(255, 255, 255, 0.12);
-    border-bottom-width: 1px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 6px rgba(0, 0, 0, 0.4);
+  .dark :where(a.bg-\[\#5C0612\]:not(.tfb-keep-light)),
+  .dark :where(button.bg-\[\#6B0F1A\]:not(.tfb-keep-light)),
+  .dark :where(a.bg-\[\#6B0F1A\]:not(.tfb-keep-light)) {
+    background-color: #991B2E;
+    border-color: rgba(255, 255, 255, 0.1);
   }
   .dark :where(button.bg-\[\#5C0612\]:not(.tfb-keep-light)):hover:not(:disabled),
-  .dark :where(a.bg-\[\#5C0612\]:not(.tfb-keep-light)):hover {
-    background-color: #9E1B30;
+  .dark :where(a.bg-\[\#5C0612\]:not(.tfb-keep-light)):hover,
+  .dark :where(button.bg-\[\#6B0F1A\]:not(.tfb-keep-light)):hover:not(:disabled),
+  .dark :where(a.bg-\[\#6B0F1A\]:not(.tfb-keep-light)):hover {
+    background-color: #B02137;
   }
   .dark :where(button.from-\[\#5C0612\]:not(.tfb-keep-light)) {
-    --tw-gradient-from: #881527;
-    --tw-gradient-to: #A11D33;
-    border-bottom-width: 1px;
-    border-color: rgba(255, 255, 255, 0.12);
-  }
-  .dark :where(button.from-\[\#5C0612\]:not(.tfb-keep-light)):hover:not(:disabled) {
-    --tw-gradient-from: #9E1B30;
-    --tw-gradient-to: #B5243C;
+    --tw-gradient-from: #991B2E;
+    --tw-gradient-to: #B02137;
+    border-color: rgba(255, 255, 255, 0.1);
   }
 
-  .dark :where(.text-\[\#5C0612\]:not(.tfb-keep-light):not(.bg-\[\#D4AF37\])) {
+  .dark :where(.text-\[\#5C0612\]:not(.tfb-keep-light):not(.bg-\[\#D4AF37\])),
+  .dark :where(.text-\[\#6B0F1A\]:not(.tfb-keep-light):not(.bg-\[\#D4AF37\])) {
     color: #DFBE6F;
   }
   .dark :where(.bg-\[\#D4AF37\]) {
@@ -321,35 +354,43 @@
   .dark :where(.bg-\[\#D4AF37\] .text-\[\#5C0612\]) {
     color: #2A050A;
   }
-  .dark :where(.hover\:text-\[\#5C0612\]):hover {
+  .dark :where(.hover\:text-\[\#5C0612\]):hover,
+  .dark :where(.hover\:text-\[\#6B0F1A\]):hover {
     color: #F0D68D;
   }
-  .dark :where(.bg-\[\#5C0612\]\/10) {
-    background-color: rgba(223, 190, 111, 0.1);
+  .dark :where(.bg-\[\#5C0612\]\/10),
+  .dark :where(.bg-\[\#6B0F1A\]\/10) {
+    background-color: rgba(223, 190, 111, 0.12);
   }
-  .dark :where(.bg-\[\#5C0612\]\/5) {
-    background-color: #1A1A20;
+  .dark :where(.bg-\[\#5C0612\]\/5),
+  .dark :where(.bg-\[\#6B0F1A\]\/5) {
+    background-color: #1A1A22;
   }
   .dark :where(.border-\[\#5C0612\]),
   .dark :where(.border-\[\#5C0612\]\/30),
   .dark :where(.border-\[\#5C0612\]\/25),
   .dark :where(.border-\[\#5C0612\]\/20),
-  .dark :where(.border-\[\#5C0612\]\/15) {
+  .dark :where(.border-\[\#5C0612\]\/15),
+  .dark :where(.border-\[\#6B0F1A\]),
+  .dark :where(.border-\[\#6B0F1A\]\/25) {
     border-color: rgba(223, 190, 111, 0.34);
   }
-  .dark :where(.hover\:border-\[\#5C0612\]\/40):hover {
+  .dark :where(.hover\:border-\[\#5C0612\]\/40):hover,
+  .dark :where(.hover\:border-\[\#6B0F1A\]\/40):hover {
     border-color: rgba(223, 190, 111, 0.55);
   }
-  .dark :where(.focus\:border-\[\#5C0612\]):focus {
+  .dark :where(.focus\:border-\[\#5C0612\]):focus,
+  .dark :where(.focus\:border-\[\#6B0F1A\]):focus {
     border-color: #DFBE6F;
   }
   .dark :where(.focus\:ring-\[\#5C0612\]\/15):focus,
   .dark :where(.focus\:ring-\[\#5C0612\]\/20):focus,
-  .dark :where(.focus\:ring-\[\#5C0612\]\/25):focus {
+  .dark :where(.focus\:ring-\[\#5C0612\]\/25):focus,
+  .dark :where(.focus\:ring-\[\#6B0F1A\]\/20):focus {
     --tw-ring-color: rgba(223, 190, 111, 0.25);
   }
 
-  /* Restrained, low-glare semantic surfaces (Rose, Amber, Emerald, Blue, Indigo, Purple, Orange, Cyan) */
+  /* Restrained semantic status surfaces */
   .dark :where(.bg-rose-50),
   .dark :where(.bg-rose-50\/80),
   .dark :where(.bg-rose-50\/70),
@@ -565,7 +606,7 @@
 @keyframes tfbScaleUp {
   from {
     opacity: 0;
-    transform: translateY(6px) scale(0.985);
+    transform: translateY(4px) scale(0.99);
   }
   to {
     opacity: 1;
@@ -583,11 +624,11 @@
 }
 
 .animate-fade-in {
-  animation: tfbFadeIn 0.2s ease-out both;
+  animation: tfbFadeIn 0.16s ease-out both;
 }
 
 .animate-scale-up {
-  animation: tfbScaleUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: tfbScaleUp 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-scanline {
@@ -597,11 +638,6 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
-  }
-  html.theme-transition *,
-  html.theme-transition *::before,
-  html.theme-transition *::after {
-    transition-duration: 0.01ms !important;
   }
   .animate-fade-in,
   .animate-scale-up,

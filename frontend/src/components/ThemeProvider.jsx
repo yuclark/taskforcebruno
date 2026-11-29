@@ -44,17 +44,12 @@ export default function ThemeProvider({ children }) {
 
   const setTheme = useCallback((nextTheme) => {
     if (!VALID_THEMES.has(nextTheme)) return;
-    const root = document.documentElement;
-    root.classList.add('theme-transition');
     setThemeState(nextTheme);
     try {
       localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
     } catch {
       // Ignore storage quota errors
     }
-    window.setTimeout(() => {
-      root.classList.remove('theme-transition');
-    }, 260);
   }, []);
 
   const toggleTheme = useCallback(() => {

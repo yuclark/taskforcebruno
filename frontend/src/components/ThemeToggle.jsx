@@ -4,8 +4,8 @@ import { useTheme } from '../lib/theme';
 /**
  * Reusable Theme Toggle for Desktop, Mobile, Sidebar, Auth, and Public Passport views.
  * - variant="compact": One-tap Light/Dark button for headers & floating corners
- * - variant="sidebar": 3-way Light / Dark / Auto segmented control styled for the maroon sidebar
- * - variant="on-maroon": Compact toggle styled for dark maroon headers (e.g. Public Passport, Mobile Auth bar)
+ * - variant="sidebar": 3-way Light / Dark / Auto segmented control for the sidebar footer
+ * - variant="on-maroon": Compact toggle styled for dark maroon headers
  */
 export default function ThemeToggle({ variant = 'compact', className = '' }) {
   const { theme, isDark, setTheme, toggleTheme } = useTheme();
@@ -20,7 +20,7 @@ export default function ThemeToggle({ variant = 'compact', className = '' }) {
       <div
         role="group"
         aria-label="Appearance theme"
-        className={`grid grid-cols-3 gap-1 p-1 rounded-xl bg-black/25 dark:bg-white/[0.04] border border-white/10 dark:border-white/[0.08] ${className}`}
+        className={`grid grid-cols-3 gap-0.5 p-0.5 rounded-lg bg-black/20 dark:bg-white/[0.04] border border-white/10 dark:border-white/[0.08] ${className}`}
       >
         {options.map(({ key, label, Icon }) => {
           const active = theme === key;
@@ -31,13 +31,13 @@ export default function ThemeToggle({ variant = 'compact', className = '' }) {
               onClick={() => setTheme(key)}
               aria-pressed={active}
               title={`Switch to ${label} theme`}
-              className={`flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold transition-all ${
+              className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-md text-xs font-medium transition-colors ${
                 active
-                  ? 'bg-[#D4AF37] text-[#3B030B] dark:bg-white/[0.14] dark:text-white shadow-xs'
-                  : 'text-stone-300/85 dark:text-zinc-400 hover:text-white hover:bg-white/10 dark:hover:bg-white/[0.06]'
+                  ? 'bg-white/18 text-white dark:bg-white/[0.14] dark:text-white'
+                  : 'text-white/65 dark:text-zinc-400 hover:text-white hover:bg-white/[0.07]'
               }`}
             >
-              <Icon className="w-3.5 h-3.5 shrink-0" />
+              <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{label}</span>
             </button>
           );
@@ -53,10 +53,14 @@ export default function ThemeToggle({ variant = 'compact', className = '' }) {
         onClick={toggleTheme}
         aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
         title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-        className={`inline-flex items-center justify-center gap-1.5 p-2 sm:px-2.5 sm:py-1.5 rounded-xl bg-white/12 hover:bg-white/22 border border-white/15 text-[#D4AF37] text-xs font-semibold transition-colors shrink-0 ${className}`}
+        className={`inline-flex items-center justify-center gap-1.5 min-w-9 h-9 px-2.5 rounded-lg bg-white/10 hover:bg-white/18 border border-white/15 text-white/90 text-xs font-medium transition-colors shrink-0 ${className}`}
       >
-        {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-        <span className="hidden sm:inline text-white/95">{isDark ? 'Light' : 'Dark'}</span>
+        {isDark ? (
+          <Sun className="w-4 h-4 text-[#DFBE6F]" aria-hidden="true" />
+        ) : (
+          <Moon className="w-4 h-4 text-white/85" aria-hidden="true" />
+        )}
+        <span className="hidden sm:inline">{isDark ? 'Light' : 'Dark'}</span>
       </button>
     );
   }
@@ -67,12 +71,12 @@ export default function ThemeToggle({ variant = 'compact', className = '' }) {
       onClick={toggleTheme}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className={`inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all shrink-0 bg-stone-100/90 hover:bg-stone-200/80 border-stone-200/90 text-slate-700 dark:bg-[#1E1E22] dark:hover:bg-[#27272C] dark:border-[#2E2E34] dark:text-zinc-200 ${className}`}
+      className={`inline-flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-lg border text-xs font-medium transition-colors shrink-0 bg-white hover:bg-[#F1EFEA] border-[#E5E1D8] text-zinc-700 dark:bg-[#1B1B21] dark:hover:bg-[#23232B] dark:border-[#2C2C36] dark:text-zinc-200 ${className}`}
     >
       {isDark ? (
-        <Sun className="w-3.5 h-3.5 text-[#DFBE6F] shrink-0" />
+        <Sun className="w-3.5 h-3.5 text-[#DFBE6F] shrink-0" aria-hidden="true" />
       ) : (
-        <Moon className="w-3.5 h-3.5 text-[#5C0612] shrink-0" />
+        <Moon className="w-3.5 h-3.5 text-[#6B0F1A] shrink-0" aria-hidden="true" />
       )}
       <span className="hidden sm:inline">{isDark ? 'Light' : 'Dark'}</span>
     </button>
