@@ -84,7 +84,7 @@ export default function UserGuideModal({ isOpen, onClose }) {
         className="bg-white rounded-2xl sm:rounded-3xl max-w-lg w-full max-h-[90dvh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-scale-up text-xs text-slate-700"
       >
         {/* Header */}
-        <div className="bg-[#5C0612] text-white p-4 sm:p-5 flex items-center justify-between border-b-4 border-[#D4AF37] shrink-0">
+        <div className="bg-[#5C0612] dark:bg-[#1B1416] text-white p-4 sm:p-5 flex items-center justify-between border-b-4 border-[#D4AF37] dark:border-b dark:border-zinc-800 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <img
               src="/logo.png"

@@ -116,7 +116,7 @@ export default function PublicPetPassport({ petId, isLoggedIn = false, onClose, 
         className="bg-white rounded-2xl sm:rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 flex flex-col overflow-hidden text-slate-800 text-left animate-scale-up"
       >
         {/* Pinned Institutional Top Header */}
-        <div className="bg-[#5C0612] text-white p-4 sm:p-5 flex items-center justify-between gap-2 border-b-4 border-[#D4AF37] shrink-0">
+        <div className="bg-[#5C0612] dark:bg-[#1B1416] text-white p-4 sm:p-5 flex items-center justify-between gap-2 border-b-4 border-[#D4AF37] dark:border-b dark:border-zinc-800 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <img
               src="/logo.png"
@@ -362,7 +362,7 @@ export default function PublicPetPassport({ petId, isLoggedIn = false, onClose, 
 
                 {/* Sign-In Invitation (only when logged out) */}
                 {!isLoggedIn && onGoLogin && (
-                  <div className="p-4 bg-slate-900 text-white rounded-2xl space-y-2.5 text-center">
+                  <div className="p-4 bg-slate-900 dark:bg-[#121216] dark:border dark:border-[#2A2A32] text-white rounded-2xl space-y-2.5 text-center">
                     <span className="text-[10px] uppercase tracking-widest text-[#D4AF37] block font-bold">
                       CIT-U Community Portal
                     </span>

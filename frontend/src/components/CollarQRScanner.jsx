@@ -233,7 +233,7 @@ export default function CollarQRScanner({ onScanSuccess, onClose }) {
         className="bg-white rounded-2xl sm:rounded-3xl max-w-md w-full max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl border border-slate-200 animate-scale-up"
       >
         {/* Header */}
-        <div className="bg-[#5C0612] text-white px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between border-b-4 border-[#D4AF37] shrink-0">
+        <div className="bg-[#5C0612] dark:bg-[#1B1416] text-white px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between border-b-4 border-[#D4AF37] dark:border-b dark:border-zinc-800 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-8 h-8 rounded-xl bg-white/10 border border-[#D4AF37]/50 flex items-center justify-center text-[#D4AF37] shrink-0">
               <QrCode className="w-4 h-4" />
