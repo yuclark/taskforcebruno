@@ -113,48 +113,41 @@ export default function PublicPetPassport({ petId, isLoggedIn = false, onClose, 
       <div
         onClick={(e) => e.stopPropagation()}
         style={{ maxHeight: 'calc(100dvh - 1.5rem)' }}
-        className="bg-white rounded-2xl sm:rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 flex flex-col overflow-hidden text-slate-800 text-left animate-scale-up"
+        className="bg-white dark:bg-[#16161B] rounded-xl max-w-lg w-full shadow-2xl border border-[#E5E1D8] dark:border-[#2C2C36] flex flex-col overflow-hidden text-zinc-900 dark:text-zinc-100 text-left animate-scale-up"
       >
-        {/* Pinned Institutional Top Header */}
-        <div className="bg-[#5C0612] dark:bg-[#1B1416] text-white p-4 sm:p-5 flex items-center justify-between gap-2 border-b-4 border-[#D4AF37] dark:border-b dark:border-zinc-800 shrink-0">
-          <div className="flex items-center gap-3 min-w-0">
+        {/* Pinned Institutional Top Header — Clean & Uncluttered on 375px */}
+        <div className="bg-[#580B15] dark:bg-[#141113] text-white px-4 py-3.5 flex items-center justify-between gap-2 border-b border-white/10 dark:border-[#24242C] shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
             <img
               src="/logo.png"
-              alt="Wildcat Welfare Portal Logo"
-              className="w-10 h-10 sm:w-11 sm:h-11 object-contain drop-shadow-md shrink-0 select-none"
+              alt="Wildcat Welfare Portal crest"
+              width={36}
+              height={36}
+              className="w-9 h-9 object-contain shrink-0 select-none"
             />
             <div className="min-w-0">
-              <span className="text-[10px] font-semibold uppercase tracking-widest text-[#D4AF37] block truncate">
-                Task Force Bruno &bull; CIT-U
-              </span>
-              <h2 id="public-passport-title" className="text-sm sm:text-base font-bold tracking-tight leading-tight truncate">
+              <p className="text-[11px] text-[#E5C97B] font-medium leading-tight">
+                Task Force Bruno · CIT-U
+              </p>
+              <h2
+                id="public-passport-title"
+                className="text-sm font-semibold tracking-tight leading-snug text-white"
+              >
                 Official Campus Animal Passport
               </h2>
             </div>
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
-            {pet && (
-              <button
-                type="button"
-                onClick={handleSharePassport}
-                aria-label="Share passport link"
-                title={copiedLink ? 'Passport link copied!' : 'Copy / Share passport link'}
-                className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] font-semibold transition-colors shrink-0"
-              >
-                {copiedLink ? <Check className="w-4 h-4 text-emerald-300" /> : <Share2 className="w-4 h-4" />}
-                <span className="hidden sm:inline">{copiedLink ? 'Copied' : 'Share'}</span>
-              </button>
-            )}
             <ThemeToggle variant="on-maroon" />
             {onClose && (
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close passport"
-                className="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition-colors shrink-0"
+                className="w-9 h-9 inline-flex items-center justify-center rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors shrink-0"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" aria-hidden="true" />
               </button>
             )}
           </div>
@@ -240,37 +233,39 @@ export default function PublicPetPassport({ petId, isLoggedIn = false, onClose, 
                 )}
 
                 {/* Profile Header */}
-                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 pb-4 border-b border-slate-100 text-center sm:text-left">
-                  <div className="w-24 h-24 rounded-2xl overflow-hidden border-2 border-slate-200 shadow-sm shrink-0 bg-slate-100">
+                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 pb-4 border-b border-[#E5E1D8] dark:border-[#272730] text-center sm:text-left">
+                  <div className="w-20 h-20 sm:w-22 sm:h-22 rounded-xl overflow-hidden border border-[#E5E1D8] dark:border-[#2C2C36] shrink-0 bg-[#F1EFEA] dark:bg-[#1E1E25]">
                     {portraitUrl ? (
                       <img src={portraitUrl} alt={pet.name} className="w-full h-full object-cover" />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-slate-400 text-xs font-semibold">
+                      <div className="w-full h-full flex items-center justify-center text-zinc-400 text-xs font-medium">
                         No Photo
                       </div>
                     )}
                   </div>
 
                   <div className="space-y-1.5 flex-1 min-w-0">
-                    <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                      <h3 className="text-xl font-extrabold text-slate-900 tracking-tight">{pet.name}</h3>
-                      <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
+                    <div className="flex flex-wrap items-baseline justify-center sm:justify-start gap-2">
+                      <h3 className="font-editorial text-2xl font-semibold text-zinc-900 dark:text-zinc-100 tracking-tight">
+                        {pet.name}
+                      </h3>
+                      <span className="font-mono text-xs font-medium px-2 py-0.5 rounded-md bg-[#F1EFEA] dark:bg-[#1E1E25] text-zinc-700 dark:text-zinc-300 border border-[#E5E1D8] dark:border-[#2C2C36]">
                         {pet.pet_id}
                       </span>
                     </div>
 
-                    <p className="text-xs text-slate-500 font-medium">
-                      {pet.species} &bull; {pet.breed || 'Domestic Companion'} &bull; {pet.gender || 'Unknown'}
+                    <p className="text-xs text-zinc-500 font-medium">
+                      {pet.species} · {pet.breed || 'Domestic Companion'} · {pet.gender || 'Unknown'}
                     </p>
 
                     <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 pt-1">
                       <span
-                        className={`px-2.5 py-0.5 rounded-lg text-[11px] font-semibold border ${
+                        className={`px-2 py-0.5 rounded-md text-[11px] font-medium border ${
                           pet.pet_type === 'Campus Pet'
-                            ? 'bg-amber-50 text-amber-900 border-amber-200'
+                            ? 'bg-[#6B0F1A]/8 text-[#6B0F1A] border-[#6B0F1A]/20'
                             : (pet.pet_type || '').toLowerCase().includes('stray')
-                            ? 'bg-orange-50 text-orange-900 border-orange-200'
-                            : 'bg-indigo-50 text-indigo-900 border-indigo-200'
+                            ? 'bg-stone-100 text-stone-700 border-stone-200'
+                            : 'bg-amber-50 text-amber-800 border-amber-200'
                         }`}
                       >
                         {pet.pet_type === 'Campus Pet'
@@ -281,7 +276,7 @@ export default function PublicPetPassport({ petId, isLoggedIn = false, onClose, 
                       </span>
 
                       <span
-                        className={`px-2.5 py-0.5 rounded-lg text-[11px] font-semibold border ${getVaccinationBadgeStyles(
+                        className={`px-2 py-0.5 rounded-md text-[11px] font-medium border ${getVaccinationBadgeStyles(
                           pet.vaccination_status
                         )}`}
                       >
@@ -291,7 +286,7 @@ export default function PublicPetPassport({ petId, isLoggedIn = false, onClose, 
                       </span>
 
                       {pet.spayed_neutered && (
-                        <span className="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-purple-50 text-purple-800 border border-purple-200">
+                        <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-zinc-100 dark:bg-[#24242C] text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-[#32323D]">
                           TNR Sterilized
                         </span>
                       )}
@@ -299,82 +294,88 @@ export default function PublicPetPassport({ petId, isLoggedIn = false, onClose, 
                   </div>
                 </div>
 
-                {/* Vitals & Territory */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
+                {/* Vitals & Territory — Flat Clean Definition Grid */}
+                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3.5 text-xs">
                   <div>
-                    <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider block">
-                      Usual Campus Area
-                    </span>
-                    <span className="font-semibold text-slate-900 mt-0.5 block">
+                    <dt className="text-[11px] font-medium text-zinc-500">Usual Campus Area</dt>
+                    <dd className="font-semibold text-zinc-900 dark:text-zinc-100 mt-0.5">
                       {pet.found_near || 'CIT-U Campus Grounds'}
-                    </span>
+                    </dd>
                   </div>
-                  <div className="pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200/70">
-                    <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider block">
-                      Feeding Station
-                    </span>
-                    <span className="font-semibold text-slate-900 mt-0.5 block">
+                  <div>
+                    <dt className="text-[11px] font-medium text-zinc-500">Feeding Station</dt>
+                    <dd className="font-semibold text-zinc-900 dark:text-zinc-100 mt-0.5">
                       {pet.feeding_area || 'Scheduled Campus Feeding Station'}
-                    </span>
+                    </dd>
                   </div>
-                  <div className="sm:col-span-2 pt-2.5 border-t border-slate-200/70">
-                    <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider block mb-1">
-                      Temperament &amp; Interaction Tips
-                    </span>
-                    <p className="text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200/80 leading-relaxed">
+                  <div className="sm:col-span-2 pt-3 border-t border-[#ECE8E1] dark:border-[#24242C]">
+                    <dt className="text-[11px] font-medium text-zinc-500 mb-1">
+                      Temperament &amp; Interaction Notes
+                    </dt>
+                    <dd className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">
                       {pet.behavior_notes ||
                         'Friendly campus companion. Please do not feed harmful table scraps.'}
-                    </p>
+                    </dd>
                   </div>
-                  <div className="sm:col-span-2 pt-2.5 border-t border-slate-200/70">
-                    <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider block mb-1">
-                      Physical Description
-                    </span>
-                    <p className="text-xs text-slate-600 leading-relaxed">
+                  <div className="sm:col-span-2 pt-3 border-t border-[#ECE8E1] dark:border-[#24242C]">
+                    <dt className="text-[11px] font-medium text-zinc-500 mb-1">Physical Description</dt>
+                    <dd className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
                       {pet.description ||
                         pet.about_text ||
                         'Registered companion cared for under CIT-U Task Force Bruno.'}
-                    </p>
+                    </dd>
                   </div>
-                </div>
+                </dl>
 
-                {/* Emergency Hotline */}
-                <div className="p-4 bg-amber-50/80 border border-amber-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-                  <div className="space-y-0.5">
-                    <span className="text-[10px] font-bold text-amber-900 uppercase tracking-wider block">
+                {/* Emergency Hotline & Share Bar */}
+                <div className="p-4 bg-[#FAF9F6] dark:bg-[#121216] border border-[#E5E1D8] dark:border-[#272730] rounded-xl space-y-3 text-xs">
+                  <div>
+                    <p className="font-semibold text-zinc-900 dark:text-zinc-100">
                       Campus Security &amp; Pet Care Hotline
-                    </span>
-                    <p className="text-xs text-slate-700 leading-relaxed">
-                      If this animal is injured, lost outside campus, or in distress, call MDC immediately:
                     </p>
-                    <span className="font-mono font-bold text-slate-900 text-xs block pt-0.5">
-                      (032) 261-7741 / loc. 144
-                    </span>
+                    <p className="text-zinc-600 dark:text-zinc-400 mt-0.5 leading-relaxed">
+                      If this animal is injured, lost outside campus, or in distress, call MDC immediately:{' '}
+                      <span className="font-mono font-semibold text-zinc-900 dark:text-zinc-100">
+                        (032) 261-7741 / loc. 144
+                      </span>
+                    </p>
                   </div>
-                  <a
-                    href="tel:0322617741"
-                    className="inline-flex items-center justify-center gap-1.5 w-full sm:w-auto px-4 py-2.5 bg-[#5C0612] hover:bg-[#42040B] text-white font-semibold rounded-xl text-xs shrink-0 shadow-sm transition-colors"
-                  >
-                    <PhoneCall className="w-3.5 h-3.5 text-[#D4AF37]" />
-                    <span>Call Office</span>
-                  </a>
+                  <div className="flex flex-wrap gap-2">
+                    <a
+                      href="tel:0322617741"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-4 bg-[#6B0F1A] hover:bg-[#520B13] text-white font-semibold rounded-lg text-xs transition-colors"
+                    >
+                      <PhoneCall className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Call MDC Office</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleSharePassport}
+                      aria-label="Share passport link"
+                      className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-lg border border-[#D4CEC3] dark:border-[#363642] bg-white dark:bg-[#1B1B21] hover:bg-[#F1EFEA] dark:hover:bg-[#23232B] text-zinc-800 dark:text-zinc-200 text-xs font-medium transition-colors"
+                    >
+                      {copiedLink ? (
+                        <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
+                      ) : (
+                        <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      )}
+                      <span>{copiedLink ? 'Copied' : 'Share'}</span>
+                    </button>
+                  </div>
                 </div>
 
                 {/* Sign-In Invitation (only when logged out) */}
                 {!isLoggedIn && onGoLogin && (
-                  <div className="p-4 bg-slate-900 dark:bg-[#121216] dark:border dark:border-[#2A2A32] text-white rounded-2xl space-y-2.5 text-center">
-                    <span className="text-[10px] uppercase tracking-widest text-[#D4AF37] block font-bold">
-                      CIT-U Community Portal
-                    </span>
-                    <p className="text-xs text-slate-300 leading-relaxed max-w-sm mx-auto">
-                      Sign in with your <strong className="text-white">@cit.edu</strong> account to report sightings, apply for adoption, or join campus discussions.
+                  <div className="pt-2 border-t border-[#E5E1D8] dark:border-[#272730] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+                    <p className="text-zinc-600 dark:text-zinc-400">
+                      Sign in with your <strong className="text-zinc-900 dark:text-zinc-200">@cit.edu</strong> account to report sightings or apply for adoption.
                     </p>
                     <button
                       type="button"
                       onClick={onGoLogin}
-                      className="mt-1 w-full py-2.5 bg-[#D4AF37] hover:bg-[#c49f2e] text-[#5C0612] font-bold rounded-xl text-xs transition-colors shadow-md"
+                      className="h-9 px-4 bg-[#F1EFEA] dark:bg-[#1E1E25] hover:bg-[#E5E1D8] dark:hover:bg-[#272730] text-zinc-900 dark:text-zinc-100 border border-[#D4CEC3] dark:border-[#363642] font-semibold rounded-lg text-xs transition-colors shrink-0"
                     >
-                      Sign In with CIT-U Account
+                      Sign In
                     </button>
                   </div>
                 )}

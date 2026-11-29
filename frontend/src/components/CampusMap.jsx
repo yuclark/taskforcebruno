@@ -7,7 +7,6 @@ import {
   RotateCw,
   ShieldCheck,
   Siren,
-  Sparkles,
 } from 'lucide-react';
 import { apiGet } from '../lib/api';
 import { useTheme } from '../lib/theme';
@@ -150,46 +149,35 @@ export default function CampusMap({
 
   return (
     <div className={isCompact ? 'space-y-3' : 'w-full max-w-7xl mx-auto space-y-5 pb-8 animate-fade-in'}>
-      {/* Explorer Header */}
+      {/* Compact Explorer Summary Bar (no duplicate banner card) */}
       {!isCompact && (
-        <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="text-left">
-            <div className="flex items-center gap-2 mb-1">
-              <MapPin className="w-4 h-4 text-[#5C0612]" />
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#5C0612]">
-                CIT-U Interactive Campus Locator
-              </span>
-            </div>
-            <h2 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
-              Campus Animal &amp; Sighting Map
-            </h2>
-            <p className="text-xs text-slate-500 mt-0.5 max-w-2xl">
-              Tap any CIT-U building to see resident companions, verified sightings, and active emergency rescue alerts.
-            </p>
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+            Select any CIT-U building to inspect resident companions, sightings, and active alerts.
+          </p>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">
-              <PawPrint className="w-3.5 h-3.5 text-[#5C0612]" />
+          <div className="flex flex-wrap items-center gap-2 tabular-nums">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] text-xs font-medium text-zinc-700 dark:text-zinc-200">
+              <PawPrint className="w-3.5 h-3.5 text-[#6B0F1A] dark:text-[#DFBE6F]" aria-hidden="true" />
               <span>{totalActivePets} Pets</span>
-            </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900">
-              <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] text-xs font-medium text-zinc-700 dark:text-zinc-200">
+              <AlertTriangle className="w-3.5 h-3.5 text-amber-600" aria-hidden="true" />
               <span>{totalActiveSightings} Sightings</span>
-            </div>
+            </span>
             {totalUrgent > 0 && (
-              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700">
-                <Siren className="w-3.5 h-3.5 text-rose-600" />
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-500/12 border border-rose-200 dark:border-rose-500/25 text-xs font-semibold text-rose-700 dark:text-rose-300">
+                <Siren className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{totalUrgent} Urgent</span>
-              </div>
+              </span>
             )}
             <button
               type="button"
               onClick={() => fetchMapData()}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 transition-colors"
+              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-white dark:bg-[#16161B] hover:bg-[#F1EFEA] dark:hover:bg-[#1E1E25] border border-[#E5E1D8] dark:border-[#272730] text-xs font-medium text-zinc-700 dark:text-zinc-200 transition-colors"
             >
-              <RotateCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+              <RotateCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
               <span>Refresh</span>
             </button>
           </div>
@@ -214,10 +202,10 @@ export default function CampusMap({
         <div
           className={`${
             isCompact ? 'w-full' : 'lg:col-span-8'
-          } bg-white border border-slate-200 rounded-2xl sm:rounded-3xl overflow-hidden shadow-xs`}
+          } bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl overflow-hidden`}
         >
           {/* Map Top Toolbar */}
-          <div className="px-4 py-3 bg-gradient-to-r from-[#5C0612] to-[#7D0C1B] dark:from-[#1B1416] dark:to-[#161417] dark:border-b dark:border-zinc-800 text-white flex flex-wrap items-center justify-between gap-2">
+          <div className="px-4 py-2.5 bg-[#580B15] dark:bg-[#141113] border-b border-black/10 dark:border-[#24242C] text-white flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
               <Building2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
               <span className="text-xs font-bold tracking-tight truncate">
@@ -547,8 +535,8 @@ export default function CampusMap({
             })}
           </div>
 
-          {/* Mobile-Friendly Quick Building Chip Selector */}
-          <div className="px-3 py-2.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center gap-1.5">
+          {/* Horizontally Scrollable Building Selector on Mobile, Wrap on Desktop */}
+          <div className="px-3 py-2.5 bg-[#FAF9F6] dark:bg-[#121216] border-t border-[#E5E1D8] dark:border-[#272730] flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar">
             {CITU_CAMPUS_ZONES.map((zone) => {
               const bucket = zoneBuckets[zone.id];
               const isSelected = activeZone.id === zone.id;
@@ -558,21 +546,21 @@ export default function CampusMap({
                   key={zone.id}
                   type="button"
                   onClick={() => handleZoneClick(zone)}
-                  className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition-colors whitespace-nowrap inline-flex items-center gap-1.5 shrink-0 ${
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap inline-flex items-center gap-1.5 shrink-0 ${
                     isSelected
-                      ? 'bg-[#5C0612] text-white border-[#5C0612] shadow-xs'
-                      : 'bg-white text-slate-700 border-slate-200 hover:border-[#5C0612]/40'
+                      ? 'bg-[#6B0F1A] text-white border-[#6B0F1A] dark:bg-[#991B2E] dark:border-[#991B2E]'
+                      : 'bg-white dark:bg-[#1B1B21] text-zinc-700 dark:text-zinc-300 border-[#E5E1D8] dark:border-[#2C2C36] hover:border-[#6B0F1A]/40'
                   }`}
                 >
                   <span>{zone.shortLabel}</span>
                   {!isCompact && count > 0 && (
                     <span
-                      className={`px-1.5 py-0.5 rounded-full text-[9px] font-mono ${
+                      className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono tabular-nums ${
                         bucket?.urgentCount > 0
-                          ? 'bg-rose-500 text-white'
+                          ? 'bg-rose-600 text-white'
                           : isSelected
                           ? 'bg-white/20 text-white'
-                          : 'bg-slate-100 text-slate-700'
+                          : 'bg-[#F1EFEA] dark:bg-[#272730] text-zinc-700 dark:text-zinc-300'
                       }`}
                     >
                       {count}
@@ -586,7 +574,7 @@ export default function CampusMap({
 
         {/* Explorer Mode: Selected Building Activity Panel */}
         {!isCompact && (
-          <aside className="lg:col-span-4 bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-xs space-y-4 text-left lg:sticky lg:top-4">
+          <aside className="lg:col-span-4 bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl p-4 sm:p-5 space-y-4 text-left lg:sticky lg:top-4">
             <div className="border-b border-slate-100 pb-3 space-y-1">
               <div className="flex items-center justify-between gap-2">
                 <span className="px-2 py-0.5 rounded-md bg-[#5C0612] text-[#D4AF37] font-mono text-[10px] font-bold uppercase tracking-wider">
@@ -737,9 +725,9 @@ export default function CampusMap({
               <button
                 type="button"
                 onClick={() => onReportAtZone(activeZone.name)}
-                className="w-full py-2.5 bg-[#5C0612] hover:bg-[#42040B] text-white font-bold rounded-xl text-xs border-b-2 border-[#D4AF37] transition-colors inline-flex items-center justify-center gap-1.5"
+                className="w-full h-10 bg-[#6B0F1A] hover:bg-[#520B13] text-white font-semibold rounded-lg text-xs transition-colors inline-flex items-center justify-center gap-1.5"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Report a Sighting at {activeZone.shortLabel}</span>
               </button>
             )}

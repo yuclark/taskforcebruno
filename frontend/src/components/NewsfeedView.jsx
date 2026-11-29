@@ -17,7 +17,7 @@ import {
 import { apiDelete, apiGet, apiPost, apiPut } from '../lib/api';
 import { isStaffSession } from '../lib/auth';
 import { formatCommentTime, formatFeedDate } from '../lib/dates';
-import { isAdoptablePet, safeImageUrl } from '../lib/pets';
+import { isAdoptablePet, safeImageUrl, stripUrgentPrefix } from '../lib/pets';
 import UserAvatar from './UserAvatar';
 
 function formatAuthorName(rawTag) {
@@ -407,19 +407,18 @@ export default function NewsfeedView({ session }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Main Feed Stream */}
-        <div className="lg:col-span-7 xl:col-span-8 w-full flex flex-col gap-4">
-          {/* Sleek Mobile & Desktop Unified Toolbar (de-congested on mobile) */}
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-3 sm:p-3.5 space-y-3">
-            {/* Top Row: Compact Snapshot + Quick Action Buttons */}
+        <div className="lg:col-span-8 w-full flex flex-col gap-4">
+          {/* Unified Filter & Search Bar */}
+          <div className="bg-white dark:bg-[#16161B] rounded-xl border border-[#E5E1D8] dark:border-[#272730] p-3.5 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 sm:gap-3 text-xs min-w-0">
-                <span className="inline-flex items-center gap-1.5 font-bold text-slate-800 whitespace-nowrap">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                  <span>{roamingPetsCount} On Campus</span>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs min-w-0">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-zinc-800 dark:text-zinc-200 whitespace-nowrap tabular-nums">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
+                  <span>{roamingPetsCount} on campus</span>
                 </span>
-                <span className="text-slate-300 hidden sm:inline">&bull;</span>
-                <span className="font-semibold text-amber-800 whitespace-nowrap">
-                  {petsAwaitingHomeCount} Adoptable
+                <span className="text-zinc-300 dark:text-zinc-700 hidden sm:inline" aria-hidden="true">/</span>
+                <span className="font-medium text-zinc-600 dark:text-zinc-400 whitespace-nowrap tabular-nums">
+                  {petsAwaitingHomeCount} adoptable
                 </span>
               </div>
 
@@ -428,30 +427,30 @@ export default function NewsfeedView({ session }) {
                   type="button"
                   onClick={() => setShowMobileSearch((prev) => !prev)}
                   aria-label="Toggle search"
-                  className={`sm:hidden p-2 rounded-xl border transition-colors ${
+                  className={`sm:hidden w-8 h-8 inline-flex items-center justify-center rounded-lg border transition-colors ${
                     showMobileSearch || searchQuery
-                      ? 'bg-[#5C0612] text-white border-[#5C0612]'
-                      : 'bg-slate-50 text-slate-600 border-slate-200'
+                      ? 'bg-[#6B0F1A] text-white border-[#6B0F1A]'
+                      : 'bg-[#F7F6F3] dark:bg-[#1E1E25] text-zinc-600 dark:text-zinc-300 border-[#E5E1D8] dark:border-[#2C2C36]'
                   }`}
                 >
-                  <Search className="w-4 h-4" />
+                  <Search className="w-4 h-4" aria-hidden="true" />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setShowMobileInfo((prev) => !prev)}
-                  className={`lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold transition-colors ${
+                  className={`lg:hidden inline-flex items-center gap-1 h-8 px-2.5 rounded-lg border text-xs font-medium transition-colors ${
                     showMobileInfo
-                      ? 'bg-[#5C0612]/10 text-[#5C0612] border-[#5C0612]/25'
-                      : 'bg-slate-50 text-slate-600 border-slate-200'
+                      ? 'bg-[#6B0F1A]/10 text-[#6B0F1A] border-[#6B0F1A]/25'
+                      : 'bg-[#F7F6F3] dark:bg-[#1E1E25] text-zinc-600 dark:text-zinc-300 border-[#E5E1D8] dark:border-[#2C2C36]'
                   }`}
                 >
-                  <Info className="w-3.5 h-3.5" />
+                  <Info className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Info</span>
                   {showMobileInfo ? (
-                    <ChevronUp className="w-3 h-3" />
+                    <ChevronUp className="w-3 h-3" aria-hidden="true" />
                   ) : (
-                    <ChevronDown className="w-3 h-3" />
+                    <ChevronDown className="w-3 h-3" aria-hidden="true" />
                   )}
                 </button>
 
@@ -460,47 +459,41 @@ export default function NewsfeedView({ session }) {
                   onClick={fetchStreamData}
                   disabled={refreshing}
                   aria-label="Refresh feed"
-                  className="inline-flex items-center gap-1.5 p-2 sm:px-2.5 sm:py-1.5 text-[11px] font-semibold text-slate-600 hover:text-[#5C0612] bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl transition-colors"
+                  className="inline-flex items-center gap-1.5 h-8 px-2.5 text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 bg-[#F7F6F3] dark:bg-[#1E1E25] hover:bg-[#EFECE5] dark:hover:bg-[#272730] border border-[#E5E1D8] dark:border-[#2C2C36] rounded-lg transition-colors"
                 >
-                  <RotateCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
+                  <RotateCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
                   <span className="hidden sm:inline">Refresh</span>
                 </button>
               </div>
             </div>
 
-            {/* Collapsible Mobile Campus Info Drawer (replaces bottom wall of cards on mobile) */}
             {showMobileInfo && (
-              <div className="lg:hidden rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-3 text-xs animate-fade-in">
-                <div className="grid grid-cols-3 gap-2 text-center">
-                  <div className="bg-white p-2.5 rounded-xl border border-slate-200/70">
-                    <span className="text-[10px] text-slate-500 font-semibold block">On Campus</span>
-                    <span className="text-base font-black text-slate-900 tabular-nums">{roamingPetsCount}</span>
+              <div className="lg:hidden rounded-lg bg-[#F7F6F3] dark:bg-[#121216] border border-[#E5E1D8] dark:border-[#272730] p-3.5 space-y-2.5 text-xs animate-fade-in">
+                <div className="grid grid-cols-3 divide-x divide-[#E5E1D8] dark:divide-[#272730] text-center">
+                  <div className="px-2">
+                    <span className="text-[11px] text-zinc-500 block">On Campus</span>
+                    <span className="text-base font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">{roamingPetsCount}</span>
                   </div>
-                  <div className="bg-white p-2.5 rounded-xl border border-slate-200/70">
-                    <span className="text-[10px] text-slate-500 font-semibold block">Adoptable</span>
-                    <span className="text-base font-black text-amber-700 tabular-nums">{petsAwaitingHomeCount}</span>
+                  <div className="px-2">
+                    <span className="text-[11px] text-zinc-500 block">Adoptable</span>
+                    <span className="text-base font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">{petsAwaitingHomeCount}</span>
                   </div>
-                  <div className="bg-white p-2.5 rounded-xl border border-slate-200/70">
-                    <span className="text-[10px] text-slate-500 font-semibold block">Sightings</span>
-                    <span className="text-base font-black text-slate-900 tabular-nums">{sightingsCount}</span>
+                  <div className="px-2">
+                    <span className="text-[11px] text-zinc-500 block">Sightings</span>
+                    <span className="text-base font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">{sightingsCount}</span>
                   </div>
                 </div>
-                <div className="text-[11px] text-slate-600 space-y-1 leading-relaxed">
-                  <p className="font-bold text-slate-800">Quick Guidelines</p>
-                  <p>&bull; Mention exact CIT-U buildings (GLE, NGE, RTL, SAL, P.E Area) in sightings.</p>
-                  <p>&bull; Never remove collar QR tags from resident animals.</p>
-                  <p>
-                    &bull; Bites or injuries? Call CIT-U MDC / Security:{' '}
-                    <a href="tel:0322617741" className="font-mono font-bold text-[#5C0612] underline">
-                      (032) 261-7741
-                    </a>
-                  </p>
-                </div>
+                <p className="text-xs text-zinc-600 dark:text-zinc-400 pt-2 border-t border-[#E5E1D8] dark:border-[#272730] leading-relaxed">
+                  For bites or injuries, call CIT-U MDC / Security:{' '}
+                  <a href="tel:0322617741" className="font-mono font-semibold text-[#6B0F1A] dark:text-[#DFBE6F] underline">
+                    (032) 261-7741
+                  </a>
+                </p>
               </div>
             )}
 
-            {/* Filter Chips: Clean Wrapped Pill Bar */}
-            <div className="flex flex-wrap items-center gap-1.5">
+            {/* Horizontally Scrollable Filter Strip */}
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
               {filterTabs.map((tab) => {
                 const isActive = feedFilter === tab.key;
                 return (
@@ -511,24 +504,24 @@ export default function NewsfeedView({ session }) {
                       setFeedFilter(tab.key);
                       setCurrentPage(1);
                     }}
-                    className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors whitespace-nowrap inline-flex items-center gap-1.5 shrink-0 ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap inline-flex items-center gap-1.5 shrink-0 ${
                       isActive
                         ? tab.urgent
-                          ? 'bg-rose-600 text-white border-rose-600 shadow-xs'
-                          : 'bg-[#5C0612] text-white border-[#5C0612] dark:bg-[#7A1121] dark:border-[#8F192B] shadow-xs'
+                          ? 'bg-rose-700 text-white border-rose-700'
+                          : 'bg-[#6B0F1A] text-white border-[#6B0F1A] dark:bg-[#991B2E] dark:border-[#991B2E]'
                         : tab.urgent
                         ? 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
-                        : 'bg-slate-50 text-slate-600 border-slate-200/90 hover:bg-slate-100'
+                        : 'bg-[#F7F6F3] dark:bg-[#1E1E25] text-zinc-700 dark:text-zinc-300 border-[#E5E1D8] dark:border-[#2C2C36] hover:bg-[#EFECE5] dark:hover:bg-[#272730]'
                     }`}
                   >
                     <span>{tab.label}</span>
                     <span
-                      className={`text-[10px] px-1.5 py-0.5 rounded-full tabular-nums ${
+                      className={`text-[11px] tabular-nums ${
                         isActive
-                          ? 'bg-white/20 text-white'
+                          ? 'text-white/80'
                           : tab.urgent
-                          ? 'bg-rose-200/70 text-rose-800'
-                          : 'bg-white text-slate-500'
+                          ? 'text-rose-700/80'
+                          : 'text-zinc-500'
                       }`}
                     >
                       {tab.count}
@@ -538,13 +531,13 @@ export default function NewsfeedView({ session }) {
               })}
             </div>
 
-            {/* Search Input (Always visible on sm+, toggleable on mobile to save vertical space) */}
+            {/* Search Input */}
             <div
               className={`${
                 showMobileSearch || searchQuery ? 'flex' : 'hidden sm:flex'
-              } bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/80 items-center gap-2 focus-within:bg-white focus-within:border-[#5C0612]/40 transition-colors`}
+              } bg-[#F7F6F3] dark:bg-[#121216] px-3 py-2 rounded-lg border border-[#E5E1D8] dark:border-[#2C2C36] items-center gap-2 focus-within:bg-white dark:focus-within:bg-[#16161B] focus-within:border-[#6B0F1A] dark:focus-within:border-[#DFBE6F] transition-colors`}
             >
-              <Search className="w-4 h-4 text-slate-400 shrink-0" />
+              <Search className="w-4 h-4 text-zinc-400 shrink-0" aria-hidden="true" />
               <input
                 type="text"
                 value={searchQuery}
@@ -552,8 +545,8 @@ export default function NewsfeedView({ session }) {
                   setSearchQuery(e.target.value);
                   setCurrentPage(1);
                 }}
-                placeholder="Search posts, pet names, or CIT-U buildings..."
-                className="w-full bg-transparent text-base sm:text-xs text-slate-800 focus:outline-none placeholder-slate-400"
+                placeholder="Search posts, pet names, or CIT-U buildings…"
+                className="w-full bg-transparent text-base sm:text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none placeholder-zinc-400"
               />
               {searchQuery && (
                 <button
@@ -562,7 +555,7 @@ export default function NewsfeedView({ session }) {
                     setSearchQuery('');
                     setCurrentPage(1);
                   }}
-                  className="text-slate-500 hover:text-slate-800 text-xs font-semibold px-2 py-0.5 bg-white border border-slate-200 rounded-lg transition-colors shrink-0"
+                  className="text-zinc-600 hover:text-zinc-900 text-xs font-medium px-2 py-0.5 bg-white dark:bg-[#1E1E25] border border-[#E5E1D8] dark:border-[#2C2C36] rounded-md transition-colors shrink-0"
                 >
                   Clear
                 </button>
@@ -571,11 +564,11 @@ export default function NewsfeedView({ session }) {
           </div>
 
           {/* Feed Cards */}
-          <div className="space-y-4">
+          <div className="space-y-3.5">
             {paginatedFeedItems.length === 0 ? (
-              <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center space-y-2.5">
-                <p className="text-slate-700 font-bold text-sm">No matching posts</p>
-                <p className="text-slate-400 text-xs">
+              <div className="bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl p-10 text-center space-y-2.5">
+                <p className="text-zinc-800 dark:text-zinc-100 font-semibold text-sm">No matching posts</p>
+                <p className="text-zinc-500 text-xs">
                   No announcements or sightings match your current filter.
                 </p>
                 {(feedFilter !== 'all' || searchQuery) && (
@@ -586,7 +579,7 @@ export default function NewsfeedView({ session }) {
                       setSearchQuery('');
                       setCurrentPage(1);
                     }}
-                    className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition-colors"
+                    className="px-4 py-2 bg-[#F1EFEA] hover:bg-[#E5E1D8] text-zinc-800 rounded-lg text-xs font-semibold transition-colors"
                   >
                     Reset filters
                   </button>
@@ -596,7 +589,7 @@ export default function NewsfeedView({ session }) {
               paginatedFeedItems.map((item) => {
                 const authorName = (item.author_name || '').trim() || formatAuthorName(item.author_tag);
                 const initials = getAuthorInitials(authorName);
-                const formattedTimestamp = formatFeedDate(item.timestamp);
+                const formattedTimestamp = formatFeedDate(item.timestamp || item.created_at);
                 const isAnnouncement = item.item_type === 'announcement';
                 const isUrgent =
                   item.is_urgent || (item.badge_text || '').toUpperCase().includes('EMERGENCY');
@@ -607,17 +600,19 @@ export default function NewsfeedView({ session }) {
                 const isEditing = editingItemId === item.feed_id;
                 const isCommentsOpen = Boolean(expandedComments[item.feed_id]);
                 const imgSrc = safeImageUrl(item.image_url);
-                const bodyText = String(item.body || '');
+                const bodyText = stripUrgentPrefix(String(item.body || ''));
                 const isLongBody = bodyText.length > 260;
                 const isBodyExpanded = Boolean(expandedBodies[item.feed_id]);
                 const displayedBody =
-                  isLongBody && !isBodyExpanded ? `${bodyText.slice(0, 260).trim()}...` : bodyText;
+                  isLongBody && !isBodyExpanded ? `${bodyText.slice(0, 260).trim()}…` : bodyText;
 
                 return (
                   <article
                     key={item.feed_id}
-                    className={`bg-white border rounded-2xl shadow-xs overflow-hidden text-left w-full transition-shadow hover:shadow-sm ${
-                      isUrgent ? 'border-rose-300 ring-1 ring-rose-100' : 'border-slate-200/90'
+                    className={`bg-white dark:bg-[#16161B] border rounded-xl overflow-hidden text-left w-full ${
+                      isUrgent
+                        ? 'border-rose-300 dark:border-rose-500/40'
+                        : 'border-[#E5E1D8] dark:border-[#272730]'
                     }`}
                   >
                     {/* Clean Post Header */}
@@ -811,18 +806,18 @@ export default function NewsfeedView({ session }) {
                       )}
                     </div>
 
-                    {/* Touch-Friendly Engagement Footer */}
-                    <div className="px-2 py-1.5 bg-slate-50/70 border-t border-slate-100 grid grid-cols-2 gap-1 text-xs text-slate-600">
+                    {/* Editorial Engagement Bar */}
+                    <div className="px-4 sm:px-5 py-2.5 border-t border-[#ECE8E1] dark:border-[#24242C] flex items-center gap-4 text-xs text-zinc-600 dark:text-zinc-400">
                       <button
                         type="button"
                         onClick={() => handleLikeToggle(item.feed_id)}
-                        className={`min-h-[40px] inline-flex items-center justify-center gap-2 rounded-xl transition-colors font-semibold ${
+                        className={`inline-flex items-center gap-1.5 py-1 px-2 -ml-2 rounded-md transition-colors font-medium tabular-nums ${
                           item.is_liked_by_me
-                            ? 'text-rose-600 bg-rose-50'
-                            : 'hover:bg-slate-100 text-slate-600'
+                            ? 'text-rose-700 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/12'
+                            : 'hover:bg-[#F1EFEA] dark:hover:bg-[#23232B] hover:text-zinc-900'
                         }`}
                       >
-                        <Heart className={`w-4 h-4 ${item.is_liked_by_me ? 'fill-current' : ''}`} />
+                        <Heart className={`w-4 h-4 ${item.is_liked_by_me ? 'fill-current' : ''}`} aria-hidden="true" />
                         <span>
                           {item.likes_count || 0} {item.likes_count === 1 ? 'Like' : 'Likes'}
                         </span>
@@ -831,13 +826,13 @@ export default function NewsfeedView({ session }) {
                       <button
                         type="button"
                         onClick={() => toggleCommentsDrawer(item.feed_id)}
-                        className={`min-h-[40px] inline-flex items-center justify-center gap-2 rounded-xl transition-colors font-semibold ${
+                        className={`inline-flex items-center gap-1.5 py-1 px-2 rounded-md transition-colors font-medium tabular-nums ${
                           isCommentsOpen
-                            ? 'bg-slate-200/70 text-slate-900'
-                            : 'hover:bg-slate-100 text-slate-600'
+                            ? 'bg-[#F1EFEA] dark:bg-[#23232B] text-zinc-900 dark:text-zinc-100'
+                            : 'hover:bg-[#F1EFEA] dark:hover:bg-[#23232B] hover:text-zinc-900'
                         }`}
                       >
-                        <MessageSquare className="w-4 h-4 text-slate-400" />
+                        <MessageSquare className="w-4 h-4 text-zinc-400" aria-hidden="true" />
                         <span>
                           {(item.comments || []).length}{' '}
                           {(item.comments || []).length === 1 ? 'Comment' : 'Comments'}
@@ -1043,85 +1038,74 @@ export default function NewsfeedView({ session }) {
           )}
         </div>
 
-        {/* Desktop-Only Right Sidebar (hidden on mobile to keep mobile feed completely uncluttered) */}
-        <aside className="hidden lg:block lg:col-span-5 xl:col-span-4 space-y-4 w-full text-left lg:sticky lg:top-4">
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
-            <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#5C0612]">
-                Campus Overview
-              </span>
-              <h4 className="font-bold text-slate-900 text-sm mt-0.5">
-                CIT-U Animal Welfare Snapshot
+        {/* Clean Right Sidebar (Desktop Only) */}
+        <aside className="hidden lg:block lg:col-span-4 space-y-4 w-full text-left lg:sticky lg:top-4">
+          <div className="bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl overflow-hidden">
+            <div className="px-4 py-3.5 border-b border-[#E5E1D8] dark:border-[#272730]">
+              <h4 className="font-semibold text-zinc-900 dark:text-zinc-100 text-sm">
+                Campus Snapshot
               </h4>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Live counts synced with the CIT-U clinic registry.
+              <p className="text-xs text-zinc-500 mt-0.5">
+                Synced with the CIT-U clinic registry.
               </p>
             </div>
 
-            <div className="grid grid-cols-3 gap-2.5 text-center">
-              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200/80">
-                <span className="text-[10px] font-semibold text-slate-500 uppercase block">On Campus</span>
-                <span className="text-lg font-extrabold text-slate-900 tabular-nums mt-0.5 block">
+            <div className="grid grid-cols-3 divide-x divide-[#E5E1D8] dark:divide-[#272730] text-center">
+              <div className="py-3.5 px-2">
+                <span className="text-[11px] text-zinc-500 block">On Campus</span>
+                <span className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums mt-0.5 block">
                   {roamingPetsCount}
                 </span>
               </div>
-              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200/80">
-                <span className="text-[10px] font-semibold text-slate-500 uppercase block">Adoptable</span>
-                <span className="text-lg font-extrabold text-amber-700 tabular-nums mt-0.5 block">
+              <div className="py-3.5 px-2">
+                <span className="text-[11px] text-zinc-500 block">Adoptable</span>
+                <span className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums mt-0.5 block">
                   {petsAwaitingHomeCount}
                 </span>
               </div>
-              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200/80">
-                <span className="text-[10px] font-semibold text-slate-500 uppercase block">Sightings</span>
-                <span className="text-lg font-extrabold text-slate-900 tabular-nums mt-0.5 block">
+              <div className="py-3.5 px-2">
+                <span className="text-[11px] text-zinc-500 block">Sightings</span>
+                <span className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums mt-0.5 block">
                   {sightingsCount}
                 </span>
               </div>
             </div>
-
-            <div className="border-t border-slate-100 pt-3 space-y-1.5 text-xs text-slate-500">
-              <p>Verified with your CIT-U institutional account (@cit.edu).</p>
-            </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs text-xs space-y-3">
+          <div className="bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl p-4 text-xs space-y-3">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#5C0612] shrink-0" />
-              <h5 className="font-bold text-slate-900 text-xs">Community Posting Guidelines</h5>
+              <ShieldCheck className="w-4 h-4 text-[#6B0F1A] dark:text-[#DFBE6F] shrink-0" aria-hidden="true" />
+              <h5 className="font-semibold text-zinc-900 dark:text-zinc-100 text-sm">
+                Community Standards
+              </h5>
             </div>
 
-            <ul className="space-y-2.5 text-slate-600 border-t border-slate-100 pt-3">
+            <ul className="space-y-2.5 text-zinc-600 dark:text-zinc-400 border-t border-[#E5E1D8] dark:border-[#272730] pt-3 leading-relaxed">
               <li>
-                <strong className="text-slate-800 block">1. Include Specific Landmarks</strong>
-                Share building names (GLE, NGE, RTL, SAL, P.E Area) so responders find animals quickly.
+                <strong className="text-zinc-900 dark:text-zinc-200 font-medium">Name exact landmarks</strong> — GLE, NGE, RTL, SAL, or P.E Area so responders locate animals quickly.
               </li>
               <li>
-                <strong className="text-slate-800 block">2. Keep Discussions Helpful</strong>
-                Focus comments on animal welfare, safety updates, and adoption inquiries.
+                <strong className="text-zinc-900 dark:text-zinc-200 font-medium">Keep collar tags intact</strong> — QR tags connect directly to each animal&apos;s RA 9482 vaccination record.
               </li>
               <li>
-                <strong className="text-slate-800 block">3. Protect Collar QR Tags</strong>
-                Never remove or alter collar tags—they link directly to each animal&apos;s health profile.
-              </li>
-              <li>
-                <strong className="text-slate-800 block">4. Report Urgent Sightings Early</strong>
-                Spotted an injured or unfamiliar animal? Submit a report under the Report Sighting tab.
+                <strong className="text-zinc-900 dark:text-zinc-200 font-medium">Flag urgent rescues</strong> — Use the Report Sighting tab for injured or distressed animals.
               </li>
             </ul>
           </div>
 
-          <div className="bg-[#5C0612]/5 border border-[#5C0612]/15 rounded-2xl p-4 text-xs space-y-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#5C0612] block">
-              Emergency Contact
-            </span>
-            <p className="text-slate-700 leading-relaxed">
-              For bites, injuries, or aggressive animals, contact the{' '}
-              <strong>CIT-U Medical-Dental Clinic (MDC)</strong> or Campus Security at{' '}
-              <a href="tel:0322617741" className="font-mono font-bold text-[#5C0612] hover:underline">
-                (032) 261-7741
-              </a>
-              .
+          <div className="bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl p-4 text-xs space-y-1.5">
+            <h5 className="font-semibold text-zinc-900 dark:text-zinc-100 text-sm">
+              MDC &amp; Security Hotline
+            </h5>
+            <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              For bites, injuries, or aggressive animals on campus, call the Medical-Dental Clinic immediately:
             </p>
+            <a
+              href="tel:0322617741"
+              className="inline-block font-mono font-semibold text-sm text-[#6B0F1A] dark:text-[#DFBE6F] hover:underline pt-0.5"
+            >
+              (032) 261-7741
+            </a>
           </div>
         </aside>
       </div>

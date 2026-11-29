@@ -343,13 +343,13 @@ export default function PetListings({
 
   const renderClassificationBadge = (pet) => (
     <span
-      className={`px-2 py-0.5 rounded-md font-semibold text-[10px] border ${
+      className={`px-2 py-0.5 rounded-md font-medium text-[11px] border ${
         pet.adoption_status === 'Adopted'
-          ? 'bg-slate-100 text-slate-700 border-slate-300'
+          ? 'bg-zinc-100 text-zinc-700 border-zinc-200'
           : isStrayPet(pet)
-          ? 'bg-orange-50 text-orange-800 border-orange-200'
+          ? 'bg-stone-100 text-stone-700 border-stone-200'
           : isCampusPet(pet.pet_type) || isCampusPet(pet.adoption_status)
-          ? 'bg-purple-50 text-purple-800 border-purple-200'
+          ? 'bg-[#6B0F1A]/8 text-[#6B0F1A] border-[#6B0F1A]/20'
           : 'bg-amber-50 text-amber-800 border-amber-200'
       }`}
     >
@@ -495,7 +495,7 @@ export default function PetListings({
               >
                 {editFormData.vaccination_status || 'Not Vaccinated'}
               </span>
-              <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-purple-50 text-purple-800 border border-purple-200">
+              <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-zinc-100 text-zinc-700 border border-zinc-200">
                 {editFormData.spayed_neutered ? 'TNR Sterilized' : 'Intact'}
               </span>
             </div>
@@ -758,12 +758,12 @@ export default function PetListings({
   };
 
   const renderPetSection = (sectionTitle, collection) => (
-    <section className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden text-xs text-slate-700">
-      <div className="bg-slate-50 px-4 sm:px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
-        <h4 className="font-bold text-[#5C0612] tracking-tight text-xs sm:text-sm">
+    <section className="bg-white dark:bg-[#16161B] rounded-xl border border-[#E5E1D8] dark:border-[#272730] overflow-hidden text-xs text-zinc-700 dark:text-zinc-300">
+      <div className="bg-[#FAF9F6] dark:bg-[#121216] px-4 sm:px-5 py-3 border-b border-[#E5E1D8] dark:border-[#272730] flex items-center justify-between">
+        <h4 className="font-semibold text-zinc-900 dark:text-zinc-100 tracking-tight text-sm">
           {sectionTitle}
         </h4>
-        <span className="font-mono text-[11px] font-bold bg-white border border-slate-200 text-slate-600 px-2.5 py-0.5 rounded-lg">
+        <span className="font-mono text-xs font-medium bg-white dark:bg-[#1E1E25] border border-[#E5E1D8] dark:border-[#2C2C36] text-zinc-600 dark:text-zinc-300 px-2 py-0.5 rounded-md tabular-nums">
           {collection.length}
         </span>
       </div>
@@ -950,21 +950,21 @@ export default function PetListings({
       )}
 
       {/* Search & Filter Toolbar */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-3 sm:p-4 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2 flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-          <Search className="w-4 h-4 text-slate-400 shrink-0" />
+      <div className="bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl p-3 sm:p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+        <div className="flex items-center gap-2 flex-1 bg-[#F7F6F3] dark:bg-[#121216] border border-[#E5E1D8] dark:border-[#2C2C36] rounded-lg px-3 py-2 focus-within:bg-white dark:focus-within:bg-[#16161B] focus-within:border-[#6B0F1A] dark:focus-within:border-[#DFBE6F] transition-colors">
+          <Search className="w-4 h-4 text-zinc-400 shrink-0" aria-hidden="true" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search by pet name, tag ID, breed, or campus zone..."
-            className="w-full bg-transparent text-base sm:text-xs text-slate-800 focus:outline-none placeholder-slate-400"
+            placeholder="Search by pet name, tag ID, breed, or campus zone…"
+            className="w-full bg-transparent text-base sm:text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none placeholder-zinc-400"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="text-xs font-semibold text-slate-500 hover:text-slate-800"
+              className="text-xs font-medium text-zinc-500 hover:text-zinc-900"
             >
               Clear
             </button>
@@ -972,16 +972,16 @@ export default function PetListings({
         </div>
 
         <div className="flex items-center gap-2 justify-between sm:justify-end">
-          <div className="flex bg-slate-100 p-1 rounded-xl text-xs font-semibold">
+          <div className="flex bg-[#F1EFEA] dark:bg-[#1E1E25] p-0.5 rounded-lg border border-[#E5E1D8] dark:border-[#2C2C36] text-xs font-medium">
             {['All', 'Cat', 'Dog'].map((sp) => (
               <button
                 key={sp}
                 type="button"
                 onClick={() => setSpeciesFilter(sp)}
-                className={`px-3 py-1 rounded-lg transition-colors ${
+                className={`px-3 py-1.5 rounded-md transition-colors ${
                   speciesFilter === sp
-                    ? 'bg-[#5C0612] text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-[#6B0F1A] text-white dark:bg-[#991B2E]'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900'
                 }`}
               >
                 {sp === 'All' ? 'All' : `${sp}s`}
@@ -993,13 +993,13 @@ export default function PetListings({
             <button
               type="button"
               onClick={() => onToggleArchived(!includeArchived)}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 border rounded-xl text-xs font-semibold transition-colors ${
+              className={`inline-flex items-center gap-1.5 h-9 px-3 border rounded-lg text-xs font-medium transition-colors ${
                 includeArchived
                   ? 'bg-amber-50 border-amber-300 text-amber-900'
-                  : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-600'
+                  : 'bg-[#F7F6F3] dark:bg-[#1E1E25] hover:bg-[#EFECE5] border-[#E5E1D8] dark:border-[#2C2C36] text-zinc-700 dark:text-zinc-300'
               }`}
             >
-              <Archive className="w-3.5 h-3.5" />
+              <Archive className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{includeArchived ? 'Showing Archived' : 'Archived'}</span>
             </button>
           )}
@@ -1008,142 +1008,146 @@ export default function PetListings({
             <button
               type="button"
               onClick={onRefresh}
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition-colors"
+              aria-label="Refresh directory"
+              className="inline-flex items-center gap-1.5 h-9 px-3 bg-[#F7F6F3] dark:bg-[#1E1E25] hover:bg-[#EFECE5] border border-[#E5E1D8] dark:border-[#2C2C36] text-zinc-700 dark:text-zinc-200 rounded-lg text-xs font-medium transition-colors"
             >
-              <RotateCw className="w-3.5 h-3.5" />
+              <RotateCw className="w-3.5 h-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">Refresh</span>
             </button>
           )}
         </div>
       </div>
 
-      {/* Summary Analytics Cards */}
+      {/* Cohesive Institutional Analytics Strip */}
       {!loadingPets && totalPetsCount > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs flex flex-col justify-between text-left">
+        <div className="bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#E5E1D8] dark:divide-[#272730]">
+          <div className="p-4 flex flex-col justify-between text-left">
             <div>
-              <h5 className="font-bold text-slate-900 text-xs">Species Breakdown</h5>
-              <p className="text-[11px] text-slate-500 mt-0.5">
+              <h5 className="font-semibold text-zinc-900 dark:text-zinc-100 text-sm">Species Breakdown</h5>
+              <p className="text-xs text-zinc-500 mt-0.5">
                 Active cats and dogs registered on campus.
               </p>
             </div>
-            <div className="my-4 space-y-2">
-              <div className="flex items-center justify-between text-xs font-medium">
+            <div className="my-4 space-y-2.5">
+              <div className="flex items-center justify-between text-xs font-medium text-zinc-700 dark:text-zinc-300 tabular-nums">
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded bg-amber-500" />
+                  <span className="w-2.5 h-2.5 rounded-sm bg-[#B48723]" aria-hidden="true" />
                   Cats ({totalCatsCount})
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded bg-indigo-600" />
+                  <span className="w-2.5 h-2.5 rounded-sm bg-[#6B0F1A] dark:bg-[#991B2E]" aria-hidden="true" />
                   Dogs ({totalDogsCount})
                 </span>
               </div>
-              <div className="w-full h-3.5 bg-slate-100 rounded-full flex overflow-hidden">
-                <div style={{ width: `${catPercentage}%` }} className="h-full bg-amber-500" />
-                <div style={{ width: `${dogPercentage}%` }} className="h-full bg-indigo-600" />
+              <div className="w-full h-2.5 bg-[#F1EFEA] dark:bg-[#24242C] rounded-full flex overflow-hidden">
+                <div style={{ width: `${catPercentage}%` }} className="h-full bg-[#B48723]" />
+                <div style={{ width: `${dogPercentage}%` }} className="h-full bg-[#6B0F1A] dark:bg-[#991B2E]" />
               </div>
             </div>
-            <div className="text-[11px] text-slate-500 border-t border-slate-100 pt-2">
+            <div className="text-xs text-zinc-500 border-t border-[#ECE8E1] dark:border-[#24242C] pt-2.5 tabular-nums">
               Total active animals:{' '}
-              <strong className="text-slate-800">{totalPetsCount}</strong>
+              <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">{totalPetsCount}</strong>
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs flex flex-col justify-between text-left">
+          <div className="p-4 flex flex-col justify-between text-left">
             <div>
-              <h5 className="font-bold text-slate-900 text-xs">Campus Zone Distribution</h5>
-              <p className="text-[11px] text-slate-500 mt-0.5">
-                Active animal count by campus landmark.
+              <h5 className="font-semibold text-zinc-900 dark:text-zinc-100 text-sm">Campus Zone Distribution</h5>
+              <p className="text-xs text-zinc-500 mt-0.5">
+                Active animal count by campus building.
               </p>
             </div>
 
-            <div className="my-3 space-y-2">
+            <div className="my-3.5 space-y-2">
               {displayedLocations.map((locObj) => (
-                <div key={locObj.name} className="space-y-0.5">
-                  <div className="flex justify-between items-center text-[11px] font-medium text-slate-600">
+                <div key={locObj.name} className="space-y-1">
+                  <div className="flex justify-between items-center text-xs text-zinc-600 dark:text-zinc-400">
                     <span className="truncate pr-2">{locObj.name}</span>
-                    <span className="font-mono font-bold text-slate-900 shrink-0">{locObj.count}</span>
+                    <span className="font-mono font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums shrink-0">
+                      {locObj.count}
+                    </span>
                   </div>
-                  <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div className="w-full h-1.5 bg-[#F1EFEA] dark:bg-[#24242C] rounded-full overflow-hidden">
                     <div
                       style={{ width: `${(locObj.count / maxZoneCount) * 100}%` }}
-                      className="h-full bg-[#5C0612] rounded-full"
+                      className="h-full bg-[#6B0F1A] dark:bg-[#DFBE6F] rounded-full"
                     />
                   </div>
                 </div>
               ))}
             </div>
 
-            {sortedLocationsData.length > 4 && (
-              <button
-                type="button"
-                onClick={() => setIsLocationsExpanded((prev) => !prev)}
-                className="text-[11px] font-semibold text-[#5C0612] hover:underline mb-2 text-right block w-full"
-              >
-                {isLocationsExpanded ? 'Show fewer zones' : 'Show all zones'}
-              </button>
-            )}
-
-            <div className="text-[11px] text-slate-500 border-t border-slate-100 pt-2 truncate">
-              Most active zone: <strong className="text-slate-800">{densestZone}</strong>
+            <div className="flex items-center justify-between gap-2 text-xs text-zinc-500 border-t border-[#ECE8E1] dark:border-[#24242C] pt-2.5">
+              <span className="truncate">
+                Densest: <strong className="text-zinc-900 dark:text-zinc-100 font-medium">{densestZone}</strong>
+              </span>
+              {sortedLocationsData.length > 4 && (
+                <button
+                  type="button"
+                  onClick={() => setIsLocationsExpanded((prev) => !prev)}
+                  className="text-xs font-medium text-[#6B0F1A] dark:text-[#DFBE6F] hover:underline shrink-0"
+                >
+                  {isLocationsExpanded ? 'Less' : 'Show all'}
+                </button>
+              )}
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs flex flex-col justify-between text-left md:col-span-2 lg:col-span-1">
+          <div className="p-4 flex flex-col justify-between text-left md:col-span-2 lg:col-span-1 border-t md:border-t lg:border-t-0 border-[#E5E1D8] dark:border-[#272730]">
             <div>
-              <h5 className="font-bold text-slate-900 text-xs">Health &amp; Sterilization Progress</h5>
-              <p className="text-[11px] text-slate-500 mt-0.5">
-                TNR sterilization and vaccination coverage.
+              <h5 className="font-semibold text-zinc-900 dark:text-zinc-100 text-sm">Health &amp; Sterilization</h5>
+              <p className="text-xs text-zinc-500 mt-0.5">
+                TNR sterilization and RA 9482 vaccination coverage.
               </p>
             </div>
 
-            <div className="my-3 space-y-2.5">
+            <div className="my-3.5 space-y-2.5">
               {[
                 {
                   label: 'Sterilized (TNR)',
                   count: totalNeuteredCount,
                   pct: neuteredPercentage,
-                  bar: 'bg-purple-600',
-                  text: 'text-purple-700',
+                  bar: 'bg-zinc-800 dark:bg-zinc-300',
+                  text: 'text-zinc-800 dark:text-zinc-200',
                 },
                 {
                   label: 'Fully Vaccinated',
                   count: totalFullyVaccinatedCount,
                   pct: fullyVaccinatedPercentage,
                   bar: 'bg-emerald-600',
-                  text: 'text-emerald-700',
+                  text: 'text-emerald-700 dark:text-emerald-400',
                 },
                 {
                   label: 'Core Only (No Rabies)',
                   count: totalCoreOnlyCount,
                   pct: coreOnlyPercentage,
-                  bar: 'bg-amber-500',
-                  text: 'text-amber-700',
+                  bar: 'bg-amber-600',
+                  text: 'text-amber-700 dark:text-amber-400',
                 },
                 {
                   label: 'Unvaccinated / Overdue',
                   count: totalUnprotectedCount,
                   pct: unprotectedPercentage,
                   bar: 'bg-rose-600',
-                  text: 'text-rose-700',
+                  text: 'text-rose-700 dark:text-rose-400',
                 },
               ].map((row) => (
                 <div key={row.label} className="space-y-1">
-                  <div className="flex justify-between text-[11px] font-medium text-slate-600">
+                  <div className="flex justify-between text-xs text-zinc-600 dark:text-zinc-400">
                     <span>{row.label}</span>
-                    <span className={`font-mono font-bold ${row.text}`}>
+                    <span className={`font-mono font-semibold tabular-nums ${row.text}`}>
                       {row.count}/{totalPetsCount} ({Math.round(row.pct)}%)
                     </span>
                   </div>
-                  <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div className="w-full h-1.5 bg-[#F1EFEA] dark:bg-[#24242C] rounded-full overflow-hidden">
                     <div style={{ width: `${row.pct}%` }} className={`h-full rounded-full ${row.bar}`} />
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="text-[11px] text-slate-500 border-t border-slate-100 pt-2">
-              Goal: <strong className="text-purple-700">100% TNR &amp; anti-rabies coverage</strong>
+            <div className="text-xs text-zinc-500 border-t border-[#ECE8E1] dark:border-[#24242C] pt-2.5">
+              Target: <strong className="text-zinc-900 dark:text-zinc-100 font-medium">100% TNR &amp; anti-rabies</strong>
             </div>
           </div>
         </div>

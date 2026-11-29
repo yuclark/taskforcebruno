@@ -145,20 +145,14 @@ export default function SupplyLogistics() {
   }
 
   return (
-    <div className="w-full max-w-6xl xl:max-w-7xl bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 shadow-sm space-y-6 animate-fade-in mx-auto my-2 text-slate-700">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-100 pb-5 gap-4">
+    <div className="w-full max-w-6xl xl:max-w-7xl bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl p-4 sm:p-6 space-y-6 animate-fade-in mx-auto text-zinc-700 dark:text-zinc-300">
+      {/* Clean Header */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-[#ECE8E1] dark:border-[#24242C] pb-4 gap-3">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <Package className="w-4 h-4 text-[#5C0612]" />
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5C0612]">
-              Campus Supplies &amp; Rations
-            </span>
-          </div>
-          <h2 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
-            Supply Logistics Overview
+          <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+            Campus Supplies &amp; Rations
           </h2>
-          <p className="text-xs md:text-sm text-slate-500 mt-1 max-w-2xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-zinc-500 mt-0.5 max-w-2xl leading-relaxed">
             Current inventory balances, low-stock alerts, and food reserves supporting CIT-U campus animal care.
           </p>
         </div>
@@ -166,9 +160,9 @@ export default function SupplyLogistics() {
         <button
           type="button"
           onClick={() => fetchLiveLogistics()}
-          className="inline-flex items-center gap-2 px-4 py-2 border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 bg-white shadow-sm rounded-xl transition-colors shrink-0 whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 h-9 px-3.5 border border-[#E5E1D8] dark:border-[#2C2C36] text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:bg-[#F1EFEA] dark:hover:bg-[#1E1E25] bg-white dark:bg-[#1B1B21] rounded-lg transition-colors shrink-0 whitespace-nowrap"
         >
-          <RefreshCw className="w-3.5 h-3.5 text-slate-500" />
+          <RefreshCw className="w-3.5 h-3.5 text-zinc-500" aria-hidden="true" />
           <span>Refresh Stock</span>
         </button>
       </div>

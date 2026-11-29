@@ -288,27 +288,18 @@ export default function AdoptionGallery({ session }) {
   const progressPercent = filteredPets.length > 0 ? ((safeIndex + 1) / filteredPets.length) * 100 : 0;
 
   return (
-    <div className="w-full max-w-6xl xl:max-w-7xl flex flex-col gap-5 text-xs text-slate-700 mx-auto pb-8">
-      {/* Header Banner */}
-      <div className="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#5C0612] block mb-1">
-            Campus Rehoming
-          </span>
-          <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
-            Adoption Portal
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl leading-relaxed">
-            Browse campus rescues looking for permanent homes, submit adoption applications, and track review status.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 text-xs shrink-0">
-          <span className="bg-slate-100 text-slate-700 px-3 py-1.5 rounded-xl border border-slate-200 font-semibold">
+    <div className="w-full max-w-6xl xl:max-w-7xl flex flex-col gap-5 text-xs text-zinc-700 dark:text-zinc-300 mx-auto pb-8">
+      {/* Compact Status Strip (no duplicate page title banner) */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          Browse campus rescues looking for permanent homes and track your adoption applications.
+        </p>
+        <div className="flex items-center gap-2 text-xs shrink-0 tabular-nums">
+          <span className="bg-white dark:bg-[#16161B] text-zinc-700 dark:text-zinc-200 px-3 py-1.5 rounded-lg border border-[#E5E1D8] dark:border-[#272730] font-medium">
             {filteredPets.length} Available
           </span>
-          <span className="bg-[#5C0612]/10 text-[#5C0612] px-3 py-1.5 rounded-xl border border-[#5C0612]/20 font-semibold">
-            {myApplications.length} My Applications
+          <span className="bg-[#6B0F1A]/8 dark:bg-[#DFBE6F]/12 text-[#6B0F1A] dark:text-[#DFBE6F] px-3 py-1.5 rounded-lg border border-[#6B0F1A]/20 dark:border-[#DFBE6F]/25 font-medium">
+            {myApplications.length} Applications
           </span>
         </div>
       </div>
@@ -352,18 +343,18 @@ export default function AdoptionGallery({ session }) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Filters & Pet Showcase */}
         <div className="lg:col-span-6 xl:col-span-5 space-y-4 w-full">
-          <div className="w-full bg-white border border-slate-200 rounded-2xl p-4 shadow-xs space-y-3">
+          <div className="w-full bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-900">Filter Companions</span>
-              <span className="text-xs text-slate-500 font-mono">
+              <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Filter Companions</span>
+              <span className="text-xs text-zinc-500 font-mono tabular-nums">
                 {filteredPets.length} of {pets.length}
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3 text-xs">
-              <div className="space-y-1.5">
-                <span className="text-slate-500 text-[11px] font-semibold block">Species</span>
-                <div className="flex items-center bg-slate-100 p-1 rounded-xl gap-1">
+            <div className="space-y-2.5 text-xs">
+              <div className="space-y-1">
+                <span className="text-zinc-500 text-xs font-medium block">Species</span>
+                <div className="grid grid-cols-3 bg-[#F1EFEA] dark:bg-[#1E1E25] p-0.5 rounded-lg border border-[#E5E1D8] dark:border-[#2C2C36] gap-0.5">
                   {['All', 'Cat', 'Dog'].map((sp) => (
                     <button
                       key={sp}
@@ -372,10 +363,10 @@ export default function AdoptionGallery({ session }) {
                         setSpeciesFilter(sp);
                         setCurrentIndex(0);
                       }}
-                      className={`flex-1 py-1.5 px-2 rounded-lg transition-colors font-semibold text-xs text-center whitespace-nowrap ${
+                      className={`py-1.5 px-2 rounded-md transition-colors font-medium text-xs text-center whitespace-nowrap ${
                         speciesFilter === sp
-                          ? 'bg-[#5C0612] text-white shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'bg-[#6B0F1A] text-white dark:bg-[#991B2E]'
+                          : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900'
                       }`}
                     >
                       {sp === 'All' ? 'All' : `${sp}s`}
@@ -384,9 +375,9 @@ export default function AdoptionGallery({ session }) {
                 </div>
               </div>
 
-              <div className="space-y-1.5">
-                <span className="text-slate-500 text-[11px] font-semibold block">Size</span>
-                <div className="flex flex-wrap items-center bg-slate-100 p-1 rounded-xl gap-1">
+              <div className="space-y-1">
+                <span className="text-zinc-500 text-xs font-medium block">Size</span>
+                <div className="grid grid-cols-4 bg-[#F1EFEA] dark:bg-[#1E1E25] p-0.5 rounded-lg border border-[#E5E1D8] dark:border-[#2C2C36] gap-0.5">
                   {['All', 'Small', 'Medium', 'Large'].map((sz) => (
                     <button
                       key={sz}
@@ -395,10 +386,10 @@ export default function AdoptionGallery({ session }) {
                         setSizeFilter(sz);
                         setCurrentIndex(0);
                       }}
-                      className={`flex-1 min-w-[56px] py-1.5 px-2 rounded-lg transition-colors font-semibold text-xs text-center whitespace-nowrap ${
+                      className={`py-1.5 px-1.5 rounded-md transition-colors font-medium text-xs text-center whitespace-nowrap ${
                         sizeFilter === sz
-                          ? 'bg-[#5C0612] text-white shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'bg-[#6B0F1A] text-white dark:bg-[#991B2E]'
+                          : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900'
                       }`}
                     >
                       {sz}
@@ -410,10 +401,10 @@ export default function AdoptionGallery({ session }) {
           </div>
 
           {filteredPets.length === 0 ? (
-            <div className="min-h-[360px] w-full bg-white border border-dashed border-slate-300 rounded-3xl p-8 text-center text-slate-400 flex flex-col items-center justify-center">
-              <p className="font-semibold text-slate-700 text-sm">No companions match these filters</p>
-              <p className="text-xs text-slate-500 mt-1">
-                Try resetting the species or size filters to see all adoptable animals.
+            <div className="min-h-[340px] w-full bg-white dark:bg-[#16161B] border border-dashed border-[#D4CEC3] dark:border-[#363642] rounded-xl p-8 text-center text-zinc-500 flex flex-col items-center justify-center">
+              <p className="font-semibold text-zinc-800 dark:text-zinc-100 text-sm">No companions match these filters</p>
+              <p className="text-xs text-zinc-500 mt-1">
+                Reset the species or size filters to see all adoptable animals.
               </p>
               {(speciesFilter !== 'All' || sizeFilter !== 'All') && (
                 <button
@@ -423,7 +414,7 @@ export default function AdoptionGallery({ session }) {
                     setSizeFilter('All');
                     setCurrentIndex(0);
                   }}
-                  className="mt-4 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold"
+                  className="mt-4 px-4 py-2 bg-[#F1EFEA] hover:bg-[#E5E1D8] text-zinc-800 rounded-lg text-xs font-medium"
                 >
                   Reset Filters
                 </button>
@@ -431,25 +422,25 @@ export default function AdoptionGallery({ session }) {
             </div>
           ) : (
             <>
-              <div className="w-full bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-xs flex flex-col">
-                <div className="w-full h-56 relative bg-slate-900 overflow-hidden shrink-0">
+              <div className="w-full bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl overflow-hidden flex flex-col">
+                <div className="w-full h-56 sm:h-60 relative bg-zinc-900 overflow-hidden shrink-0">
                   <img
                     src={safeImageUrl(currentPet.primary_image, DEFAULT_PET_IMAGE)}
                     alt={currentPet.name}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute top-3 left-3 flex gap-1.5 font-mono text-[10px] font-bold">
-                    <span className="px-2.5 py-1 bg-black/65 backdrop-blur-sm text-white rounded-lg">
+                  <div className="absolute top-3 left-3 flex gap-1.5 font-mono text-[11px] font-medium">
+                    <span className="px-2 py-0.5 bg-black/70 text-white rounded-md">
                       #{currentPet.pet_id}
                     </span>
-                    <span className="px-2.5 py-1 bg-amber-950/85 backdrop-blur-sm text-amber-100 rounded-lg uppercase">
+                    <span className="px-2 py-0.5 bg-[#580B15]/90 text-[#F5DF9A] rounded-md">
                       {currentPet.pet_id?.startsWith('STRAY-')
                         ? `Stray ${currentPet.species}`
                         : currentPet.pet_type || 'For Adoption'}
                     </span>
                   </div>
                   {currentPet.found_near && (
-                    <span className="absolute bottom-3 right-3 px-2.5 py-1 bg-black/65 backdrop-blur-sm text-white rounded-lg text-[11px] font-medium">
+                    <span className="absolute bottom-3 right-3 px-2.5 py-1 bg-black/70 text-white rounded-md text-[11px] font-medium max-w-[80%] truncate">
                       {currentPet.found_near}
                     </span>
                   )}
@@ -458,24 +449,26 @@ export default function AdoptionGallery({ session }) {
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-3">
                     <div className="flex justify-between items-baseline gap-2">
-                      <h4 className="text-xl font-bold text-slate-900 truncate">{currentPet.name}</h4>
-                      <span className="font-mono text-[11px] text-slate-600 font-semibold bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded-lg shrink-0">
+                      <h4 className="font-editorial text-2xl font-semibold text-zinc-900 dark:text-zinc-100 truncate">
+                        {currentPet.name}
+                      </h4>
+                      <span className="text-xs text-zinc-600 dark:text-zinc-300 font-medium bg-[#F1EFEA] dark:bg-[#1E1E25] border border-[#E5E1D8] dark:border-[#2C2C36] px-2.5 py-0.5 rounded-md shrink-0">
                         {currentPet.breed || 'Domestic Mix'}
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap gap-1.5 text-xs text-slate-600">
-                      <span className="bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+                    <div className="flex flex-wrap gap-1.5 text-xs text-zinc-600 dark:text-zinc-300">
+                      <span className="bg-[#F7F6F3] dark:bg-[#1E1E25] px-2.5 py-1 rounded-md border border-[#E5E1D8] dark:border-[#2C2C36]">
                         {currentPet.gender}
                       </span>
-                      <span className="bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+                      <span className="bg-[#F7F6F3] dark:bg-[#1E1E25] px-2.5 py-1 rounded-md border border-[#E5E1D8] dark:border-[#2C2C36]">
                         {currentPet.age || 'Adult'}
                       </span>
-                      <span className="bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+                      <span className="bg-[#F7F6F3] dark:bg-[#1E1E25] px-2.5 py-1 rounded-md border border-[#E5E1D8] dark:border-[#2C2C36]">
                         {currentPet.size}
                       </span>
                       <span
-                        className={`px-2.5 py-1 rounded-lg border font-semibold ${getVaccinationBadgeStyles(
+                        className={`px-2.5 py-1 rounded-md border font-medium ${getVaccinationBadgeStyles(
                           currentPet.vaccination_status
                         )}`}
                       >
@@ -483,7 +476,7 @@ export default function AdoptionGallery({ session }) {
                       </span>
                     </div>
 
-                    <p className="text-xs text-slate-600 leading-relaxed border-l-2 border-[#5C0612]/30 pl-3 py-0.5 max-h-24 overflow-y-auto">
+                    <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-h-24 overflow-y-auto">
                       {currentPet.about_text ||
                         'Campus companion currently under MDC care and ready for a loving home.'}
                     </p>
@@ -502,7 +495,7 @@ export default function AdoptionGallery({ session }) {
                       }));
                       setShowApplyForm(true);
                     }}
-                    className="w-full py-3 bg-[#5C0612] hover:bg-[#42040B] text-white font-semibold rounded-xl border-b-2 border-[#D4AF37] shadow-sm transition-colors text-xs"
+                    className="w-full h-11 bg-[#6B0F1A] hover:bg-[#520B13] text-white font-semibold rounded-lg transition-colors text-sm"
                   >
                     Apply to Adopt {currentPet.name}
                   </button>
@@ -534,10 +527,10 @@ export default function AdoptionGallery({ session }) {
                   </button>
                 </div>
 
-                <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                <div className="w-full bg-[#E5E1D8] dark:bg-[#272730] h-1 rounded-full overflow-hidden">
                   <div
                     style={{ width: `${progressPercent}%` }}
-                    className="h-full bg-gradient-to-r from-[#5C0612] to-[#D4AF37] transition-all duration-300 rounded-full"
+                    className="h-full bg-[#6B0F1A] dark:bg-[#DFBE6F] transition-[width] duration-200 rounded-full"
                   />
                 </div>
               </div>
@@ -546,19 +539,19 @@ export default function AdoptionGallery({ session }) {
         </div>
 
         {/* Right Column: My Applications */}
-        <div className="lg:col-span-6 xl:col-span-7 w-full bg-white border border-slate-200 rounded-3xl p-5 md:p-6 shadow-xs flex flex-col justify-between gap-4">
+        <div className="lg:col-span-6 xl:col-span-7 w-full bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl p-5 md:p-6 flex flex-col justify-between gap-4">
           <div className="space-y-4 w-full">
-            <div className="border-b border-slate-100 pb-4 flex justify-between items-center gap-3">
+            <div className="border-b border-[#ECE8E1] dark:border-[#24242C] pb-4 flex justify-between items-center gap-3">
               <div>
-                <h3 className="text-base font-bold text-slate-900">My Adoption Applications</h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">My Adoption Applications</h3>
+                <p className="text-xs text-zinc-500 mt-0.5">
                   Track review decisions and pickup instructions.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={fetchMyTrackingLogs}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 bg-white rounded-xl transition-colors shrink-0"
+                className="inline-flex items-center gap-1.5 h-8 px-3 border border-[#E5E1D8] dark:border-[#2C2C36] text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:bg-[#F1EFEA] dark:hover:bg-[#1E1E25] bg-white dark:bg-[#1B1B21] rounded-lg transition-colors shrink-0"
               >
                 <RotateCw className="w-3.5 h-3.5 text-slate-500" />
                 <span>Refresh</span>

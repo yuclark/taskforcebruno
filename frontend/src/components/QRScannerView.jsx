@@ -11,7 +11,6 @@ import {
   Search,
   ShieldAlert,
   ShieldCheck,
-  Sparkles,
   Video,
   X,
 } from 'lucide-react';
@@ -345,63 +344,67 @@ export default function QRScannerView({ onProfileIdentified }) {
         </div>
 
         {isPetQuarantined(petData) && (
-          <div className="p-3 bg-rose-950/80 border border-rose-500/70 rounded-xl text-rose-100 text-xs space-y-1">
-            <div className="flex items-center gap-1.5 font-bold text-rose-200 uppercase tracking-wider text-[10px]">
-              <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0" />
+          <div className="p-3 bg-rose-50 dark:bg-rose-500/12 border border-rose-200 dark:border-rose-500/30 rounded-lg text-rose-900 dark:text-rose-200 text-xs space-y-1">
+            <div className="flex items-center gap-1.5 font-semibold text-rose-800 dark:text-rose-300 text-xs">
+              <ShieldAlert className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>14-Day Health Observation (RA 9482)</span>
             </div>
-            <p className="text-[11px] leading-relaxed text-rose-200">
+            <p className="text-xs leading-relaxed">
               Currently under routine 14-day campus observation. Please <strong>do not feed, touch, or handle</strong>.
             </p>
           </div>
         )}
 
-        <div className="border-b border-slate-800 pb-3 flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="text-xl font-bold text-white tracking-tight">{petData.name}</h3>
-          <span className="text-xs font-medium text-slate-400">
-            {petData.species} &bull; {petData.breed || 'Domestic Mix'}
+        <div className="border-b border-[#ECE8E1] dark:border-[#24242C] pb-3 flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="font-editorial text-xl font-semibold text-zinc-900 dark:text-zinc-100 tracking-tight">
+            {petData.name}
+          </h3>
+          <span className="text-xs font-medium text-zinc-500">
+            {petData.species} · {petData.breed || 'Domestic Mix'}
           </span>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-          <div className="bg-slate-800/60 p-2 rounded-xl border border-slate-700/50">
-            <span className="text-[10px] text-slate-400 block">Sex</span>
-            <span className="text-xs font-bold text-slate-100">{petData.gender || 'Unknown'}</span>
+          <div className="bg-[#FAF9F6] dark:bg-[#1E1E25] p-2 rounded-lg border border-[#E5E1D8] dark:border-[#2C2C36]">
+            <span className="text-[11px] text-zinc-500 block">Sex</span>
+            <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">{petData.gender || 'Unknown'}</span>
           </div>
-          <div className="bg-slate-800/60 p-2 rounded-xl border border-slate-700/50">
-            <span className="text-[10px] text-slate-400 block">Age</span>
-            <span className="text-xs font-bold text-slate-100">{petData.age || 'Adult'}</span>
+          <div className="bg-[#FAF9F6] dark:bg-[#1E1E25] p-2 rounded-lg border border-[#E5E1D8] dark:border-[#2C2C36]">
+            <span className="text-[11px] text-zinc-500 block">Age</span>
+            <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">{petData.age || 'Adult'}</span>
           </div>
-          <div className="bg-slate-800/60 p-2 rounded-xl border border-slate-700/50">
-            <span className="text-[10px] text-slate-400 block">Weight</span>
-            <span className="text-xs font-bold text-slate-100 font-mono">{petData.weight || 'N/A'}</span>
+          <div className="bg-[#FAF9F6] dark:bg-[#1E1E25] p-2 rounded-lg border border-[#E5E1D8] dark:border-[#2C2C36]">
+            <span className="text-[11px] text-zinc-500 block">Weight</span>
+            <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 font-mono tabular-nums">
+              {petData.weight || 'N/A'}
+            </span>
           </div>
-          <div className="bg-slate-800/60 p-2 rounded-xl border border-slate-700/50">
-            <span className="text-[10px] text-slate-400 block">Size</span>
-            <span className="text-xs font-bold text-slate-100">{petData.size || 'Medium'}</span>
+          <div className="bg-[#FAF9F6] dark:bg-[#1E1E25] p-2 rounded-lg border border-[#E5E1D8] dark:border-[#2C2C36]">
+            <span className="text-[11px] text-zinc-500 block">Size</span>
+            <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">{petData.size || 'Medium'}</span>
           </div>
         </div>
 
-        <div className="bg-slate-950/70 p-3 rounded-xl border border-slate-800 space-y-2 text-xs text-slate-300">
+        <div className="bg-[#FAF9F6] dark:bg-[#121216] p-3 rounded-lg border border-[#E5E1D8] dark:border-[#272730] space-y-2 text-xs text-zinc-600 dark:text-zinc-300">
           <div className="flex justify-between items-center gap-2">
-            <span className="text-slate-400 inline-flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#D4AF37]" />
+            <span className="text-zinc-500 inline-flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#6B0F1A] dark:text-[#DFBE6F]" aria-hidden="true" />
               Campus Zone
             </span>
-            <strong className="text-white font-medium truncate">
+            <strong className="text-zinc-900 dark:text-zinc-100 font-medium truncate">
               {petData.found_near || 'CIT-U Grounds'}
             </strong>
           </div>
-          <div className="flex justify-between items-center gap-2 pt-2 border-t border-slate-800">
-            <span className="text-slate-400 inline-flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
+          <div className="flex justify-between items-center gap-2 pt-2 border-t border-[#ECE8E1] dark:border-[#24242C]">
+            <span className="text-zinc-500 inline-flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
               TNR Sterilized
             </span>
             <span
-              className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
+              className={`px-2 py-0.5 rounded-md text-[11px] font-medium ${
                 petData.spayed_neutered
-                  ? 'bg-sky-950 text-sky-300 border border-sky-800/60'
-                  : 'bg-slate-800 text-slate-400'
+                  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                  : 'bg-[#F1EFEA] text-zinc-600'
               }`}
             >
               {petData.spayed_neutered ? 'Yes' : 'No'}
@@ -410,29 +413,29 @@ export default function QRScannerView({ onProfileIdentified }) {
         </div>
 
         {petData.about_text && (
-          <p className="bg-slate-950/40 p-3 rounded-xl border border-slate-800 text-xs text-slate-300 leading-relaxed">
+          <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
             {petData.about_text}
           </p>
         )}
       </div>
 
-      <div className="pt-3 border-t border-slate-800 space-y-2">
+      <div className="pt-3 border-t border-[#ECE8E1] dark:border-[#24242C] space-y-2">
         {onProfileIdentified && (
           <button
             type="button"
             onClick={() => onProfileIdentified(petData.pet_id)}
-            className="w-full py-2.5 bg-[#5C0612] hover:bg-[#700816] text-white rounded-xl text-xs font-semibold border border-[#D4AF37]/40 shadow-sm transition-colors flex items-center justify-center gap-2"
+            className="w-full h-10 bg-[#6B0F1A] hover:bg-[#520B13] text-white rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-2"
           >
             <span>Open Full Health &amp; Welfare Profile</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         )}
         <button
           type="button"
           onClick={onReset}
-          className="w-full py-2 bg-slate-800/70 hover:bg-slate-800 text-slate-300 hover:text-white rounded-xl text-xs font-medium border border-slate-700 transition-colors flex items-center justify-center gap-1.5"
+          className="w-full h-9 bg-[#F7F6F3] dark:bg-[#1E1E25] hover:bg-[#EFECE5] dark:hover:bg-[#272730] text-zinc-700 dark:text-zinc-200 rounded-lg text-xs font-medium border border-[#E5E1D8] dark:border-[#2C2C36] transition-colors flex items-center justify-center gap-1.5"
         >
-          <RotateCw className="w-3.5 h-3.5" />
+          <RotateCw className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Scan Another Animal</span>
         </button>
       </div>
@@ -440,57 +443,34 @@ export default function QRScannerView({ onProfileIdentified }) {
   );
 
   return (
-    <div className="w-full max-w-6xl xl:max-w-7xl mx-auto flex flex-col gap-5 pb-6 text-slate-100">
-      {/* Page Intro */}
-      <div className="bg-white rounded-2xl p-4 sm:p-5 md:p-6 border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#5C0612] block mb-1">
-            Animal Identification
-          </span>
-          <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
-            Collar QR Scanner &amp; Visual Trait Search
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl leading-relaxed">
-            Scan a companion&apos;s collar QR tag, upload a photo, or describe an untagged animal&apos;s appearance to find its record.
-          </p>
-        </div>
+    <div className="w-full max-w-6xl xl:max-w-7xl mx-auto flex flex-col gap-5 pb-8 text-zinc-900 dark:text-zinc-100">
+      <p className="text-sm text-zinc-600 dark:text-zinc-400">
+        Scan a companion&apos;s collar QR tag, upload a photo, or describe an untagged animal&apos;s appearance to locate its campus record.
+      </p>
 
-        <div className="flex flex-wrap gap-2 text-xs font-medium text-slate-600 shrink-0">
-          <span className="inline-flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
-            <Camera className="w-3.5 h-3.5 text-[#5C0612]" />
-            Camera Scan
-          </span>
-          <span className="inline-flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
-            <ImageIcon className="w-3.5 h-3.5 text-[#5C0612]" />
-            Photo Upload
-          </span>
-          <span className="inline-flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
-            <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-            Trait Search
-          </span>
-        </div>
-      </div>
-
-      {/* Dual Modality Cards */}
+      {/* Dual Modality Workspace — Surface-Matched Light & Dark Cards */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
         {/* Card 1: QR Scanner */}
-        <div className="bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-800 shadow-lg overflow-hidden flex flex-col justify-between p-4 sm:p-6">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-4 mb-4 gap-2">
+        <section className="bg-white dark:bg-[#16161B] rounded-xl border border-[#E5E1D8] dark:border-[#272730] overflow-hidden flex flex-col justify-between p-5 sm:p-6">
+          <div className="flex items-center justify-between border-b border-[#ECE8E1] dark:border-[#24242C] pb-4 mb-5 gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-[#5C0612] border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] shrink-0">
-                <QrCode className="w-4 h-4" />
+              <div className="w-9 h-9 rounded-lg bg-[#6B0F1A]/10 dark:bg-[#DFBE6F]/12 text-[#6B0F1A] dark:text-[#DFBE6F] flex items-center justify-center shrink-0">
+                <QrCode className="w-4 h-4" aria-hidden="true" />
               </div>
               <div className="min-w-0">
-                <h3 className="text-sm sm:text-base font-bold text-white truncate">Collar QR Scanner</h3>
-                <p className="text-[11px] text-slate-400">Scan collar tag or enter ID</p>
+                <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100 truncate">
+                  Collar QR Scanner
+                </h2>
+                <p className="text-xs text-zinc-500">Scan collar tag or enter ID</p>
               </div>
             </div>
 
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300 shrink-0">
+            <span className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-md bg-[#F7F6F3] dark:bg-[#1E1E25] border border-[#E5E1D8] dark:border-[#2C2C36] text-zinc-600 dark:text-zinc-300 shrink-0">
               <span
-                className={`w-2 h-2 rounded-full ${
-                  card1PetData ? 'bg-sky-400' : isActiveCamera ? 'bg-emerald-400' : 'bg-slate-500'
+                className={`w-1.5 h-1.5 rounded-full ${
+                  card1PetData ? 'bg-sky-500' : isActiveCamera ? 'bg-emerald-500' : 'bg-zinc-400'
                 }`}
+                aria-hidden="true"
               />
               {card1PetData ? 'Loaded' : isActiveCamera ? 'Live' : 'Ready'}
             </span>
@@ -498,8 +478,8 @@ export default function QRScannerView({ onProfileIdentified }) {
 
           {loadingCard1Profile ? (
             <div className="my-auto py-16 text-center space-y-3">
-              <div className="w-8 h-8 border-3 border-slate-700 border-t-[#D4AF37] rounded-full animate-spin mx-auto" />
-              <p className="text-xs text-slate-300">Loading animal profile...</p>
+              <div className="w-7 h-7 border-2 border-[#E5E1D8] dark:border-zinc-800 border-t-[#6B0F1A] dark:border-t-[#DFBE6F] rounded-full animate-spin mx-auto" />
+              <p className="text-xs text-zinc-500">Loading animal profile…</p>
             </div>
           ) : card1PetData ? (
             renderEmbeddedProfile(card1PetData, () => {
@@ -509,7 +489,8 @@ export default function QRScannerView({ onProfileIdentified }) {
           ) : (
             <div className="flex flex-col gap-4 flex-1 justify-between">
               <div className="flex flex-col items-center">
-                <div className="w-full max-w-[260px] aspect-square rounded-2xl bg-slate-950 border-2 border-slate-800 relative flex items-center justify-center overflow-hidden">
+                {/* Dark optical viewfinder strictly for the camera lens */}
+                <div className="w-full max-w-[260px] aspect-square rounded-xl bg-zinc-950 border border-zinc-800 relative flex items-center justify-center overflow-hidden">
                   <video
                     ref={videoRef}
                     className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-200 ${
@@ -517,55 +498,55 @@ export default function QRScannerView({ onProfileIdentified }) {
                     }`}
                   />
 
-                  <div className="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-[#D4AF37] rounded-tl z-20" />
-                  <div className="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-[#D4AF37] rounded-tr z-20" />
-                  <div className="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-[#D4AF37] rounded-bl z-20" />
-                  <div className="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-[#D4AF37] rounded-br z-20" />
+                  <div className="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-[#DFBE6F] rounded-tl z-20" />
+                  <div className="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-[#DFBE6F] rounded-tr z-20" />
+                  <div className="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-[#DFBE6F] rounded-bl z-20" />
+                  <div className="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-[#DFBE6F] rounded-br z-20" />
 
                   {isActiveCamera && (
-                    <div className="absolute left-3 right-3 h-0.5 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent animate-scanline z-20" />
+                    <div className="absolute left-3 right-3 h-0.5 bg-gradient-to-r from-transparent via-[#DFBE6F] to-transparent animate-scanline z-20" />
                   )}
 
                   {isQrProcessing && !isActiveCamera ? (
                     <div className="text-center space-y-2 z-10 px-4">
-                      <div className="w-6 h-6 border-2 border-slate-700 border-t-[#D4AF37] rounded-full animate-spin mx-auto" />
-                      <span className="text-xs text-[#D4AF37] font-medium block">{qrStatusMessage}</span>
+                      <div className="w-6 h-6 border-2 border-zinc-700 border-t-[#DFBE6F] rounded-full animate-spin mx-auto" />
+                      <span className="text-xs text-[#DFBE6F] font-medium block">{qrStatusMessage}</span>
                     </div>
                   ) : !isActiveCamera ? (
                     <div className="flex flex-col items-center justify-center text-center p-4 z-10">
-                      <div className="w-12 h-12 rounded-2xl bg-slate-900 border border-slate-700 flex items-center justify-center text-[#D4AF37] mb-2">
-                        <Camera className="w-6 h-6" />
+                      <div className="w-11 h-11 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-[#DFBE6F] mb-2.5">
+                        <Camera className="w-5 h-5" aria-hidden="true" />
                       </div>
                       <p className="text-xs font-semibold text-white">Camera Viewfinder</p>
-                      <p className="text-[11px] text-slate-400 mt-0.5">Tap below to start scanning</p>
+                      <p className="text-xs text-zinc-400 mt-0.5">Start live camera or take a photo</p>
                     </div>
                   ) : (
                     <div className="absolute bottom-3 inset-x-0 text-center pointer-events-none z-20">
-                      <span className="text-[10px] bg-black/75 text-[#D4AF37] border border-[#D4AF37]/30 px-2.5 py-0.5 rounded-full font-medium">
+                      <span className="text-[11px] bg-black/75 text-[#DFBE6F] px-2.5 py-0.5 rounded-md font-medium">
                         Center QR code in frame
                       </span>
                     </div>
                   )}
                 </div>
 
-                <div className="mt-3 flex flex-wrap gap-2 justify-center w-full">
+                <div className="mt-4 flex flex-wrap gap-2 justify-center w-full">
                   {!isActiveCamera ? (
                     <>
                       <button
                         type="button"
                         onClick={startCameraStream}
                         disabled={isQrProcessing}
-                        className="inline-flex items-center gap-2 bg-[#5C0612] hover:bg-[#700816] text-white px-4 py-2.5 rounded-xl text-xs font-semibold border border-[#D4AF37]/40 shadow-sm transition-colors"
+                        className="inline-flex items-center gap-2 bg-[#6B0F1A] hover:bg-[#520B13] text-white h-10 px-4 rounded-lg text-xs font-semibold transition-colors"
                       >
-                        <Video className="w-4 h-4 text-[#D4AF37]" />
+                        <Video className="w-4 h-4" aria-hidden="true" />
                         <span>Start Live Viewfinder</span>
                       </button>
 
                       <label
                         htmlFor="qr-direct-camera-input"
-                        className="inline-flex items-center gap-2 bg-amber-500/15 hover:bg-amber-500/25 text-[#D4AF37] px-4 py-2.5 rounded-xl text-xs font-semibold border border-[#D4AF37]/40 transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-2 bg-[#F7F6F3] dark:bg-[#1E1E25] hover:bg-[#EFECE5] dark:hover:bg-[#272730] text-zinc-800 dark:text-zinc-200 h-10 px-4 rounded-lg text-xs font-medium border border-[#D8D3C9] dark:border-[#2C2C36] transition-colors cursor-pointer"
                       >
-                        <Camera className="w-4 h-4" />
+                        <Camera className="w-4 h-4 text-[#6B0F1A] dark:text-[#DFBE6F]" aria-hidden="true" />
                         <span>Take Photo</span>
                         <input
                           type="file"
@@ -582,22 +563,22 @@ export default function QRScannerView({ onProfileIdentified }) {
                     <button
                       type="button"
                       onClick={stopCameraStream}
-                      className="inline-flex items-center gap-1.5 bg-rose-950/90 hover:bg-rose-900 border border-rose-700 text-rose-100 px-4 py-2 rounded-xl text-xs font-semibold transition-colors"
+                      className="inline-flex items-center gap-1.5 bg-rose-700 hover:bg-rose-800 text-white h-10 px-4 rounded-lg text-xs font-semibold transition-colors"
                     >
-                      <X className="w-3.5 h-3.5" />
+                      <X className="w-4 h-4" aria-hidden="true" />
                       <span>Stop Camera</span>
                     </button>
                   )}
                 </div>
 
                 {qrErrorMessage && (
-                  <div className="mt-3 text-xs text-rose-200 bg-rose-950/70 border border-rose-800 px-3.5 py-2.5 rounded-xl w-full text-center leading-relaxed">
+                  <div className="mt-3 text-xs text-rose-800 dark:text-rose-200 bg-rose-50 dark:bg-rose-500/12 border border-rose-200 dark:border-rose-500/30 px-3.5 py-2.5 rounded-lg w-full text-center leading-relaxed">
                     {qrErrorMessage}
                   </div>
                 )}
               </div>
 
-              <div className="pt-2 border-t border-slate-800">
+              <div className="pt-3 border-t border-[#ECE8E1] dark:border-[#24242C]">
                 <input
                   type="file"
                   id="qr-file-input"
@@ -608,31 +589,32 @@ export default function QRScannerView({ onProfileIdentified }) {
                 />
                 <label
                   htmlFor="qr-file-input"
-                  className={`w-full flex items-center justify-center gap-2 border border-slate-700 hover:border-[#D4AF37]/50 bg-slate-800/50 hover:bg-slate-800 py-2.5 px-4 rounded-xl text-xs font-medium transition-colors cursor-pointer text-slate-200 ${
+                  className={`w-full flex items-center justify-center gap-2 border border-[#D8D3C9] dark:border-[#2C2C36] hover:border-[#6B0F1A]/40 bg-[#FAF9F6] dark:bg-[#1E1E25] hover:bg-[#F1EFEA] dark:hover:bg-[#272730] h-10 px-4 rounded-lg text-xs font-medium transition-colors cursor-pointer text-zinc-700 dark:text-zinc-200 ${
                     isQrProcessing ? 'opacity-40 pointer-events-none' : ''
                   }`}
                 >
-                  <ImageIcon className="w-4 h-4 text-[#D4AF37]" />
+                  <ImageIcon className="w-4 h-4 text-[#6B0F1A] dark:text-[#DFBE6F]" aria-hidden="true" />
                   <span>Upload QR Photo from Gallery</span>
                 </label>
               </div>
 
-              <div className="bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800">
-                <label htmlFor="manual-pet-id" className="block text-xs font-medium text-slate-400 mb-1.5">
+              <div className="pt-3 border-t border-[#ECE8E1] dark:border-[#24242C]">
+                <label htmlFor="manual-pet-id" className="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">
                   Or enter a Tag ID directly
                 </label>
                 <form onSubmit={handleManualSubmit} className="flex gap-2">
                   <input
                     id="manual-pet-id"
                     type="text"
+                    spellCheck={false}
                     value={manualId}
                     onChange={(e) => setManualId(e.target.value)}
-                    placeholder="e.g. PET-001 or STRAY-004"
-                    className="flex-1 min-w-0 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 text-white placeholder-slate-500 font-mono"
+                    placeholder="e.g. PET-001 or STRAY-004…"
+                    className="flex-1 min-w-0 bg-white dark:bg-[#121216] border border-[#D8D3C9] dark:border-[#2C2C36] rounded-lg px-3.5 h-10 text-base sm:text-sm focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 font-mono"
                   />
                   <button
                     type="submit"
-                    className="shrink-0 bg-[#5C0612] hover:bg-[#720817] px-4 py-2 rounded-xl text-xs font-semibold border border-[#D4AF37]/30 text-white transition-colors"
+                    className="shrink-0 bg-[#6B0F1A] hover:bg-[#520B13] h-10 px-4 rounded-lg text-xs font-semibold text-white transition-colors"
                   >
                     Search
                   </button>
@@ -640,26 +622,29 @@ export default function QRScannerView({ onProfileIdentified }) {
               </div>
             </div>
           )}
-        </div>
+        </section>
 
         {/* Card 2: Trait Search */}
-        <div className="bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-800 shadow-lg overflow-hidden flex flex-col justify-between p-4 sm:p-6">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-4 mb-4 gap-2">
+        <section className="bg-white dark:bg-[#16161B] rounded-xl border border-[#E5E1D8] dark:border-[#272730] overflow-hidden flex flex-col justify-between p-5 sm:p-6">
+          <div className="flex items-center justify-between border-b border-[#ECE8E1] dark:border-[#24242C] pb-4 mb-5 gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
-                <Sparkles className="w-4 h-4" />
+              <div className="w-9 h-9 rounded-lg bg-[#F1EFEA] dark:bg-[#1E1E25] text-[#A67C1E] dark:text-[#DFBE6F] flex items-center justify-center shrink-0">
+                <Search className="w-4 h-4" aria-hidden="true" />
               </div>
               <div className="min-w-0">
-                <h3 className="text-sm sm:text-base font-bold text-white truncate">Visual Trait Search</h3>
-                <p className="text-[11px] text-slate-400">Find untagged animals by description</p>
+                <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100 truncate">
+                  Visual Trait Search
+                </h2>
+                <p className="text-xs text-zinc-500">Find untagged animals by description</p>
               </div>
             </div>
 
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300 shrink-0">
+            <span className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-md bg-[#F7F6F3] dark:bg-[#1E1E25] border border-[#E5E1D8] dark:border-[#2C2C36] text-zinc-600 dark:text-zinc-300 shrink-0">
               <span
-                className={`w-2 h-2 rounded-full ${
-                  card2PetData ? 'bg-sky-400' : aiCandidates.length > 0 ? 'bg-emerald-400' : 'bg-slate-500'
+                className={`w-1.5 h-1.5 rounded-full ${
+                  card2PetData ? 'bg-sky-500' : aiCandidates.length > 0 ? 'bg-emerald-500' : 'bg-zinc-400'
                 }`}
+                aria-hidden="true"
               />
               {card2PetData ? 'Loaded' : aiCandidates.length > 0 ? `${aiCandidates.length} Matches` : 'Ready'}
             </span>
@@ -667,8 +652,8 @@ export default function QRScannerView({ onProfileIdentified }) {
 
           {loadingCard2Profile ? (
             <div className="my-auto py-16 text-center space-y-3">
-              <div className="w-8 h-8 border-3 border-slate-700 border-t-[#D4AF37] rounded-full animate-spin mx-auto" />
-              <p className="text-xs text-slate-300">Loading matched profile...</p>
+              <div className="w-7 h-7 border-2 border-[#E5E1D8] dark:border-zinc-800 border-t-[#6B0F1A] dark:border-t-[#DFBE6F] rounded-full animate-spin mx-auto" />
+              <p className="text-xs text-zinc-500">Loading matched profile…</p>
             </div>
           ) : card2PetData ? (
             renderEmbeddedProfile(card2PetData, () => {
@@ -679,8 +664,8 @@ export default function QRScannerView({ onProfileIdentified }) {
           ) : (
             <div className="flex flex-col gap-4 flex-1 justify-between">
               <div>
-                <span className="text-xs font-medium text-slate-400 block mb-2">
-                  Quick search examples:
+                <span className="text-xs font-medium text-zinc-500 block mb-2">
+                  Quick search examples
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {QUICK_PRESETS.map((preset) => (
@@ -688,7 +673,7 @@ export default function QRScannerView({ onProfileIdentified }) {
                       key={preset}
                       type="button"
                       onClick={() => setPetDescription(preset)}
-                      className="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1.5 rounded-lg border border-slate-700 transition-colors"
+                      className="text-xs bg-[#F7F6F3] dark:bg-[#1E1E25] hover:bg-[#EFECE5] dark:hover:bg-[#272730] text-zinc-700 dark:text-zinc-200 px-2.5 py-1.5 rounded-lg border border-[#E5E1D8] dark:border-[#2C2C36] transition-colors"
                     >
                       {preset}
                     </button>
@@ -700,7 +685,7 @@ export default function QRScannerView({ onProfileIdentified }) {
                 {aiCandidates.length > 0 ? (
                   <div className="space-y-2 animate-fade-in">
                     <div className="flex justify-between items-center px-1">
-                      <span className="text-xs font-semibold text-[#D4AF37]">
+                      <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
                         Top Matches ({aiCandidates.length})
                       </span>
                       <button
@@ -709,7 +694,7 @@ export default function QRScannerView({ onProfileIdentified }) {
                           setAiCandidates([]);
                           setPetDescription('');
                         }}
-                        className="text-xs text-rose-300 hover:text-rose-200 font-medium"
+                        className="text-xs text-rose-700 dark:text-rose-400 hover:underline font-medium"
                       >
                         Clear
                       </button>
@@ -719,23 +704,23 @@ export default function QRScannerView({ onProfileIdentified }) {
                       {aiCandidates.map((candidate, idx) => (
                         <div
                           key={candidate.pet_id}
-                          className="p-2.5 border border-slate-800 bg-slate-950/70 rounded-2xl flex items-center justify-between gap-3 hover:border-slate-700 transition-colors"
+                          className="p-2.5 border border-[#E5E1D8] dark:border-[#272730] bg-[#FAF9F6] dark:bg-[#121216] rounded-lg flex items-center justify-between gap-3"
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <img
                               src={safeImageUrl(candidate.primary_image, DEFAULT_PET_IMAGE)}
                               alt={candidate.name}
-                              className="w-11 h-11 object-cover rounded-xl border border-slate-700 shrink-0"
+                              className="w-11 h-11 object-cover rounded-lg border border-[#E5E1D8] dark:border-[#2C2C36] shrink-0"
                             />
                             <div className="min-w-0 text-xs">
-                              <div className="font-bold text-white truncate flex items-center gap-1.5">
+                              <div className="font-semibold text-zinc-900 dark:text-zinc-100 truncate flex items-center gap-1.5">
                                 <span className="truncate">{candidate.name}</span>
-                                <span className="text-[10px] bg-amber-500/15 text-amber-300 px-1.5 py-0.5 rounded font-mono font-semibold shrink-0">
+                                <span className="text-[11px] bg-[#F1EFEA] dark:bg-[#24242C] text-zinc-600 dark:text-zinc-300 px-1.5 py-0.5 rounded font-mono shrink-0">
                                   #{idx + 1}
                                 </span>
                               </div>
-                              <div className="text-[11px] text-slate-400 truncate mt-0.5">
-                                {candidate.species} &bull; {candidate.breed || 'Mixed'} &bull;{' '}
+                              <div className="text-xs text-zinc-500 truncate mt-0.5">
+                                {candidate.species} · {candidate.breed || 'Mixed'} ·{' '}
                                 {candidate.found_near || 'Campus'}
                               </div>
                             </div>
@@ -744,7 +729,7 @@ export default function QRScannerView({ onProfileIdentified }) {
                           <button
                             type="button"
                             onClick={() => resolveCard2Profile(candidate.pet_id)}
-                            className="px-3 py-1.5 bg-[#5C0612] hover:bg-[#720817] text-white border border-[#D4AF37]/30 text-xs font-semibold rounded-xl shrink-0 transition-colors"
+                            className="px-3 py-1.5 bg-[#6B0F1A] hover:bg-[#520B13] text-white text-xs font-medium rounded-lg shrink-0 transition-colors"
                           >
                             View
                           </button>
@@ -753,20 +738,24 @@ export default function QRScannerView({ onProfileIdentified }) {
                     </div>
                   </div>
                 ) : (
-                  <div className="flex flex-col items-center justify-center text-center p-5 border border-dashed border-slate-800 rounded-2xl bg-slate-950/40 text-slate-400">
+                  <div className="flex flex-col items-center justify-center text-center p-5 border border-dashed border-[#D8D3C9] dark:border-[#2C2C36] rounded-xl bg-[#FAF9F6] dark:bg-[#121216] text-zinc-500">
                     {isAiProcessing ? (
                       <div className="space-y-2 py-4">
-                        <div className="w-7 h-7 border-2 border-slate-700 border-t-[#D4AF37] rounded-full animate-spin mx-auto" />
-                        <span className="text-xs text-[#D4AF37] block font-medium">{aiStatusMessage}</span>
+                        <div className="w-6 h-6 border-2 border-[#E5E1D8] dark:border-zinc-700 border-t-[#6B0F1A] dark:border-t-[#DFBE6F] rounded-full animate-spin mx-auto" />
+                        <span className="text-xs text-zinc-700 dark:text-zinc-300 block font-medium">
+                          {aiStatusMessage}
+                        </span>
                       </div>
                     ) : (
                       <>
-                        <div className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 mb-2">
-                          <Search className="w-5 h-5" />
+                        <div className="w-10 h-10 rounded-lg bg-white dark:bg-[#1E1E25] border border-[#E5E1D8] dark:border-[#2C2C36] flex items-center justify-center text-zinc-400 mb-2.5">
+                          <Search className="w-4 h-4" aria-hidden="true" />
                         </div>
-                        <p className="text-xs font-semibold text-slate-200">Describe an animal to search</p>
-                        <p className="text-xs text-slate-400 mt-0.5 max-w-xs leading-relaxed">
-                          Include coat color, species (e.g. aspin, puspin), or where you saw it on campus.
+                        <p className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">
+                          Describe an animal to search
+                        </p>
+                        <p className="text-xs text-zinc-500 mt-0.5 max-w-xs leading-relaxed">
+                          Include coat color, species (aspin, puspin), or the campus building where you saw it.
                         </p>
                       </>
                     )}
@@ -774,14 +763,14 @@ export default function QRScannerView({ onProfileIdentified }) {
                 )}
 
                 {aiErrorMessage && (
-                  <div className="mt-2 text-xs text-rose-200 bg-rose-950/50 border border-rose-800 px-3.5 py-2 rounded-xl text-center">
+                  <div className="mt-2 text-xs text-rose-800 dark:text-rose-200 bg-rose-50 dark:bg-rose-500/12 border border-rose-200 dark:border-rose-500/30 px-3.5 py-2 rounded-lg text-center">
                     {aiErrorMessage}
                   </div>
                 )}
               </div>
 
-              <div className="bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800 space-y-2">
-                <label htmlFor="trait-search-input" className="block text-xs font-medium text-slate-400">
+              <div className="pt-3 border-t border-[#ECE8E1] dark:border-[#24242C] space-y-2">
+                <label htmlFor="trait-search-input" className="block text-xs font-medium text-zinc-600 dark:text-zinc-400">
                   Appearance &amp; location description
                 </label>
                 <form onSubmit={handleAISearchSubmit} className="space-y-2.5">
@@ -791,51 +780,30 @@ export default function QRScannerView({ onProfileIdentified }) {
                     maxLength={300}
                     value={petDescription}
                     onChange={(e) => setPetDescription(e.target.value)}
-                    placeholder="e.g. Orange tabby cat with white paws near the canteen..."
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 text-white placeholder-slate-500 resize-none leading-relaxed"
+                    placeholder="e.g. Orange tabby cat with white paws near the canteen…"
+                    className="w-full bg-white dark:bg-[#121216] border border-[#D8D3C9] dark:border-[#2C2C36] rounded-lg p-3 text-base sm:text-sm focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 resize-none leading-relaxed"
                   />
                   <button
                     type="submit"
                     disabled={isAiProcessing || !petDescription.trim()}
-                    className="w-full bg-[#5C0612] hover:bg-[#700816] text-white py-2.5 rounded-xl border border-[#D4AF37]/40 text-xs font-semibold transition-colors disabled:opacity-40 flex items-center justify-center gap-2"
+                    className="w-full bg-[#6B0F1A] hover:bg-[#520B13] text-white h-10 rounded-lg text-xs font-semibold transition-colors disabled:opacity-40 flex items-center justify-center gap-2"
                   >
-                    <Search className="w-4 h-4 text-[#D4AF37]" />
-                    <span>{isAiProcessing ? 'Searching...' : 'Search by Description'}</span>
+                    <Search className="w-4 h-4" aria-hidden="true" />
+                    <span>{isAiProcessing ? 'Searching…' : 'Search by Description'}</span>
                   </button>
                 </form>
               </div>
             </div>
           )}
-        </div>
+        </section>
       </div>
 
-      {/* Scanning Tips */}
-      <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs text-slate-700 space-y-3">
-        <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-[#5C0612]/10 text-[#5C0612] flex items-center justify-center">
-            <Info className="w-4 h-4" />
-          </div>
-          <h4 className="font-bold text-slate-900 text-sm">Scanning Tips</h4>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2 border-t border-slate-100 text-xs leading-relaxed text-slate-600">
-          <div>
-            <span className="font-semibold text-slate-900 block mb-0.5">1. Device Support</span>
-            <p>Works on Android Chrome, iOS Safari, tablets, and laptop webcams.</p>
-          </div>
-          <div>
-            <span className="font-semibold text-slate-900 block mb-0.5">2. Good Lighting</span>
-            <p>Hold the collar QR tag 4–6 inches from the lens in clear lighting for instant detection.</p>
-          </div>
-          <div>
-            <span className="font-semibold text-slate-900 block mb-0.5">3. Private On-Device Scanning</span>
-            <p>QR codes are decoded locally on your device—live camera video is never uploaded.</p>
-          </div>
-          <div>
-            <span className="font-semibold text-slate-900 block mb-0.5">4. Untagged Animals</span>
-            <p>If an animal has no collar tag, use Visual Trait Search to look up matching campus records.</p>
-          </div>
-        </div>
+      {/* Quiet Footer Note (replaces noisy 1-2-3-4 numbered tips card) */}
+      <div className="flex items-start gap-2.5 px-4 py-3 rounded-xl bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+        <Info className="w-4 h-4 text-[#6B0F1A] dark:text-[#DFBE6F] shrink-0 mt-0.5" aria-hidden="true" />
+        <p>
+          QR scanning runs locally on your device—live camera video is never uploaded. Hold the collar tag 4–6 inches from your lens in clear lighting, or use Visual Trait Search for untagged campus animals.
+        </p>
       </div>
     </div>
   );

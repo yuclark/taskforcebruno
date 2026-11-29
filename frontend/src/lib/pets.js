@@ -222,12 +222,17 @@ export function getVaccinationBadgeStyles(statusStr) {
 
 export function isUrgentSightingText(text) {
   const s = String(text || '');
-  return s.includes('[URGENT EMERGENCY]') || s.includes('[🚨 URGENT EMERGENCY]');
+  return (
+    s.includes('[URGENT EMERGENCY]') ||
+    s.includes('[🚨 URGENT EMERGENCY]') ||
+    s.includes('[URGENT]')
+  );
 }
 
 export function stripUrgentPrefix(text) {
   return String(text || '')
     .replace('[🚨 URGENT EMERGENCY]', '')
     .replace('[URGENT EMERGENCY]', '')
+    .replace(/^\[URGENT\]\s*/i, '')
     .trim();
 }

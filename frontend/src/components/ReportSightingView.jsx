@@ -1,13 +1,11 @@
 import { useState, useEffect } from 'react';
 import {
   Siren,
-  HeartPulse,
   PhoneCall,
   ShieldAlert,
   AlertTriangle,
   Camera,
   Image as ImageIcon,
-  ClipboardList,
   X,
 } from 'lucide-react';
 import EmergencyProtocolModal from './EmergencyProtocolModal';
@@ -118,62 +116,43 @@ export default function ReportSightingView({ session, initialZone = '' }) {
   };
 
   return (
-    <div className="w-full max-w-6xl xl:max-w-7xl bg-white border border-slate-200 shadow-sm rounded-2xl sm:rounded-3xl overflow-hidden mx-auto animate-fade-in text-xs text-slate-700 font-sans my-2">
+    <div className="w-full max-w-6xl xl:max-w-7xl bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl overflow-hidden mx-auto animate-fade-in text-xs text-zinc-700 dark:text-zinc-300 font-sans">
       <EmergencyProtocolModal
         isOpen={showProtocolModal}
         onClose={() => setShowProtocolModal(false)}
       />
 
-      {/* Header Banner */}
+      {/* Clean Header Strip */}
       <div
-        className={`px-4 sm:px-6 py-4 border-b flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left select-none transition-colors ${
-          isEmergency ? 'bg-rose-50 border-rose-200' : 'bg-slate-50 border-slate-200'
+        className={`px-4 sm:px-6 py-4 border-b flex flex-wrap items-center justify-between gap-3 text-left transition-colors ${
+          isEmergency
+            ? 'bg-rose-50 dark:bg-rose-500/12 border-rose-200 dark:border-rose-500/30'
+            : 'bg-[#FAF9F6] dark:bg-[#121216] border-[#E5E1D8] dark:border-[#272730]'
         }`}
       >
-        <div>
-          <div className="flex items-center gap-2 mb-1">
-            {isEmergency ? (
-              <Siren className="w-4 h-4 text-rose-600 shrink-0" />
-            ) : (
-              <AlertTriangle className="w-4 h-4 text-[#5C0612] shrink-0" />
-            )}
-            <span
-              className={`text-[11px] font-semibold uppercase tracking-wider ${
-                isEmergency ? 'text-rose-700 font-bold' : 'text-[#5C0612]'
-              }`}
-            >
-              {isEmergency ? 'Urgent Rescue Alert' : 'Campus Animal Sighting'}
-            </span>
-          </div>
-          <h3 className="font-bold text-slate-900 text-base md:text-lg tracking-tight">
-            Report a Campus Animal Sighting
-          </h3>
-          <p className="text-xs text-slate-500 mt-0.5 font-normal max-w-2xl">
-            Report a roaming, injured, or unfamiliar animal on campus so MDC responders and volunteers can assist quickly.
+        <div className="min-w-0">
+          <h2 className="font-semibold text-zinc-900 dark:text-zinc-100 text-base sm:text-lg tracking-tight">
+            {isEmergency ? 'Urgent Rescue Alert' : 'Submit a Sighting Report'}
+          </h2>
+          <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-0.5 max-w-2xl">
+            Share the location and appearance of a roaming, injured, or unfamiliar animal so MDC responders can assist.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap">
-          <button
-            type="button"
-            onClick={() => setShowProtocolModal(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 rounded-xl text-[11px] font-semibold transition-colors shadow-sm"
-          >
-            <HeartPulse className="w-3.5 h-3.5 text-rose-600 shrink-0" />
-            <span>Bite &amp; First-Aid Protocol (RA 9482)</span>
-          </button>
-
-          <span
-            className={`hidden sm:inline-flex items-center gap-1.5 rounded-xl text-[11px] font-semibold px-3 py-1.5 shrink-0 border ${
-              isEmergency
-                ? 'bg-rose-600 text-white border-rose-700 shadow-sm'
-                : 'bg-[#5C0612]/10 text-[#5C0612] border-[#5C0612]/20'
-            }`}
-          >
-            {isEmergency && <ShieldAlert className="w-3.5 h-3.5 shrink-0" />}
-            <span>{isEmergency ? 'Priority Alert' : 'Standard Report'}</span>
-          </span>
-        </div>
+        <span
+          className={`inline-flex items-center gap-1.5 rounded-lg text-xs font-medium px-3 py-1.5 shrink-0 border ${
+            isEmergency
+              ? 'bg-rose-700 text-white border-rose-700'
+              : 'bg-white dark:bg-[#1B1B21] text-zinc-700 dark:text-zinc-200 border-[#E5E1D8] dark:border-[#2C2C36]'
+          }`}
+        >
+          {isEmergency ? (
+            <ShieldAlert className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          ) : (
+            <AlertTriangle className="w-3.5 h-3.5 text-[#6B0F1A] dark:text-[#DFBE6F] shrink-0" aria-hidden="true" />
+          )}
+          <span>{isEmergency ? 'Priority Alert' : 'Standard Report'}</span>
+        </span>
       </div>
 
       {/* Form Body */}
@@ -258,44 +237,45 @@ export default function ReportSightingView({ session, initialZone = '' }) {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                Animal Species *
-              </label>
-              <div className="flex gap-2.5 font-mono text-xs font-bold">
+              <span className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
+                Animal Species <span className="text-rose-600">*</span>
+              </span>
+              <div className="grid grid-cols-3 gap-2 text-xs font-medium">
                 {['Cat', 'Dog', 'Others'].map((type) => (
                   <button
                     type="button"
                     key={type}
                     onClick={() => setAnimalType(type)}
-                    className={`flex-1 py-3 rounded-xl transition-all border ${
+                    className={`h-10 rounded-lg transition-colors border ${
                       animalType === type
-                        ? 'bg-[#5C0612] border-[#5C0612] text-white font-bold shadow-sm'
-                        : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
+                        ? 'bg-[#6B0F1A] border-[#6B0F1A] text-white font-semibold dark:bg-[#991B2E] dark:border-[#991B2E]'
+                        : 'bg-[#F7F6F3] dark:bg-[#1E1E25] border-[#E5E1D8] dark:border-[#2C2C36] text-zinc-700 dark:text-zinc-300 hover:bg-[#EFECE5]'
                     }`}
                   >
-                    {type.toUpperCase()}
+                    {type === 'Others' ? 'Other' : type}
                   </button>
                 ))}
               </div>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
-                  CIT-U Campus Building / Zone *
+                <label htmlFor="sighting-campus-zone" className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                  Campus Building / Zone <span className="text-rose-600">*</span>
                 </label>
                 <button
                   type="button"
                   onClick={() => setShowMapPicker((prev) => !prev)}
-                  className="text-[11px] font-bold text-[#5C0612] hover:underline"
+                  className="text-xs font-medium text-[#6B0F1A] dark:text-[#DFBE6F] hover:underline shrink-0 whitespace-nowrap"
                 >
-                  {showMapPicker ? 'Hide Campus Map' : 'Pin on Campus Map'}
+                  {showMapPicker ? 'Hide Map' : 'Pin on Map'}
                 </button>
               </div>
               <select
+                id="sighting-campus-zone"
                 value={campusZone}
                 onChange={(e) => setCampusZone(e.target.value)}
-                className="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#5C0612]/20 font-semibold text-slate-800 transition-all text-base sm:text-xs"
+                className="w-full px-3.5 py-2.5 bg-white dark:bg-[#121216] border border-[#D8D3C9] dark:border-[#2C2C36] rounded-lg focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] font-medium text-zinc-900 dark:text-zinc-100 transition-colors text-base sm:text-sm"
               >
                 {SIGHTING_CAMPUS_ZONES.map((zone) => (
                   <option key={zone} value={zone}>
@@ -314,43 +294,45 @@ export default function ReportSightingView({ session, initialZone = '' }) {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Specific Landmark or Nearest Room *
+              <label htmlFor="sighting-location-details" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
+                Specific Landmark or Nearest Room <span className="text-rose-600">*</span>
               </label>
               <input
+                id="sighting-location-details"
                 type="text"
                 required
                 value={locationDetails}
                 onChange={(e) => setLocationDetails(e.target.value)}
-                placeholder="e.g. Ground floor stairs near Room 108, or behind the canteen"
-                className="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#5C0612]/20 font-medium text-slate-800 transition-all placeholder-slate-400 text-base sm:text-xs"
+                placeholder="e.g. Ground floor stairs near Room 108, or behind the canteen…"
+                className="w-full px-3.5 py-2.5 bg-white dark:bg-[#121216] border border-[#D8D3C9] dark:border-[#2C2C36] rounded-lg focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] text-zinc-900 dark:text-zinc-100 transition-colors placeholder-zinc-400 text-base sm:text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Appearance &amp; Distinguishing Features *
+              <label htmlFor="sighting-features" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
+                Appearance &amp; Distinguishing Features <span className="text-rose-600">*</span>
               </label>
               <textarea
+                id="sighting-features"
                 rows="4"
                 required
                 value={distinctFeatures}
                 onChange={(e) => setDistinctFeatures(e.target.value)}
-                placeholder="Describe coat colors, ear notch, visible injuries, collar, or behavior..."
-                className="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#5C0612]/20 font-sans leading-relaxed text-slate-800 transition-all resize-none placeholder-slate-400 text-base sm:text-xs"
+                placeholder="Describe coat colors, ear notch, visible injuries, collar, or behavior…"
+                className="w-full p-3 bg-white dark:bg-[#121216] border border-[#D8D3C9] dark:border-[#2C2C36] rounded-lg focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] leading-relaxed text-zinc-900 dark:text-zinc-100 transition-colors resize-none placeholder-zinc-400 text-base sm:text-sm"
               />
             </div>
           </div>
 
           {/* Right Column: Photo Upload */}
           <div className="lg:col-span-5 flex flex-col text-left">
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+            <span className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
               Photo (Optional, Max 5 MB)
-            </label>
+            </span>
 
-            <div className="border-2 border-dashed border-slate-200 bg-slate-50/60 rounded-2xl p-5 flex flex-col items-center justify-center min-h-[240px] relative overflow-hidden">
+            <div className="border border-dashed border-[#D4CEC3] dark:border-[#363642] bg-[#FAF9F6] dark:bg-[#121216] rounded-xl p-5 flex flex-col items-center justify-center min-h-[220px] relative overflow-hidden">
               {imagePreview ? (
-                <div className="w-full h-full min-h-[220px] max-h-[280px] rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-slate-900 relative">
+                <div className="w-full h-full min-h-[210px] max-h-[280px] rounded-lg overflow-hidden border border-[#E5E1D8] dark:border-[#272730] bg-zinc-900 relative">
                   <img src={imagePreview} alt="Sighting preview" className="w-full h-full object-cover" />
                   <button
                     type="button"
@@ -358,21 +340,21 @@ export default function ReportSightingView({ session, initialZone = '' }) {
                       setImageFile(null);
                       setImagePreview(null);
                     }}
-                    className="absolute top-2.5 right-2.5 bg-black/75 hover:bg-black text-white font-mono text-[11px] font-bold py-1.5 px-3 rounded-full shadow inline-flex items-center gap-1 transition-all"
+                    className="absolute top-2.5 right-2.5 bg-black/75 hover:bg-black text-white text-xs font-medium py-1.5 px-3 rounded-lg inline-flex items-center gap-1 transition-colors"
                   >
-                    <X className="w-3.5 h-3.5" />
+                    <X className="w-3.5 h-3.5" aria-hidden="true" />
                     Remove
                   </button>
                 </div>
               ) : (
                 <div className="text-center space-y-3 p-2 w-full">
-                  <div className="w-12 h-12 bg-white border border-slate-200 text-slate-400 rounded-2xl flex items-center justify-center mx-auto shadow-sm">
-                    <Camera className="w-6 h-6" />
+                  <div className="w-11 h-11 bg-white dark:bg-[#1E1E25] border border-[#E5E1D8] dark:border-[#2C2C36] text-zinc-400 rounded-lg flex items-center justify-center mx-auto">
+                    <Camera className="w-5 h-5" aria-hidden="true" />
                   </div>
 
                   <div className="flex flex-col sm:flex-row gap-2 justify-center">
-                    <label className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 bg-amber-500/10 hover:bg-amber-500/20 text-[#5C0612] border border-[#D4AF37]/50 font-bold text-xs rounded-xl shadow-sm cursor-pointer transition-all">
-                      <Camera className="w-4 h-4 text-[#B69020]" />
+                    <label className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 bg-[#6B0F1A] hover:bg-[#520B13] text-white font-medium text-xs rounded-lg cursor-pointer transition-colors">
+                      <Camera className="w-4 h-4" aria-hidden="true" />
                       <span>Take Photo</span>
                       <input
                         type="file"
@@ -383,96 +365,69 @@ export default function ReportSightingView({ session, initialZone = '' }) {
                       />
                     </label>
 
-                    <label className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 bg-white border border-slate-200 text-slate-700 font-bold text-xs rounded-xl shadow-sm hover:bg-slate-50 cursor-pointer transition-all">
-                      <ImageIcon className="w-4 h-4 text-slate-500" />
+                    <label className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 bg-white dark:bg-[#1E1E25] border border-[#D8D3C9] dark:border-[#2C2C36] text-zinc-700 dark:text-zinc-200 font-medium text-xs rounded-lg hover:bg-[#F1EFEA] cursor-pointer transition-colors">
+                      <ImageIcon className="w-4 h-4 text-zinc-500" aria-hidden="true" />
                       <span>Upload Photo</span>
                       <input type="file" accept="image/*" onChange={handleFileChange} className="hidden" />
                     </label>
                   </div>
 
-                  <p className="text-[11px] text-slate-400 px-2 leading-relaxed">
-                    Clear photos help responders identify registered campus pets vs. new strays.
+                  <p className="text-xs text-zinc-500 px-2 leading-relaxed">
+                    Clear photos help responders match registered pets vs. new strays.
                   </p>
                 </div>
               )}
             </div>
 
-            <div className="mt-4 p-4 rounded-2xl bg-amber-50/60 border border-amber-200/80 text-slate-700 space-y-1 text-left">
-              <span className="text-[10px] font-bold font-mono text-amber-900 uppercase tracking-wider block">
+            <div className="mt-4 p-4 rounded-xl bg-[#FAF9F6] dark:bg-[#121216] border border-[#E5E1D8] dark:border-[#272730] text-zinc-700 dark:text-zinc-300 space-y-1.5 text-left">
+              <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
                 Campus Safety Hotline
-              </span>
-              <p className="text-[11px] leading-relaxed text-slate-600">
-                For severe bites, attacks, or immediate emergencies, contact CIT-U Safety &amp; Security directly:
               </p>
-              <div className="flex items-center gap-1.5 font-mono font-bold text-slate-900 text-xs pt-0.5">
-                <PhoneCall className="w-3.5 h-3.5 text-amber-700 shrink-0" />
-                <span>(032) 261-7741 &bull; local 144 / Safety Office</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Guidelines Row */}
-          <div className="lg:col-span-12 bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5 text-left space-y-3">
-            <div className="flex items-center gap-2">
-              <ClipboardList className="w-4 h-4 text-[#5C0612]" />
-              <h5 className="font-bold text-slate-900 text-xs tracking-tight">
-                Sighting &amp; Safety Guidelines
-              </h5>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-[11px] leading-relaxed text-slate-600 border-t border-slate-200/60 pt-3">
-              <div>
-                <p className="font-bold text-slate-800 mb-0.5">1. Keep a Safe Distance</p>
-                <p>Never corner an unfamiliar or distressed animal. Observe from a safe vantage point.</p>
-              </div>
-              <div>
-                <p className="font-bold text-slate-800 mb-0.5">2. Note Exact Landmarks</p>
-                <p>Include the building, floor, or nearest room so responders can find the animal faster.</p>
-              </div>
-              <div>
-                <p className="font-bold text-slate-800 mb-0.5">3. Attach a Clear Photo</p>
-                <p>Photos help staff check whether the animal is already registered in the campus directory.</p>
-              </div>
-              <div>
-                <p className="font-bold text-slate-800 mb-0.5">4. Avoid Duplicates</p>
-                <p>Check the Community Feed first to see if someone recently reported the same animal.</p>
-              </div>
+              <p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                For severe bites, attacks, or immediate emergencies, call CIT-U Safety &amp; Security directly:
+              </p>
+              <a
+                href="tel:0322617741"
+                className="inline-flex items-center gap-1.5 font-mono font-semibold text-[#6B0F1A] dark:text-[#DFBE6F] text-xs pt-0.5 hover:underline"
+              >
+                <PhoneCall className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>(032) 261-7741 · loc. 144</span>
+              </a>
             </div>
           </div>
 
           {/* Submit */}
-          <div className="lg:col-span-12">
+          <div className="lg:col-span-12 pt-2 border-t border-[#ECE8E1] dark:border-[#24242C] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="text-xs text-zinc-500">
+              Keep a safe distance from distressed animals. Signed in as{' '}
+              <span className="font-medium text-zinc-700 dark:text-zinc-300">
+                {session?.email || 'CIT-U Member'}
+              </span>
+              .
+            </p>
             <button
               type="submit"
               disabled={submitting}
-              className={`w-full py-3.5 text-white font-bold tracking-wider rounded-xl border-b-2 shadow-md transition-all uppercase text-xs flex items-center justify-center gap-2 disabled:opacity-60 ${
+              className={`w-full sm:w-auto h-11 px-6 text-white font-semibold rounded-lg transition-colors text-sm inline-flex items-center justify-center gap-2 disabled:opacity-60 shrink-0 ${
                 isEmergency
-                  ? 'bg-rose-700 hover:bg-rose-800 border-b-rose-950 shadow-rose-200'
-                  : 'bg-gradient-to-r from-[#5C0612] to-[#7A0918] hover:from-[#6D0816] hover:to-[#8E0B1C] border-[#D4AF37]'
+                  ? 'bg-rose-700 hover:bg-rose-800'
+                  : 'bg-[#6B0F1A] hover:bg-[#520B13]'
               }`}
             >
               {submitting ? (
                 <>
-                  <div className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  <span>Submitting Report...</span>
+                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  <span>Submitting Report…</span>
                 </>
               ) : (
                 <>
-                  {isEmergency && <Siren className="w-4 h-4 shrink-0" />}
-                  <span>{isEmergency ? 'Submit Emergency Sighting Alert' : 'Submit Sighting Report'}</span>
+                  {isEmergency && <Siren className="w-4 h-4 shrink-0" aria-hidden="true" />}
+                  <span>{isEmergency ? 'Submit Emergency Alert' : 'Submit Sighting Report'}</span>
                 </>
               )}
             </button>
           </div>
         </form>
-      </div>
-
-      {/* Footer */}
-      <div className="px-4 sm:px-6 py-2.5 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-slate-400 select-none">
-        <span>CIT-U Campus Animal Safety</span>
-        <span>
-          Signed in as: <strong className="font-sans text-slate-700">{session?.email || 'CIT-U Member'}</strong>
-        </span>
       </div>
     </div>
   );
