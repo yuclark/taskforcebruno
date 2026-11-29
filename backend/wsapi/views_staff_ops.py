@@ -11,6 +11,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from .authentication import invalidate_cached_token
 from .clinical import (
     SPAY_NEUTER_KEYWORDS,
     compute_active_quarantine,
@@ -35,7 +36,7 @@ def _is_urgent_sighting(row: dict) -> bool:
 
 class RefreshTokenView(APIView):
     permission_classes = [AllowAny]
-    throttle_scope = "auth"
+    throttle_scope = "auth_refresh"
 
     def post(self, request):
         refresh_token = clean_text(request.data.get("refresh_token"), 2000)
@@ -172,6 +173,7 @@ class ResetPasswordView(APIView):
         try:
             with urllib.request.urlopen(req, timeout=15) as resp:
                 if 200 <= resp.status < 300:
+                    invalidate_cached_token(access_token)
                     return Response(
                         {"message": "Your password has been updated. You can now sign in with your new password."},
                         status=status.HTTP_200_OK,
@@ -192,6 +194,45 @@ class ResetPasswordView(APIView):
         return Response(
             {"error": "Unable to update password. Please request a fresh reset link."},
             status=status.HTTP_400_BAD_REQUEST,
+        )
+
+
+class ResendVerificationView(APIView):
+    permission_classes = [AllowAny]
+    throttle_scope = "auth"
+
+    def post(self, request):
+        email = clean_text(request.data.get("email"), 150).lower()
+        if not email or not EMAIL_PATTERN.match(email):
+            return Response(
+                {"error": "Please enter a valid CIT-U email address ending in @cit.edu."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        supabase_url = (settings.SUPABASE_URL or "").rstrip("/")
+        api_key = settings.SUPABASE_ANON_KEY or settings.SUPABASE_KEY
+        if supabase_url and api_key and not getattr(settings, "TESTING", False):
+            req_body = json.dumps({"type": "signup", "email": email}).encode("utf-8")
+            req = urllib.request.Request(
+                f"{supabase_url}/auth/v1/resend",
+                data=req_body,
+                method="POST",
+                headers={"Content-Type": "application/json", "apikey": api_key},
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=12):
+                    pass
+            except Exception as exc:
+                logger.info("Verification resend notice for %s: %s", email, exc)
+
+        return Response(
+            {
+                "message": (
+                    "If an unverified account exists for that @cit.edu email, "
+                    "a fresh verification link has been sent to your inbox."
+                )
+            },
+            status=status.HTTP_200_OK,
         )
 
 
@@ -393,6 +434,40 @@ class MedicalRecordDetailAPIView(APIView):
             )
             if not res.data:
                 return Response({"error": "Unable to update medical record."}, status=status.HTTP_400_BAD_REQUEST)
+
+            pet_id_owner = current.get("pet_id")
+            if pet_id_owner:
+                try:
+                    pet_logs = (
+                        db.table("medical_records")
+                        .select("*")
+                        .eq("pet_id", pet_id_owner)
+                        .execute()
+                        .data
+                        or []
+                    )
+                    pet_rows = (
+                        db.table("pets")
+                        .select("pet_id, status, current_conditions")
+                        .eq("pet_id", pet_id_owner)
+                        .execute()
+                        .data
+                        or []
+                    )
+                    pet_row = pet_rows[0] if pet_rows else {}
+                    pet_sync = {"spayed_neutered": compute_spayed_neutered(pet_logs)}
+                    is_q, q_until, _ = compute_active_quarantine(pet_row, pet_logs)
+                    if is_q:
+                        pet_sync["status"] = "Quarantine / Rabies Observation"
+                        if q_until:
+                            pet_sync["current_conditions"] = f"Under 14-day Rabies Observation (until {q_until})"
+                    elif pet_row.get("status") == "Quarantine / Rabies Observation":
+                        pet_sync["status"] = "Active / Campus Resident"
+                        pet_sync["current_conditions"] = "Cleared - Healthy (RA 9482 Completed)"
+                    db.table("pets").update(pet_sync).eq("pet_id", pet_id_owner).execute()
+                except Exception as sync_err:
+                    logger.warning("Failed to re-sync pet clinical status after medical edit: %s", sync_err)
+
             return Response(res.data[0], status=status.HTTP_200_OK)
         except Exception as exc:
             logger.exception("Failed to update medical record %s: %s", record_id, exc)

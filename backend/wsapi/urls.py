@@ -30,6 +30,7 @@ from .views_staff_ops import (
     MedicalRecordDetailAPIView,
     PetRestoreAPIView,
     RefreshTokenView,
+    ResendVerificationView,
     ResetPasswordView,
     StaffSummaryAPIView,
     VaccinationLogDetailAPIView,
@@ -49,6 +50,7 @@ urlpatterns = [
     path("auth/refresh/", RefreshTokenView.as_view(), name="auth-refresh"),
     path("auth/forgot-password/", ForgotPasswordView.as_view(), name="auth-forgot-password"),
     path("auth/reset-password/", ResetPasswordView.as_view(), name="auth-reset-password"),
+    path("auth/resend-verification/", ResendVerificationView.as_view(), name="auth-resend-verification"),
 
     # Staff operations summary & badges
     path("staff/summary/", StaffSummaryAPIView.as_view(), name="staff-summary"),
