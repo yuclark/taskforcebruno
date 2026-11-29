@@ -182,7 +182,7 @@ export default function PetProfileView({ petId, onBackToScanner }) {
 
       {/* Main Profile Card */}
       <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="bg-[#5C0612] px-5 sm:px-6 py-4 flex items-center justify-between gap-3 text-white border-b-2 border-[#D4AF37]">
+        <div className="bg-[#5C0612] dark:bg-[#1B1416] px-5 sm:px-6 py-4 flex items-center justify-between gap-3 text-white border-b-2 border-[#D4AF37] dark:border-b dark:border-zinc-800">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-9 h-9 rounded-xl bg-white/10 border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] shrink-0">
               <ShieldCheck className="w-5 h-5" />

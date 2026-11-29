@@ -217,7 +217,7 @@ export default function CampusMap({
           } bg-white border border-slate-200 rounded-2xl sm:rounded-3xl overflow-hidden shadow-xs`}
         >
           {/* Map Top Toolbar */}
-          <div className="px-4 py-3 bg-gradient-to-r from-[#5C0612] to-[#7D0C1B] text-white flex flex-wrap items-center justify-between gap-2">
+          <div className="px-4 py-3 bg-gradient-to-r from-[#5C0612] to-[#7D0C1B] dark:from-[#1B1416] dark:to-[#161417] dark:border-b dark:border-zinc-800 text-white flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
               <Building2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
               <span className="text-xs font-bold tracking-tight truncate">

@@ -417,7 +417,7 @@ export default function SupportAndVolunteers({ session }) {
           </div>
 
           {/* Veterinary Fund Card */}
-          <div className="bg-gradient-to-br from-[#5C0612] to-[#3B030B] text-white p-5 sm:p-6 rounded-2xl sm:rounded-3xl shadow-lg border-2 border-[#D4AF37]/50 relative overflow-hidden space-y-4">
+          <div className="bg-gradient-to-br from-[#5C0612] to-[#3B030B] dark:from-[#211216] dark:to-[#151216] text-white p-5 sm:p-6 rounded-2xl sm:rounded-3xl shadow-lg border-2 border-[#D4AF37]/50 dark:border dark:border-[#3A252B] relative overflow-hidden space-y-4">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-widest text-[#D4AF37] font-semibold block">
