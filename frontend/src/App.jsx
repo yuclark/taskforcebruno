@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
-import { AlertCircle, CheckCircle2, X } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Clock, X } from 'lucide-react';
 import Login from './components/Login';
 import Register from './components/Register';
 import MDCAuthGate from './components/MDCAuthGate';
 import { apiGet, apiPost, SESSION_REFRESHED_EVENT, UNAUTHORIZED_EVENT, warmUpApi } from './lib/api';
 import {
+  IDLE_WARNING_MS,
   INACTIVITY_TIMEOUT_MS,
   SESSION_STORAGE_KEY,
   clearStoredSession,
@@ -96,7 +97,17 @@ export default function App() {
   });
 
   const lastActivityUpdateRef = useRef(0);
+  const loggingOutRef = useRef(false);
+  const sessionTokenRef = useRef(session?.access_token || '');
+  const [idleWarningSeconds, setIdleWarningSeconds] = useState(0);
   const isStaff = isStaffSession(session);
+
+  useEffect(() => {
+    sessionTokenRef.current = session?.access_token || '';
+    if (session?.access_token) {
+      loggingOutRef.current = false;
+    }
+  }, [session?.access_token]);
 
   const showToast = useCallback((text, type = 'info') => {
     setToast({ text, type });
@@ -124,9 +135,12 @@ export default function App() {
   }, [toast]);
 
   const handleLogout = useCallback(
-    (noticeText = '', noticeType = 'info') => {
-      const activeToken = session?.access_token;
-      if (activeToken) {
+    (noticeText = '', noticeType = 'info', { skipRemote = false } = {}) => {
+      if (loggingOutRef.current) return;
+      loggingOutRef.current = true;
+      setIdleWarningSeconds(0);
+      const activeToken = sessionTokenRef.current;
+      if (activeToken && !skipRemote) {
         apiPost('/logout/', {}, { auth: true }).catch(() => {});
       }
       clearStoredSession();
@@ -142,7 +156,7 @@ export default function App() {
         // Ignore restricted history API contexts
       }
     },
-    [session?.access_token, showToast]
+    [showToast]
   );
 
   const handleLoginSuccess = useCallback(
@@ -209,9 +223,10 @@ export default function App() {
     [showToast]
   );
 
-  // Verify cached session token against the backend on mount to sync authoritative role & profile
+  // Verify cached session token against the backend once per logged-in identity
+  const sessionEmailKey = session?.email || '';
   useEffect(() => {
-    if (!session?.access_token) return undefined;
+    if (!sessionEmailKey || !sessionTokenRef.current) return undefined;
     let cancelled = false;
 
     const verifySession = async () => {
@@ -239,7 +254,7 @@ export default function App() {
           return synced;
         });
       } else if (res.status === 401) {
-        handleLogout('Your session has expired. Please sign in again.', 'error');
+        handleLogout('Your session has expired. Please sign in again.', 'error', { skipRemote: true });
       }
     };
 
@@ -247,13 +262,13 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [session?.access_token, handleLogout]);
+  }, [sessionEmailKey, handleLogout]);
 
-  // Listen for global 401 unauthorized & silent JWT refresh events from the API client
+  // Listen for global 401 unauthorized, silent JWT refresh, & cross-tab storage sign-out
   useEffect(() => {
     const onUnauthorized = () => {
-      if (session) {
-        handleLogout('Your session has expired. Please sign in again.', 'error');
+      if (sessionTokenRef.current) {
+        handleLogout('Your session has expired. Please sign in again.', 'error', { skipRemote: true });
       }
     };
     const onSessionRefreshed = (event) => {
@@ -261,28 +276,53 @@ export default function App() {
         setSession(event.detail);
       }
     };
+    const onStorageSync = (event) => {
+      if (event.key !== SESSION_STORAGE_KEY) return;
+      if (!event.newValue) {
+        if (sessionTokenRef.current) {
+          handleLogout('You were signed out in another tab.', 'info', { skipRemote: true });
+        }
+        return;
+      }
+      try {
+        const parsed = JSON.parse(event.newValue);
+        if (parsed?.access_token && parsed?.email) {
+          setSession(parsed);
+          setIdleWarningSeconds(0);
+        }
+      } catch {
+        // Ignore malformed storage updates
+      }
+    };
     window.addEventListener(UNAUTHORIZED_EVENT, onUnauthorized);
     window.addEventListener(SESSION_REFRESHED_EVENT, onSessionRefreshed);
+    window.addEventListener('storage', onStorageSync);
     return () => {
       window.removeEventListener(UNAUTHORIZED_EVENT, onUnauthorized);
       window.removeEventListener(SESSION_REFRESHED_EVENT, onSessionRefreshed);
+      window.removeEventListener('storage', onStorageSync);
     };
-  }, [session, handleLogout]);
+  }, [handleLogout]);
 
-  // Keep browser URL synchronized with authenticated role & auth screen
+  // Keep browser URL synchronized with authenticated role & auth screen (preserving sub-routes)
   useEffect(() => {
     if (publicPetId || recoveryToken) return;
     try {
-      const targetPath = !session
-        ? isLogin
-          ? '/login'
-          : '/register'
-        : isStaff
-        ? '/mdc/dashboard'
-        : '/student/dashboard';
-
-      if (window.location.pathname !== targetPath || window.location.search) {
-        window.history.replaceState(null, '', targetPath);
+      const currentPath = window.location.pathname;
+      if (!session) {
+        const targetPath = isLogin ? '/login' : '/register';
+        if (currentPath !== targetPath || window.location.search) {
+          window.history.replaceState(null, '', targetPath);
+        }
+        document.title = isLogin
+          ? 'Sign In — Wildcat Welfare Portal | Task Force Bruno'
+          : 'Create Account — Wildcat Welfare Portal | Task Force Bruno';
+        return;
+      }
+      const prefix = isStaff ? '/mdc/' : '/student/';
+      const defaultPath = isStaff ? '/mdc/dashboard' : '/student/dashboard';
+      if (!currentPath.startsWith(prefix)) {
+        window.history.replaceState(null, '', defaultPath);
       }
     } catch {
       // Ignore history API errors
@@ -326,43 +366,60 @@ export default function App() {
     return () => window.removeEventListener('popstate', checkRoute);
   }, [session, showToast]);
 
-  // Sliding 15-minute inactivity timeout for shared campus devices
-  useEffect(() => {
-    if (!session) return undefined;
-
-    let idleTimer;
-    lastActivityUpdateRef.current = Date.now();
-
-    const recordUserActivity = () => {
-      const now = Date.now();
-      if (now - lastActivityUpdateRef.current > 15000) {
-        lastActivityUpdateRef.current = now;
-        try {
-          const current = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || '{}');
-          if (current?.email) {
-            current.lastActiveAt = now;
-            localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(current));
-          }
-        } catch {
-          // Ignore storage quota errors
-        }
+  // Sliding 15-minute cross-tab inactivity timeout with 60-second pre-expiry warning
+  const recordSharedActivity = useCallback((force = false) => {
+    const now = Date.now();
+    if (!force && now - lastActivityUpdateRef.current < 5000) return;
+    lastActivityUpdateRef.current = now;
+    setIdleWarningSeconds(0);
+    try {
+      const current = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || '{}');
+      if (current?.email) {
+        current.lastActiveAt = now;
+        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(current));
       }
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, []);
 
-      clearTimeout(idleTimer);
-      idleTimer = setTimeout(() => {
-        handleLogout('Your session has expired due to 15 minutes of inactivity.', 'error');
-      }, INACTIVITY_TIMEOUT_MS);
-    };
+  useEffect(() => {
+    if (!sessionEmailKey) return undefined;
+    recordSharedActivity(true);
 
+    const onUserActivity = () => recordSharedActivity(false);
     const events = ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'];
-    events.forEach((evt) => window.addEventListener(evt, recordUserActivity, { passive: true }));
-    recordUserActivity();
+    events.forEach((evt) => window.addEventListener(evt, onUserActivity, { passive: true }));
+
+    // Poll shared localStorage.lastActiveAt every 2s so activity in another tab keeps this tab alive
+    const ticker = setInterval(() => {
+      let lastActive = lastActivityUpdateRef.current;
+      try {
+        const stored = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || '{}');
+        if (stored?.lastActiveAt && stored.lastActiveAt > lastActive) {
+          lastActive = stored.lastActiveAt;
+          lastActivityUpdateRef.current = lastActive;
+        }
+      } catch {
+        // Ignore storage read errors
+      }
+      const elapsed = Date.now() - lastActive;
+      const remaining = INACTIVITY_TIMEOUT_MS - elapsed;
+      if (remaining <= 0) {
+        clearInterval(ticker);
+        handleLogout('Your session has expired due to 15 minutes of inactivity.', 'error');
+      } else if (remaining <= IDLE_WARNING_MS) {
+        setIdleWarningSeconds(Math.max(1, Math.ceil(remaining / 1000)));
+      } else {
+        setIdleWarningSeconds((prev) => (prev === 0 ? 0 : 0));
+      }
+    }, 2000);
 
     return () => {
-      clearTimeout(idleTimer);
-      events.forEach((evt) => window.removeEventListener(evt, recordUserActivity));
+      clearInterval(ticker);
+      events.forEach((evt) => window.removeEventListener(evt, onUserActivity));
     };
-  }, [session, handleLogout]);
+  }, [sessionEmailKey, recordSharedActivity, handleLogout]);
 
   return (
     <>
@@ -396,6 +453,47 @@ export default function App() {
             >
               <X className="w-3.5 h-3.5" />
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* 60-Second Pre-Expiry Inactivity Warning Modal */}
+      {session && idleWarningSeconds > 0 && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="idle-warning-title"
+          className="fixed inset-0 bg-slate-950/65 backdrop-blur-sm z-[115] flex items-center justify-center p-4 animate-fade-in"
+        >
+          <div className="bg-white border border-slate-200 rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4 animate-scale-up">
+            <div className="w-11 h-11 rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center mx-auto">
+              <Clock className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 id="idle-warning-title" className="text-base font-bold text-slate-900">
+                Session Expiring Soon
+              </h3>
+              <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                For campus device security, you will be automatically signed out in{' '}
+                <strong className="font-mono text-[#5C0612]">{idleWarningSeconds}s</strong> due to inactivity.
+              </p>
+            </div>
+            <div className="flex gap-2.5">
+              <button
+                type="button"
+                onClick={() => handleLogout('You have signed out.', 'info')}
+                className="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-xs transition-colors"
+              >
+                Sign Out
+              </button>
+              <button
+                type="button"
+                onClick={() => recordSharedActivity(true)}
+                className="flex-1 py-2.5 bg-[#5C0612] hover:bg-[#42040B] text-white font-semibold rounded-xl text-xs shadow-sm transition-colors"
+              >
+                Stay Signed In
+              </button>
+            </div>
           </div>
         </div>
       )}

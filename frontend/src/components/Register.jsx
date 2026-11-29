@@ -17,6 +17,26 @@ export default function Register({ togglePage, onRegisterSuccess }) {
   const [isLoading, setIsLoading] = useState(false);
   const [message, setMessage] = useState({ type: '', text: '' });
   const [needsEmailConfirm, setNeedsEmailConfirm] = useState(false);
+  const [resending, setResending] = useState(false);
+
+  const handleResendVerification = async () => {
+    const emailClean = (formData.email || '').trim().toLowerCase();
+    if (!EMAIL_PATTERN.test(emailClean) || resending) return;
+    setResending(true);
+    try {
+      const res = await apiPost('/auth/resend-verification/', { email: emailClean }, { auth: false });
+      if (res.ok) {
+        setMessage({
+          type: 'success',
+          text: res.data?.message || 'A fresh verification email has been sent to your @cit.edu inbox.',
+        });
+      } else {
+        setMessage({ type: 'error', text: res.error || 'Unable to resend verification email.' });
+      }
+    } finally {
+      setResending(false);
+    }
+  };
 
   const handleIdChange = (e) => {
     setFormData((prev) => ({ ...prev, id: formatStudentIdInput(e.target.value) }));
@@ -249,13 +269,23 @@ export default function Register({ togglePage, onRegisterSuccess }) {
             >
               <p>{message.text}</p>
               {needsEmailConfirm && (
-                <button
-                  type="button"
-                  onClick={togglePage}
-                  className="inline-flex items-center px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-xs font-semibold transition-colors"
-                >
-                  Go to Sign In
-                </button>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={togglePage}
+                    className="inline-flex items-center px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-xs font-semibold transition-colors"
+                  >
+                    Go to Sign In
+                  </button>
+                  <button
+                    type="button"
+                    disabled={resending}
+                    onClick={handleResendVerification}
+                    className="inline-flex items-center px-3 py-1.5 bg-white hover:bg-emerald-100 disabled:opacity-60 text-emerald-800 border border-emerald-300 rounded-lg text-xs font-semibold transition-colors"
+                  >
+                    {resending ? 'Sending...' : 'Resend Link'}
+                  </button>
+                </div>
               )}
             </div>
           )}

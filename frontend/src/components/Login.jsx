@@ -1,9 +1,10 @@
-import { useState } from 'react';
-import { QrCode, Stethoscope, HeartHandshake, Eye, EyeOff, KeyRound, ArrowLeft } from 'lucide-react';
-import CollarQRScanner from './CollarQRScanner';
+import { useState, lazy, Suspense } from 'react';
+import { QrCode, Stethoscope, HeartHandshake, Eye, EyeOff, KeyRound, ArrowLeft, Check } from 'lucide-react';
 import PageBackdrop from './PageBackdrop';
 import ThemeToggle from './ThemeToggle';
 import { apiPost } from '../lib/api';
+
+const CollarQRScanner = lazy(() => import('./CollarQRScanner'));
 
 export default function Login({
   onLoginSuccess,
@@ -22,6 +23,26 @@ export default function Login({
   const [forgotEmail, setForgotEmail] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmNewPassword, setConfirmNewPassword] = useState('');
+  const [resendingVerify, setResendingVerify] = useState(false);
+
+  const handleResendVerification = async () => {
+    const emailClean = (formData.email || '').trim().toLowerCase();
+    if (!emailClean.endsWith('@cit.edu') || resendingVerify) return;
+    setResendingVerify(true);
+    try {
+      const res = await apiPost('/auth/resend-verification/', { email: emailClean }, { auth: false });
+      if (res.ok) {
+        setMessage({
+          type: 'success',
+          text: res.data?.message || 'Verification email sent. Please check your @cit.edu inbox.',
+        });
+      } else {
+        setMessage({ type: 'error', text: res.error || 'Unable to resend verification email.' });
+      }
+    } finally {
+      setResendingVerify(false);
+    }
+  };
 
   const handleForgotSubmit = async (e) => {
     e.preventDefault();
@@ -279,25 +300,39 @@ export default function Login({
           )}
 
           {showScanner && (
-            <CollarQRScanner
-              onClose={() => setShowScanner(false)}
-              onScanSuccess={(scannedId) => {
-                setShowScanner(false);
-                if (onScanCollar) onScanCollar(scannedId);
-              }}
-            />
+            <Suspense fallback={null}>
+              <CollarQRScanner
+                onClose={() => setShowScanner(false)}
+                onScanSuccess={(scannedId) => {
+                  setShowScanner(false);
+                  if (onScanCollar) onScanCollar(scannedId);
+                }}
+              />
+            </Suspense>
           )}
 
           {message.text && (
             <div
               role="alert"
-              className={`p-3.5 rounded-xl text-xs mb-5 font-medium border ${
+              className={`p-3.5 rounded-xl text-xs mb-5 font-medium border space-y-2 ${
                 message.type === 'success'
                   ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                   : 'bg-rose-50 text-rose-800 border-rose-200'
               }`}
             >
-              {message.text}
+              <p>{message.text}</p>
+              {message.type === 'error' &&
+                /verif|confirm/i.test(message.text) &&
+                (formData.email || '').trim().toLowerCase().endsWith('@cit.edu') && (
+                  <button
+                    type="button"
+                    disabled={resendingVerify}
+                    onClick={handleResendVerification}
+                    className="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#5C0612] hover:bg-[#42040B] disabled:opacity-60 text-white text-[11px] font-semibold transition-colors"
+                  >
+                    {resendingVerify ? 'Sending...' : 'Resend Verification Email'}
+                  </button>
+                )}
             </div>
           )}
 
@@ -347,17 +382,38 @@ export default function Login({
                 <label htmlFor="new-password" className="block text-[11px] font-semibold text-slate-700 mb-1.5">
                   New Password
                 </label>
-                <input
-                  id="new-password"
-                  type={showPassword ? 'text' : 'password'}
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                  onFocus={handleInputFocus}
-                  required
-                  placeholder="At least 8 chars with letters & numbers"
-                  disabled={isLoading}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#5C0612]/25 focus:border-[#5C0612] text-base sm:text-sm bg-slate-50/60 focus:bg-white transition-all"
-                />
+                <div className="relative">
+                  <input
+                    id="new-password"
+                    type={showPassword ? 'text' : 'password'}
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    onFocus={handleInputFocus}
+                    required
+                    placeholder="At least 8 chars with letters & numbers"
+                    disabled={isLoading}
+                    className="w-full pl-4 pr-11 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#5C0612]/25 focus:border-[#5C0612] text-base sm:text-sm bg-slate-50/60 focus:bg-white transition-all"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-slate-500 hover:text-slate-700 rounded-lg transition-colors"
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+                <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-[11px]">
+                  <span className={`inline-flex items-center gap-1 ${newPassword.length >= 8 ? 'text-emerald-700 font-medium' : 'text-slate-500'}`}>
+                    <Check className="w-3 h-3" /> 8+ characters
+                  </span>
+                  <span className={`inline-flex items-center gap-1 ${/[A-Za-z]/.test(newPassword) ? 'text-emerald-700 font-medium' : 'text-slate-500'}`}>
+                    <Check className="w-3 h-3" /> Letter
+                  </span>
+                  <span className={`inline-flex items-center gap-1 ${/\d/.test(newPassword) ? 'text-emerald-700 font-medium' : 'text-slate-500'}`}>
+                    <Check className="w-3 h-3" /> Number
+                  </span>
+                </div>
               </div>
 
               <div>

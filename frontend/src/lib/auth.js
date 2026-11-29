@@ -10,6 +10,7 @@ export const STAFF_ROLES = new Set([
 
 export const SESSION_STORAGE_KEY = 'tfb_session';
 export const INACTIVITY_TIMEOUT_MS = 15 * 60 * 1000;
+export const IDLE_WARNING_MS = 60 * 1000;
 
 export const ID_PATTERN = /^\d{2}-\d{4}-\d{3}$/;
 export const EMAIL_PATTERN = /^[a-zA-Z0-9._%+-]+@cit\.edu$/;
@@ -128,4 +129,17 @@ export function clearStoredSession() {
   localStorage.removeItem(SESSION_STORAGE_KEY);
   localStorage.removeItem('tfb_staff_tab');
   localStorage.removeItem('tfb_user_tab');
+  // Scrub cached user PII on shared campus devices
+  try {
+    const keysToRemove = [];
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('tfb_user_profile_')) {
+        keysToRemove.push(k);
+      }
+    }
+    keysToRemove.forEach((k) => localStorage.removeItem(k));
+  } catch {
+    // Ignore storage enumeration errors
+  }
 }

@@ -65,11 +65,14 @@ async function tryRefreshSessionToken() {
   if (!refreshToken) return null;
 
   activeRefreshPromise = (async () => {
+    const refreshController = new AbortController();
+    const refreshTimeoutId = setTimeout(() => refreshController.abort(), 20000);
     try {
       const response = await fetch(`${API_BASE_URL}/auth/refresh/`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ refresh_token: refreshToken }),
+        signal: refreshController.signal,
       });
       if (!response.ok) return null;
       const data = await response.json();
@@ -88,6 +91,7 @@ async function tryRefreshSessionToken() {
     } catch {
       return null;
     } finally {
+      clearTimeout(refreshTimeoutId);
       activeRefreshPromise = null;
     }
   })();
