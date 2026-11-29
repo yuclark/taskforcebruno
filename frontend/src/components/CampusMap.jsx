@@ -567,7 +567,7 @@ export default function CampusMap({
                   <span>{zone.shortLabel}</span>
                   {!isCompact && count > 0 && (
                     <span
-                      className={`px-1.5 py-0.2 rounded-full text-[9px] font-mono ${
+                      className={`px-1.5 py-0.5 rounded-full text-[9px] font-mono ${
                         bucket?.urgentCount > 0
                           ? 'bg-rose-500 text-white'
                           : isSelected

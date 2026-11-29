@@ -41,6 +41,7 @@ export default function InventoryControl({
   inventoryItems = [],
   transactionLedger = [],
   loadingInventory = false,
+  loadError = '',
   onRefresh,
 }) {
   const [inventorySubTab, setInventorySubTab] = useState('stock-list');
@@ -644,12 +645,31 @@ export default function InventoryControl({
       {inventorySubTab === 'stock-list' && (
         <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl shadow-sm overflow-hidden text-left">
           {loadingInventory ? (
-            <div className="p-14 text-center text-slate-400 font-mono text-xs flex flex-col items-center gap-2">
-              <div className="w-6 h-6 border-2 border-slate-200 border-t-[#5C0612] rounded-full animate-spin" />
+            <div className="p-14 text-center text-slate-500 font-mono text-xs flex flex-col items-center gap-2">
+              <div className="w-6 h-6 border-2 border-slate-200 dark:border-zinc-800 border-t-[#5C0612] dark:border-t-[#DFBE6F] rounded-full animate-spin" />
               <span>Loading inventory records...</span>
             </div>
+          ) : loadError ? (
+            <div className="p-10 text-center space-y-3">
+              <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{loadError}</span>
+              </div>
+              {onRefresh && (
+                <div>
+                  <button
+                    type="button"
+                    onClick={onRefresh}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#5C0612] hover:bg-[#42040B] text-white text-xs font-semibold transition-colors"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    <span>Retry</span>
+                  </button>
+                </div>
+              )}
+            </div>
           ) : filteredItems.length === 0 ? (
-            <div className="p-14 text-center text-slate-400">No matching inventory items found.</div>
+            <div className="p-14 text-center text-slate-500">No matching inventory items found.</div>
           ) : (
             <>
               {/* Mobile Card View */}

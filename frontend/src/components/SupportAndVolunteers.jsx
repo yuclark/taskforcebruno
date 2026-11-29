@@ -3,8 +3,10 @@ import {
   AlertTriangle,
   Box,
   Cat,
+  Check,
   CheckCircle2,
   Clock,
+  Copy,
   Cross,
   Dog,
   Lock,
@@ -139,6 +141,7 @@ export default function SupportAndVolunteers({ session }) {
   const [withdrawingId, setWithdrawingId] = useState(null);
 
   const [lowStockNeeds, setLowStockNeeds] = useState([]);
+  const [copiedGcash, setCopiedGcash] = useState(false);
 
   const fetchSupportData = useCallback(async (signal) => {
     setLoadingApps(true);
@@ -435,9 +438,25 @@ export default function SupportAndVolunteers({ session }) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <div className="bg-black/30 p-4 rounded-2xl border border-white/10 space-y-1">
-                <span className="text-[10px] font-mono text-[#D4AF37] uppercase block font-semibold">
-                  GCash Care Account
-                </span>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-mono text-[#D4AF37] uppercase block font-semibold">
+                    GCash Care Account
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard?.writeText('09178492810').then(() => {
+                        setCopiedGcash(true);
+                        setTimeout(() => setCopiedGcash(false), 2000);
+                      }).catch(() => {});
+                    }}
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-white transition-colors"
+                    aria-label="Copy GCash number"
+                  >
+                    {copiedGcash ? <Check className="w-3 h-3 text-emerald-300" /> : <Copy className="w-3 h-3" />}
+                    <span>{copiedGcash ? 'Copied' : 'Copy'}</span>
+                  </button>
+                </div>
                 <p className="font-mono text-base font-black tracking-wider text-white">0917-849-2810</p>
                 <p className="text-[11px] text-stone-300">Task Force Bruno / MDC Coordinator</p>
               </div>
@@ -446,7 +465,12 @@ export default function SupportAndVolunteers({ session }) {
                 <span className="text-[10px] font-mono text-[#D4AF37] uppercase block font-semibold">
                   Receipts &amp; Inquiries
                 </span>
-                <p className="font-sans text-xs font-bold text-white">taskforcebruno@cit.edu</p>
+                <a
+                  href="mailto:taskforcebruno@cit.edu"
+                  className="font-sans text-xs font-bold text-white hover:text-[#D4AF37] underline underline-offset-2 inline-block"
+                >
+                  taskforcebruno@cit.edu
+                </a>
                 <p className="text-[11px] text-stone-300">Send transfer screenshots for official acknowledgment</p>
               </div>
             </div>
@@ -483,8 +507,8 @@ export default function SupportAndVolunteers({ session }) {
                     setVolunteerForm({
                       name: resetId.name,
                       studentId: resetId.studentId,
-                      contactNum: '',
-                      program: '',
+                      contactNum: (session?.contact_number || '').trim(),
+                      program: (session?.department || '').trim(),
                       role: 'Feeding Patrol',
                       availability: '',
                       notes: '',

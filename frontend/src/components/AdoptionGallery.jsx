@@ -232,7 +232,7 @@ export default function AdoptionGallery({ session }) {
         setApplicationForm({
           fullName: getUserDisplayName(session, ''),
           email: sessionEmail,
-          contactNum: '',
+          contactNum: (session?.contact_number || '').trim(),
           address: '',
           experience: 'Beginner',
           housingType: 'Owned House',
@@ -278,7 +278,7 @@ export default function AdoptionGallery({ session }) {
   if (loading) {
     return (
       <div className="w-full max-w-sm bg-white border border-slate-200 rounded-3xl p-12 text-center shadow-xs mx-auto flex flex-col items-center justify-center">
-        <div className="w-8 h-8 border-3 border-slate-200 border-t-[#5C0612] rounded-full animate-spin mb-3" />
+        <div className="w-8 h-8 border-3 border-slate-200 dark:border-zinc-800 border-t-[#5C0612] dark:border-t-[#DFBE6F] rounded-full animate-spin mb-3" />
         <p className="text-xs text-slate-500 font-medium">Loading adoptable companions...</p>
       </div>
     );

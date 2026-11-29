@@ -131,8 +131,8 @@ export default function NewsfeedView({ session }) {
       if (e.key === 'Escape') {
         setActiveDropdownId(null);
         setLightboxImg(null);
-        setItemToDelete(null);
-        setCommentToDelete(null);
+        if (!deletingItem) setItemToDelete(null);
+        if (!deletingComment) setCommentToDelete(null);
       }
     };
     window.addEventListener('click', handleOutsideClick);
@@ -141,7 +141,7 @@ export default function NewsfeedView({ session }) {
       window.removeEventListener('click', handleOutsideClick);
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, []);
+  }, [deletingItem, deletingComment]);
 
   const handleLikeToggle = async (feedId) => {
     const flipLike = (items) =>
@@ -417,7 +417,7 @@ export default function NewsfeedView({ session }) {
                   <span className="w-2 h-2 rounded-full bg-emerald-500" />
                   <span>{roamingPetsCount} On Campus</span>
                 </span>
-                <span className="text-slate-300 hidden xs:inline">&bull;</span>
+                <span className="text-slate-300 hidden sm:inline">&bull;</span>
                 <span className="font-semibold text-amber-800 whitespace-nowrap">
                   {petsAwaitingHomeCount} Adoptable
                 </span>
@@ -523,7 +523,7 @@ export default function NewsfeedView({ session }) {
                   >
                     <span>{tab.label}</span>
                     <span
-                      className={`text-[10px] px-1.5 py-0.2 rounded-full tabular-nums ${
+                      className={`text-[10px] px-1.5 py-0.5 rounded-full tabular-nums ${
                         isActive
                           ? 'bg-white/20 text-white'
                           : tab.urgent
@@ -857,7 +857,9 @@ export default function NewsfeedView({ session }) {
                             item.comments.map((comment, cIdx) => {
                               const resolvedCommentId = comment.comment_id ?? comment.id;
                               const isMyComment =
-                                (comment.user_email || '').trim().toLowerCase() === currentUserEmail;
+                                Boolean(comment.is_owner) ||
+                                (Boolean(comment.user_email) &&
+                                  (comment.user_email || '').trim().toLowerCase() === currentUserEmail);
                               const canDeleteComment = isMyComment || isStaffClearance;
                               const isEditingComment =
                                 resolvedCommentId !== undefined &&

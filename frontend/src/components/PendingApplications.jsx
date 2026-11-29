@@ -80,6 +80,8 @@ export default function PendingApplications({ onRefresh }) {
     }
     if (volRes.ok && Array.isArray(volRes.data)) {
       setVolunteerApplications(normalizeVolunteerList(volRes.data));
+    } else if (!volRes.aborted && !adoptRes.aborted) {
+      setLoadError((prev) => prev || volRes.error || 'Unable to load volunteer applications.');
     }
     setLoadingAdoptions(false);
     setLoadingVolunteers(false);
@@ -103,6 +105,8 @@ export default function PendingApplications({ onRefresh }) {
       }
       if (volRes.ok && Array.isArray(volRes.data)) {
         setVolunteerApplications(normalizeVolunteerList(volRes.data));
+      } else {
+        setLoadError((prev) => prev || volRes.error || 'Unable to load volunteer applications.');
       }
       setLoadingAdoptions(false);
       setLoadingVolunteers(false);
@@ -145,21 +149,31 @@ export default function PendingApplications({ onRefresh }) {
     setSubmittingDecision(false);
   };
 
+  const closedVolunteerTargets = volunteerApplications.filter((v) =>
+    ['Declined', 'Cancelled', 'Denied', 'Rejected'].includes(v.status || '')
+  );
+
   const confirmClearAllVolunteers = async () => {
     if (updatingVolunteer) return;
+    if (closedVolunteerTargets.length === 0) {
+      setIsClearModalOpen(false);
+      showToast('No declined or cancelled volunteer records to clear.', 'info');
+      return;
+    }
     setUpdatingVolunteer(true);
-    const targets = volunteerApplications.filter((v) =>
-      ['Declined', 'Cancelled'].includes(v.status || '')
+    const results = await Promise.all(
+      closedVolunteerTargets.map((v) => apiDelete(`/volunteers/${encodeURIComponent(v.application_id)}/`))
     );
-    const toDelete = targets.length > 0 ? targets : volunteerApplications;
-    await Promise.all(
-      toDelete.map((v) => apiDelete(`/volunteers/${encodeURIComponent(v.application_id)}/`))
-    );
+    const failedCount = results.filter((r) => !r.ok).length;
     setIsClearModalOpen(false);
     setUpdatingVolunteer(false);
     await fetchVolunteerApplications();
     if (onRefresh) onRefresh();
-    showToast('Volunteer application records cleared from database.');
+    if (failedCount > 0) {
+      showToast(`Cleared closed records with ${failedCount} error(s).`, 'error');
+    } else {
+      showToast(`Cleared ${closedVolunteerTargets.length} closed volunteer record(s).`, 'success');
+    }
   };
 
   const executeVolunteerStatusChange = async (appId, newStatus) => {
@@ -447,7 +461,7 @@ export default function PendingApplications({ onRefresh }) {
 
           {loadingVolunteers ? (
             <div className="w-full p-12 text-center text-xs text-slate-400 bg-white border border-slate-200 rounded-2xl">
-              Loading volunteer applications from Supabase...
+              Loading volunteer applications...
             </div>
           ) : filteredVolunteers.length === 0 ? (
             <div className="w-full border border-dashed border-slate-300 rounded-2xl p-12 text-center bg-white space-y-2">
@@ -627,7 +641,8 @@ export default function PendingApplications({ onRefresh }) {
         <div
           role="dialog"
           aria-modal="true"
-          onClick={() => setVolunteerModal({ isOpen: false, appId: null, status: null, name: null })}
+          aria-label="Confirm Volunteer Decision"
+          onClick={() => !updatingVolunteer && setVolunteerModal({ isOpen: false, appId: null, status: null, name: null })}
           className="fixed inset-0 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in"
         >
           <div
@@ -645,59 +660,71 @@ export default function PendingApplications({ onRefresh }) {
             <div className="flex gap-2.5">
               <button
                 type="button"
+                disabled={updatingVolunteer}
                 onClick={() =>
                   setVolunteerModal({ isOpen: false, appId: null, status: null, name: null })
                 }
-                className="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-xs"
+                className="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 disabled:opacity-50 text-slate-700 font-semibold rounded-xl text-xs"
               >
                 Cancel
               </button>
               <button
                 type="button"
+                disabled={updatingVolunteer}
                 onClick={() => executeVolunteerStatusChange(volunteerModal.appId, volunteerModal.status)}
-                className={`flex-1 py-2.5 text-white font-semibold rounded-xl text-xs ${
+                className={`flex-1 py-2.5 text-white font-semibold rounded-xl text-xs disabled:opacity-50 ${
                   volunteerModal.status === 'Approved'
                     ? 'bg-[#5C0612] hover:bg-[#42040B]'
                     : 'bg-rose-600 hover:bg-rose-700'
                 }`}
               >
-                Confirm
+                {updatingVolunteer ? 'Saving...' : 'Confirm'}
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* Clear Volunteers Modal */}
+      {/* Clear Closed Volunteers Modal */}
       {isClearModalOpen && (
         <div
           role="dialog"
           aria-modal="true"
-          onClick={() => setIsClearModalOpen(false)}
+          aria-label="Clear Closed Volunteer Records"
+          onClick={() => !updatingVolunteer && setIsClearModalOpen(false)}
           className="fixed inset-0 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in"
         >
           <div
             onClick={(e) => e.stopPropagation()}
             className="bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl border border-slate-200 text-center space-y-4 animate-scale-up"
           >
-            <h3 className="text-base font-bold text-slate-900">Clear All Volunteer Records?</h3>
+            <h3 className="text-base font-bold text-slate-900">Clear Closed Volunteer Records?</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              This permanently removes all volunteer applications from the clinic database.
+              {closedVolunteerTargets.length > 0 ? (
+                <>
+                  This permanently removes <strong>{closedVolunteerTargets.length}</strong> declined or cancelled
+                  volunteer application(s). Pending and Approved volunteers are safely preserved.
+                </>
+              ) : (
+                'There are currently no declined or cancelled volunteer records to clear. Pending and Approved volunteers will not be deleted.'
+              )}
             </p>
             <div className="flex gap-2.5">
               <button
                 type="button"
+                disabled={updatingVolunteer}
                 onClick={() => setIsClearModalOpen(false)}
-                className="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-xs"
+                className="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 disabled:opacity-50 text-slate-700 font-semibold rounded-xl text-xs"
               >
                 Cancel
               </button>
               <button
                 type="button"
+                disabled={updatingVolunteer || closedVolunteerTargets.length === 0}
                 onClick={confirmClearAllVolunteers}
-                className="flex-1 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-xl text-xs"
+                className="flex-1 py-2.5 bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white font-semibold rounded-xl text-xs"
               >
-                Clear All
+                {updatingVolunteer ? 'Clearing...' : 'Clear Closed'}
               </button>
             </div>
           </div>

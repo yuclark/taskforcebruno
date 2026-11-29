@@ -98,6 +98,18 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
   const [editingMedLog, setEditingMedLog] = useState(null);
   const [editingVacLog, setEditingVacLog] = useState(null);
   const [savingRecordEdit, setSavingRecordEdit] = useState(false);
+
+  useEffect(() => {
+    if (!editingMedLog && !editingVacLog) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && !savingRecordEdit) {
+        setEditingMedLog(null);
+        setEditingVacLog(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [editingMedLog, editingVacLog, savingRecordEdit]);
   const [editRecordError, setEditRecordError] = useState('');
   const [submittingVac, setSubmittingVac] = useState(false);
 
@@ -2047,6 +2059,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
           <div
             role="dialog"
             aria-modal="true"
+            aria-label="Edit Clinical Record"
             onClick={() => !savingRecordEdit && setEditingMedLog(null)}
             className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-[90] flex items-center justify-center p-4 animate-fade-in"
           >
@@ -2071,7 +2084,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
               setSavingRecordEdit(false);
               if (res.ok) {
                 setEditingMedLog(null);
-                fetchMedicalLogsForTarget(selectedMedicalPetId);
+                fetchMedicalLogsForTarget(effectivePetId);
                 if (onRefresh) onRefresh();
               } else {
                 setEditRecordError(res.error || 'Unable to update medical record.');
@@ -2186,6 +2199,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
           <div
             role="dialog"
             aria-modal="true"
+            aria-label="Edit Vaccination Log"
             onClick={() => !savingRecordEdit && setEditingVacLog(null)}
             className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-[90] flex items-center justify-center p-4 animate-fade-in"
           >
@@ -2210,7 +2224,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
               setSavingRecordEdit(false);
               if (res.ok) {
                 setEditingVacLog(null);
-                fetchMedicalLogsForTarget(selectedMedicalPetId);
+                fetchMedicalLogsForTarget(effectivePetId);
                 fetchAllVaccinations();
                 if (onRefresh) onRefresh();
               } else {

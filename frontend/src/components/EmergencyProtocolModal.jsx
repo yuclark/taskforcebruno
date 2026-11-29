@@ -71,7 +71,7 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
                   RA 9482
                 </span>
               </div>
-              <h2 className="text-base sm:text-lg font-bold tracking-tight text-white truncate">
+              <h2 id="emergency-protocol-title" className="text-base sm:text-lg font-bold tracking-tight text-white truncate">
                 Emergency Bite, Scratch &amp; Rescue Protocol
               </h2>
             </div>
@@ -166,7 +166,7 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
                   </div>
                   <h4 className="font-bold text-slate-900 text-xs">Report &amp; Proceed to Clinic</h4>
                   <p className="text-[11px] text-slate-500 leading-relaxed">
-                    Proceed directly to the CIT-U Campus Clinic (Admin Bldg) for tetanus toxoid evaluation and anti-rabies vaccine (ARV) referral.
+                    Proceed directly to the CIT-U Medical &amp; Dental Clinic (GLE Building) for tetanus toxoid evaluation and anti-rabies vaccine (ARV) referral.
                   </p>
                 </div>
               </div>
@@ -221,13 +221,18 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
                         Primary Campus Care
                       </span>
                     </div>
-                    <h4 className="text-sm font-bold text-slate-900">CIT-U Medical Clinic</h4>
+                    <h4 className="text-sm font-bold text-slate-900">CIT-U Medical &amp; Dental Clinic (MDC)</h4>
                     <p className="text-[11px] text-slate-500 mt-1">
-                      Ground Floor, Administration Building. Immediate wound triage, tetanus toxoid, and official hospital referral slips.
+                      GLE Building — MDC Office. Immediate wound triage, tetanus toxoid, and official hospital referral slips.
                     </p>
                   </div>
                   <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                    <span className="text-xs font-mono font-bold text-slate-800">Local Ext: 104 / 105</span>
+                    <a
+                      href="tel:0322617741"
+                      className="text-xs font-mono font-bold text-slate-800 hover:text-[#5C0612] underline underline-offset-2"
+                    >
+                      (032) 261-7741 / loc. 144
+                    </a>
                     <span className="text-[10px] px-2 py-0.5 bg-emerald-50 text-emerald-700 font-semibold rounded-md border border-emerald-200">
                       7:30 AM - 6:00 PM
                     </span>
@@ -250,7 +255,12 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
                     </p>
                   </div>
                   <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                    <span className="text-xs font-mono font-bold text-slate-800">(032) 261-7741</span>
+                    <a
+                      href="tel:0322617741"
+                      className="text-xs font-mono font-bold text-slate-800 hover:text-[#5C0612] underline underline-offset-2"
+                    >
+                      (032) 261-7741
+                    </a>
                     <span className="text-[10px] px-2 py-0.5 bg-rose-50 text-rose-700 font-semibold rounded-md border border-rose-200">
                       24/7 Active
                     </span>
@@ -273,7 +283,12 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
                     </p>
                   </div>
                   <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                    <span className="text-xs font-mono font-bold text-slate-800">(032) 255-7140</span>
+                    <a
+                      href="tel:0322557140"
+                      className="text-xs font-mono font-bold text-slate-800 hover:text-[#5C0612] underline underline-offset-2"
+                    >
+                      (032) 255-7140
+                    </a>
                     <span className="text-[10px] px-2 py-0.5 bg-slate-100 text-slate-600 font-semibold rounded-md">
                       Public ABTC
                     </span>
@@ -296,7 +311,12 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
                     </p>
                   </div>
                   <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                    <span className="text-xs font-mono font-bold text-[#5C0612]">taskforcebruno@cit.edu</span>
+                    <a
+                      href="mailto:taskforcebruno@cit.edu"
+                      className="text-xs font-mono font-bold text-[#5C0612] hover:underline underline-offset-2"
+                    >
+                      taskforcebruno@cit.edu
+                    </a>
                     <span className="text-[10px] px-2 py-0.5 bg-purple-50 text-purple-700 font-semibold rounded-md border border-purple-200">
                       Welfare Lead
                     </span>
