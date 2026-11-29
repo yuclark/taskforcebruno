@@ -6,9 +6,13 @@ on:
   pull_request:
     branches: [main]
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   backend:
-    name: Backend Tests & Django Check
+    name: Backend Tests & Django Deploy Check
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -22,13 +26,15 @@ jobs:
           cache-dependency-path: backend/requirements.txt
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Run Django system check
-        run: python manage.py check
+      - name: Run Django deployment check
+        env:
+          DJANGO_SECRET_KEY: "ci-verification-ephemeral-secret-key-with-at-least-fifty-characters"
+        run: python manage.py check --deploy
       - name: Run unit tests
         run: python manage.py test wsapi -v 2
 
   frontend:
-    name: Frontend Lint & Build
+    name: Frontend Lint, Build & Playwright E2E
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -46,3 +52,7 @@ jobs:
         run: npm run lint
       - name: Build production bundle
         run: npm run build
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run Playwright E2E suite
+        run: npm run test:e2e

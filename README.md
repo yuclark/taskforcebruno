@@ -9,8 +9,8 @@
 [![React 19](https://img.shields.io/badge/React-19.2-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
 [![Vite 8](https://img.shields.io/badge/Vite-8.0-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4.3-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Django 5](https://img.shields.io/badge/Django-5.0-092E20?style=flat-square&logo=django&logoColor=white)](https://www.djangoproject.com/)
-[![DRF 3.15](https://img.shields.io/badge/DRF-3.15-A30000?style=flat-square&logo=django&logoColor=white)](https://www.django-rest-framework.org/)
+[![Django 5.2 LTS](https://img.shields.io/badge/Django-5.2_LTS-092E20?style=flat-square&logo=django&logoColor=white)](https://www.djangoproject.com/)
+[![DRF 3.18](https://img.shields.io/badge/DRF-3.18-A30000?style=flat-square&logo=django&logoColor=white)](https://www.django-rest-framework.org/)
 [![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL_%26_Auth-3ECF8E?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com/)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 
@@ -102,8 +102,8 @@ flowchart TB
 | :--- | :--- | :--- |
 | **Frontend** | React 19.2, Vite 8.0, Tailwind CSS 4.3 | Code-split SPA with CIT-U Maroon (`#5C0612`) & Gold (`#D4AF37`) theme and `lucide-react` icons |
 | **QR & Vision** | `jsqr` 1.4, `qrcode` 1.5 | Client-side live camera/image QR decoding and high-resolution collar tag rendering |
-| **Backend** | Django 5.0.4, Django REST Framework 3.15.1 | REST API, scoped throttling, RA 9482 clinical rules, NLP trait scoring, magic-byte validation |
-| **Auth** | Supabase Auth (GoTrue), PyJWT 2.13 | Server-verified Bearer JWTs (HS256 or GoTrue fallback) with role-based permissions |
+| **Backend** | Django 5.2.19 LTS, Django REST Framework 3.18.3 | REST API, scoped throttling, RA 9482 clinical rules, NLP trait scoring, magic-byte validation, async alert dispatch |
+| **Auth** | Supabase Auth (GoTrue), PyJWT 2.15 | Server-verified Bearer JWTs (HS256 or GoTrue fallback), silent refresh, password recovery, role-based permissions |
 | **Data & Media** | Supabase PostgreSQL (PostgREST), Supabase Storage | Relational tables plus dedicated media buckets (`petpictures`, `sightings`, `announcements`) |
 | **Hosting** | Vercel (Frontend), Render (Backend via Gunicorn) | SPA security headers, strict CORS allowlisting, HTTPS/HSTS enforcement |
 
@@ -127,7 +127,7 @@ taskforcebruno/
 │       ├── urls.py              # /api/ route definitions
 │       ├── validators.py        # @cit.edu, ID/phone, date, & image magic-byte validators
 │       ├── views.py             # DRF API views across all domains
-│       └── tests.py             # Backend test suite (26 tests)
+│       └── tests.py             # Backend test suite (44 tests)
 ├── frontend/
 │   ├── index.html
 │   ├── package.json
@@ -182,12 +182,12 @@ All backend routes are mounted under `/api/`:
 
 | Domain | Endpoints | Access |
 | :--- | :--- | :--- |
-| **Auth & Health** | `POST /register/`, `POST /login/`, `GET /session/`, `POST /logout/`, `GET /health/` | Public / Authenticated |
-| **Pet Registry** | `GET /pets/`, `GET /pets/<pet_id>/` | Public (QR passports) |
-| **Pet Admin & Search** | `POST /pets/`, `PUT/DELETE /pets/<pet_id>/` \| `POST /pets/ai-search/` | Staff \| Authenticated |
-| **Clinical & Vaccines** | `GET/POST /medical/log/`, `GET/POST /medical/<pet_id>/`, `GET/POST /vaccinations/<pet_id>/` | Staff (pet vaccine read: Auth) |
-| **Adoptions** | `GET/POST /pets/applications/`, `PUT /pets/applications/<application_id>/` | Authenticated (scoped) / Staff |
-| **Inventory** | `GET /inventory/`, `POST /inventory/`, `PUT/DELETE /inventory/<item_id>/`, `GET/POST /inventory/transactions/` | Auth (read) / Staff (write) |
+| **Auth, Profile & Health** | `POST /register/`, `POST /login/`, `GET /session/`, `POST /logout/`, `GET/PUT /profile/`, `POST /auth/refresh/`, `POST /auth/forgot-password/`, `POST /auth/reset-password/`, `POST /auth/resend-verification/`, `GET /health/` | Public / Authenticated |
+| **Pet Registry** | `GET /pets/`, `GET /pets/<pet_id>/` | Public (QR passports; archived excluded) |
+| **Pet Admin & Search** | `POST /pets/`, `PUT/DELETE /pets/<pet_id>/`, `POST /pets/<pet_id>/restore/` \| `POST /pets/ai-search/` | Staff \| Authenticated |
+| **Clinical & Vaccines** | `GET/POST /medical/log/`, `GET/POST /medical/<pet_id>/`, `PUT /medical/record/<record_id>/`, `GET/POST /vaccinations/<pet_id>/`, `PUT /vaccinations/record/<log_id>/` | Staff (pet vaccine read: Auth) |
+| **Adoptions & Volunteers** | `GET/POST /pets/applications/`, `PUT /pets/applications/<application_id>/`, `GET/POST /volunteers/`, `PUT/DELETE /volunteers/<application_id>/` | Authenticated (scoped) / Staff |
+| **Staff Ops & Inventory** | `GET /staff/summary/`, `GET/POST /inventory/`, `PUT/DELETE /inventory/<item_id>/`, `GET/POST /inventory/transactions/` | Auth (inventory read) / Staff |
 | **Sightings** | `GET/POST /sightings/`, `PUT /sightings/<sighting_id>/` | Authenticated (scoped) / Staff |
 | **Feed & Bulletins** | `GET /newsfeed/`, `POST /newsfeed/like/`, `POST /newsfeed/comment/`, `PUT/DELETE /newsfeed/comment/action/`, `PUT/DELETE /newsfeed/action/`, `GET/POST /announcements/` | Authenticated / Staff |
 
@@ -217,7 +217,7 @@ cp .env.example .env   # Fill in Supabase credentials and DJANGO_SECRET_KEY
 python manage.py runserver
 ```
 
-Run backend verification and unit tests (26 tests):
+Run backend verification and unit tests (44 tests):
 
 ```bash
 python manage.py check --deploy
