@@ -66,10 +66,26 @@ const STAFF_BACKDROP_MAP = {
   'Broadcast Bulletin': 'broadcast',
 };
 
+const STAFF_SLUG_TO_MENU = Object.fromEntries(
+  Object.entries(STAFF_BACKDROP_MAP).map(([menu, slug]) => [slug, menu])
+);
+
+function getStaffMenuFromUrl() {
+  try {
+    const segs = window.location.pathname.split('/').filter(Boolean);
+    if (segs[0] === 'mdc' && segs[1] && segs[1] !== 'dashboard' && STAFF_SLUG_TO_MENU[segs[1]]) {
+      return STAFF_SLUG_TO_MENU[segs[1]];
+    }
+  } catch {
+    // Ignore malformed pathname
+  }
+  return null;
+}
+
 function StaffSpinner() {
   return (
-    <div className="w-full py-16 flex flex-col items-center justify-center text-slate-400">
-      <div className="w-7 h-7 border-3 border-slate-200 border-t-[#5C0612] rounded-full animate-spin mb-2.5" />
+    <div className="w-full py-16 flex flex-col items-center justify-center text-slate-500">
+      <div className="w-7 h-7 border-3 border-slate-200 dark:border-zinc-800 border-t-[#5C0612] dark:border-t-[#DFBE6F] rounded-full animate-spin mb-2.5" />
       <span className="text-xs font-medium">Loading staff workspace...</span>
     </div>
   );
@@ -77,6 +93,8 @@ function StaffSpinner() {
 
 export default function StaffDashboard({ session, onLogout, onProfileUpdated }) {
   const [activeMenu, setActiveMenu] = useState(() => {
+    const urlMenu = getStaffMenuFromUrl();
+    if (urlMenu) return urlMenu;
     const saved = localStorage.getItem('tfb_staff_tab');
     return saved && VALID_MENUS.has(saved) ? saved : 'Pet Listings';
   });
@@ -91,6 +109,8 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
   const [isEmergencyOpen, setIsEmergencyOpen] = useState(false);
   const [showKpiStrip, setShowKpiStrip] = useState(true);
   const [exportingCsv, setExportingCsv] = useState('');
+  const [exportError, setExportError] = useState('');
+  const [inspectedPetId, setInspectedPetId] = useState('');
 
   const [inventoryItems, setInventoryItems] = useState([]);
   const [transactionLedger, setTransactionLedger] = useState([]);
@@ -105,7 +125,30 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
 
   useEffect(() => {
     localStorage.setItem('tfb_staff_tab', activeMenu);
-  }, [activeMenu]);
+    document.title = `${currentNav.label} — MDC Operations | Task Force Bruno`;
+    try {
+      const slug = STAFF_BACKDROP_MAP[activeMenu];
+      const targetUrl = activeMenu === 'Pet Listings' || !slug ? '/mdc/dashboard' : `/mdc/${slug}`;
+      if (window.location.pathname !== targetUrl) {
+        window.history.replaceState(null, '', targetUrl);
+      }
+    } catch {
+      // Ignore history API errors
+    }
+  }, [activeMenu, currentNav.label]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const urlMenu = getStaffMenuFromUrl();
+      if (urlMenu) {
+        setActiveMenu(urlMenu);
+      } else if (window.location.pathname === '/mdc/dashboard') {
+        setActiveMenu('Pet Listings');
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   const fetchStaffSummary = useCallback(async (signal) => {
     const res = await apiGet('/staff/summary/', { signal });
@@ -187,14 +230,23 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
     };
     loadInitial();
 
-    // Poll live operational summary every 60 seconds for urgent sightings & queue alerts
+    // Poll live operational summary every 60 seconds only while tab is visible
     const intervalId = setInterval(() => {
-      fetchStaffSummary();
+      if (document.visibilityState === 'visible') {
+        fetchStaffSummary();
+      }
     }, 60000);
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        fetchStaffSummary();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
 
     return () => {
       controller.abort();
       clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', onVisibility);
     };
   }, [fetchStaffSummary]);
 
@@ -210,6 +262,15 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
   const handleMenuChange = (menu) => {
     setActiveMenu(menu);
     setIsMobileOpen(false);
+    try {
+      const slug = STAFF_BACKDROP_MAP[menu];
+      const targetUrl = menu === 'Pet Listings' || !slug ? '/mdc/dashboard' : `/mdc/${slug}`;
+      if (window.location.pathname !== targetUrl) {
+        window.history.pushState(null, '', targetUrl);
+      }
+    } catch {
+      // Ignore history API errors
+    }
     if (menu === 'Pet Listings' || menu === 'Medical Logs') {
       fetchAllRegisteredPets();
     }
@@ -266,12 +327,17 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
           ])
         );
       } else if (kind === 'clinical') {
+        setExportError('');
         const [medRes, vacRes] = await Promise.all([
           apiGet('/medical/all/'),
           apiGet('/vaccinations/all/'),
         ]);
-        const meds = medRes.ok && Array.isArray(medRes.data) ? medRes.data : [];
-        const vacs = vacRes.ok && Array.isArray(vacRes.data) ? vacRes.data : [];
+        if (!medRes.ok || !vacRes.ok) {
+          setExportError(medRes.error || vacRes.error || 'Unable to export clinical report. Please try again.');
+          return;
+        }
+        const meds = Array.isArray(medRes.data) ? medRes.data : [];
+        const vacs = Array.isArray(vacRes.data) ? vacRes.data : [];
         const rows = [
           ...meds.map((m) => [
             'Medical Record',
@@ -437,6 +503,7 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
                 <button
                   key={key}
                   type="button"
+                  aria-current={isActive ? 'page' : undefined}
                   onClick={() => handleMenuChange(key)}
                   className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-medium transition-all text-left ${
                     isActive
@@ -541,7 +608,7 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col h-dvh overflow-hidden min-w-0 pb-16 md:pb-0">
+      <main id="staff-main-content" className="flex-1 flex flex-col h-dvh overflow-hidden min-w-0 pb-16 md:pb-0">
         <header className="shrink-0 h-15 sm:h-16 md:h-auto bg-white border-b border-slate-200 flex items-center justify-between gap-3 px-3 sm:px-6 md:px-8 md:py-4 z-10">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
@@ -737,12 +804,28 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
             </section>
           )}
 
+          {exportError && (
+            <div role="alert" className="mb-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center justify-between gap-2">
+              <span>{exportError}</span>
+              <button
+                type="button"
+                onClick={() => setExportError('')}
+                className="text-rose-700 hover:text-rose-900 font-semibold shrink-0"
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
+
           <Suspense fallback={<StaffSpinner />}>
             {activeMenu === 'Community Newsfeed' && <NewsfeedView session={session} />}
             {activeMenu === 'Campus Map' && (
               <CampusMap
                 mode="explorer"
-                onInspectPet={() => setActiveMenu('Pet Listings')}
+                onInspectPet={(petId) => {
+                  setInspectedPetId(petId || '');
+                  setActiveMenu('Pet Listings');
+                }}
               />
             )}
             {activeMenu === 'Pending Applications' && (
@@ -750,12 +833,14 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
             )}
             {activeMenu === 'Pet Listings' && (
               <PetListings
+                key={`pet-listings-${inspectedPetId || 'all'}`}
                 pets={pets}
                 loadingPets={loadingPets}
                 loadError={petsError}
                 onRefresh={() => fetchAllRegisteredPets(includeArchived)}
                 includeArchived={includeArchived}
                 onToggleArchived={handleToggleArchived}
+                initialSearchQuery={inspectedPetId}
               />
             )}
             {activeMenu === 'Add New Pet' && <AddNewPet onRefresh={fetchAllRegisteredPets} />}

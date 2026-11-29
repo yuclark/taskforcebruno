@@ -48,10 +48,22 @@ const NAV_ITEMS = [
 
 const VALID_TABS = new Set(NAV_ITEMS.map((i) => i.key));
 
+function getTabFromUrl() {
+  try {
+    const segs = window.location.pathname.split('/').filter(Boolean);
+    if (segs[0] === 'student' && segs[1] && segs[1] !== 'dashboard' && VALID_TABS.has(segs[1])) {
+      return segs[1];
+    }
+  } catch {
+    // Ignore malformed pathname
+  }
+  return null;
+}
+
 function TabSpinner() {
   return (
-    <div className="w-full py-16 flex flex-col items-center justify-center text-slate-400">
-      <div className="w-7 h-7 border-3 border-slate-200 border-t-[#5C0612] rounded-full animate-spin mb-2.5" />
+    <div className="w-full py-16 flex flex-col items-center justify-center text-slate-500">
+      <div className="w-7 h-7 border-3 border-slate-200 dark:border-zinc-800 border-t-[#5C0612] dark:border-t-[#DFBE6F] rounded-full animate-spin mb-2.5" />
       <span className="text-xs font-medium">Loading view...</span>
     </div>
   );
@@ -59,6 +71,8 @@ function TabSpinner() {
 
 export default function DashboardContainer({ session, onLogout, onProfileUpdated }) {
   const [currentTab, setCurrentTab] = useState(() => {
+    const urlTab = getTabFromUrl();
+    if (urlTab) return urlTab;
     const saved = localStorage.getItem('tfb_user_tab');
     return saved && VALID_TABS.has(saved) ? saved : 'newsfeed';
   });
@@ -67,9 +81,13 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
   const [prefilledSightingZone, setPrefilledSightingZone] = useState('');
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const onboardingKey = `tfb_onboarding_completed_${(session?.email || 'guest').trim().toLowerCase()}`;
   const [isGuideOpen, setIsGuideOpen] = useState(() => {
     try {
-      return localStorage.getItem('tfb_onboarding_completed') !== 'true';
+      return (
+        localStorage.getItem(onboardingKey) !== 'true' &&
+        localStorage.getItem('tfb_onboarding_completed') !== 'true'
+      );
     } catch {
       return false;
     }
@@ -86,6 +104,7 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
   const handleCloseGuide = () => {
     setIsGuideOpen(false);
     try {
+      localStorage.setItem(onboardingKey, 'true');
       localStorage.setItem('tfb_onboarding_completed', 'true');
     } catch {
       // Ignore storage errors
@@ -106,7 +125,32 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
 
   useEffect(() => {
     localStorage.setItem('tfb_user_tab', currentTab);
-  }, [currentTab]);
+    document.title = `${currentNav.label} — Wildcat Welfare Portal | Task Force Bruno`;
+    try {
+      const targetUrl = currentTab === 'newsfeed' ? '/student/dashboard' : `/student/${currentTab}`;
+      if (window.location.pathname !== targetUrl) {
+        window.history.replaceState(null, '', targetUrl);
+      }
+    } catch {
+      // Ignore history errors
+    }
+  }, [currentTab, currentNav.label]);
+
+  // Sync tab selection with browser Back / Forward navigation
+  useEffect(() => {
+    const onPopState = () => {
+      const urlTab = getTabFromUrl();
+      if (urlTab) {
+        setCurrentTab(urlTab);
+        setActivePetId(null);
+      } else if (window.location.pathname === '/student/dashboard') {
+        setCurrentTab('newsfeed');
+        setActivePetId(null);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   useEffect(() => {
     if (currentTab !== 'pet-listings') return undefined;
@@ -141,10 +185,24 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
     setCurrentTab(tabKey);
     setActivePetId(null);
     setIsMobileOpen(false);
+    try {
+      const targetUrl = tabKey === 'newsfeed' ? '/student/dashboard' : `/student/${tabKey}`;
+      if (window.location.pathname !== targetUrl) {
+        window.history.pushState(null, '', targetUrl);
+      }
+    } catch {
+      // Ignore history API errors
+    }
   };
 
   return (
     <div className="h-dvh bg-[#F3EFE9] dark:bg-[#0E0E10] flex text-slate-800 dark:text-zinc-100 font-sans antialiased relative overflow-hidden">
+      <a
+        href="#student-main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[130] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#5C0612] focus:text-white focus:text-xs focus:font-semibold focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
       <UserGuideModal isOpen={isGuideOpen} onClose={handleCloseGuide} />
 
       <EmergencyProtocolModal
@@ -216,6 +274,7 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
                 <button
                   key={key}
                   type="button"
+                  aria-current={isActive ? 'page' : undefined}
                   onClick={() => navigateTo(key)}
                   className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-all text-left ${
                     isActive
@@ -317,7 +376,7 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
       </aside>
 
       {/* Main Content Container */}
-      <main className="flex-1 flex flex-col h-dvh overflow-hidden relative min-w-0 pb-16 md:pb-0">
+      <main id="student-main-content" className="flex-1 flex flex-col h-dvh overflow-hidden relative min-w-0 pb-16 md:pb-0">
         {/* Top Bar */}
         <header className="h-15 sm:h-16 bg-white border-b border-slate-200 flex items-center justify-between px-3 sm:px-6 md:px-8 shrink-0 z-10">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -350,7 +409,7 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
               title="Immediate Bite & Injury Protocol (RA 9482)"
             >
               <ShieldAlert className="w-3.5 h-3.5 text-rose-600 shrink-0" />
-              <span className="hidden xs:inline sm:inline">Emergency</span>
+              <span className="hidden sm:inline">Emergency</span>
               <span className="hidden md:inline">Protocol</span>
             </button>
 

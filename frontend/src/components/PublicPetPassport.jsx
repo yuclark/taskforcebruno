@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
-import { AlertTriangle, PhoneCall, RotateCw, ShieldAlert, X } from 'lucide-react';
+import { AlertTriangle, Check, PhoneCall, RotateCw, Share2, ShieldAlert, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
-import { apiGet } from '../lib/api';
+import { PUBLIC_APP_URL, apiGet } from '../lib/api';
 import { getVaccinationBadgeStyles, isPetQuarantined, safeImageUrl } from '../lib/pets';
 
 export default function PublicPetPassport({ petId, isLoggedIn = false, onClose, onGoLogin }) {
@@ -9,6 +9,40 @@ export default function PublicPetPassport({ petId, isLoggedIn = false, onClose, 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [nowMs, setNowMs] = useState(() => Date.now());
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  // Sync dynamic document title while passport is open
+  useEffect(() => {
+    const prevTitle = document.title;
+    if (pet?.name) {
+      document.title = `${pet.name} (#${pet.pet_id || petId}) — Campus Animal Passport | Task Force Bruno`;
+    } else if (petId) {
+      document.title = `Collar Passport #${petId} | Task Force Bruno`;
+    }
+    return () => {
+      document.title = prevTitle;
+    };
+  }, [pet?.name, pet?.pet_id, petId]);
+
+  const handleSharePassport = async () => {
+    const idForUrl = pet?.pet_id || petId;
+    const shareUrl = `${PUBLIC_APP_URL}/passport/${encodeURIComponent(idForUrl)}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: pet?.name ? `${pet.name} — CIT-U Animal Passport` : 'CIT-U Campus Animal Passport',
+          text: `View official CIT-U Task Force Bruno passport for ${pet?.name || idForUrl}.`,
+          url: shareUrl,
+        });
+        return;
+      }
+      await navigator.clipboard?.writeText(shareUrl);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2000);
+    } catch {
+      // Ignore cancelled native share dialogs
+    }
+  };
 
   const loadPassport = useCallback(async () => {
     if (!petId) return;
@@ -100,6 +134,18 @@ export default function PublicPetPassport({ petId, isLoggedIn = false, onClose, 
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
+            {pet && (
+              <button
+                type="button"
+                onClick={handleSharePassport}
+                aria-label="Share passport link"
+                title={copiedLink ? 'Passport link copied!' : 'Copy / Share passport link'}
+                className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] font-semibold transition-colors shrink-0"
+              >
+                {copiedLink ? <Check className="w-4 h-4 text-emerald-300" /> : <Share2 className="w-4 h-4" />}
+                <span className="hidden sm:inline">{copiedLink ? 'Copied' : 'Share'}</span>
+              </button>
+            )}
             <ThemeToggle variant="on-maroon" />
             {onClose && (
               <button
@@ -118,7 +164,7 @@ export default function PublicPetPassport({ petId, isLoggedIn = false, onClose, 
         <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
           {loading ? (
             <div className="p-12 text-center space-y-3">
-              <div className="w-8 h-8 border-3 border-slate-200 border-t-[#5C0612] rounded-full animate-spin mx-auto" />
+              <div className="w-8 h-8 border-3 border-slate-200 dark:border-zinc-800 border-t-[#5C0612] dark:border-t-[#DFBE6F] rounded-full animate-spin mx-auto" />
               <p className="text-xs text-slate-500 font-medium">Looking up collar tag #{petId}...</p>
             </div>
           ) : error ? (

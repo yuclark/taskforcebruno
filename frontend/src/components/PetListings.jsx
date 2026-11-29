@@ -35,6 +35,7 @@ export default function PetListings({
   readOnly = false,
   includeArchived = false,
   onToggleArchived,
+  initialSearchQuery = '',
 }) {
   const [expandedPetId, setExpandedPetId] = useState(null);
   const [expandedPetData, setExpandedPetData] = useState(null);
@@ -47,7 +48,7 @@ export default function PetListings({
   const [deletingPet, setDeletingPet] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [isLocationsExpanded, setIsLocationsExpanded] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(() => initialSearchQuery || '');
   const [speciesFilter, setSpeciesFilter] = useState('All');
   const [qrTagModal, setQrTagModal] = useState({
     isOpen: false,
@@ -70,7 +71,7 @@ export default function PetListings({
 
   const handleGenerateQrTag = async (pet) => {
     try {
-      const targetUrl = `${PUBLIC_APP_URL}/?pet=${encodeURIComponent(pet.pet_id)}`;
+      const targetUrl = `${PUBLIC_APP_URL}/passport/${encodeURIComponent(pet.pet_id)}`;
       const { qrDataUrl, badgeDataUrl } = await renderBrandedCollarTagPng(pet, targetUrl);
       setQrTagModal({ isOpen: true, pet, qrDataUrl, badgeDataUrl, targetUrl });
     } catch {
@@ -1167,16 +1168,17 @@ export default function PetListings({
         <div
           role="dialog"
           aria-modal="true"
+          aria-label={`Collar QR Tag for ${qrTagModal.pet.name}`}
           onClick={() =>
             setQrTagModal({ isOpen: false, pet: null, qrDataUrl: '', badgeDataUrl: '', targetUrl: '' })
           }
-          className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fade-in"
+          className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fade-in tfb-print-modal-root"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white border border-slate-200 shadow-2xl rounded-3xl max-w-sm w-full max-h-[92dvh] overflow-y-auto p-5 sm:p-6 text-center space-y-4 animate-scale-up"
+            className="bg-white border border-slate-200 shadow-2xl rounded-3xl max-w-sm w-full max-h-[92dvh] overflow-y-auto p-5 sm:p-6 text-center space-y-4 animate-scale-up tfb-print-modal-card"
           >
-            <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-white tfb-keep-light">
+            <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-white tfb-keep-light tfb-print-collar-tag">
               <img
                 src={qrTagModal.badgeDataUrl || qrTagModal.qrDataUrl}
                 alt={`Collar QR tag for ${qrTagModal.pet.name}`}
@@ -1184,12 +1186,12 @@ export default function PetListings({
               />
             </div>
 
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <p className="text-xs text-slate-500 leading-relaxed tfb-no-print">
               Download this 300 DPI collar tag PNG to print and laminate. Scanning it opens{' '}
               <strong>{qrTagModal.pet.name}&apos;s</strong> public passport and emergency hotline.
             </p>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 tfb-no-print">
               <a
                 href={qrTagModal.badgeDataUrl || qrTagModal.qrDataUrl}
                 download={`${qrTagModal.pet.name.replace(/\s+/g, '_')}_CollarTag_300DPI.png`}

@@ -214,13 +214,13 @@
     color: #A1A1AA;
   }
   .dark :where(.text-slate-500:not(.tfb-keep-light)) {
-    color: #8E8E96;
+    color: #A1A1AA;
   }
   .dark :where(.text-slate-400:not(.tfb-keep-light)) {
-    color: #71717A;
+    color: #9A9AA4;
   }
   .dark :where(.placeholder-slate-400)::placeholder {
-    color: #63636B;
+    color: #82828C;
   }
   .dark :where(.hover\:text-slate-900):hover,
   .dark :where(.hover\:text-slate-800):hover,
@@ -473,10 +473,59 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition-duration: 0.01ms !important;
+  }
   .animate-fade-in,
   .animate-scale-up,
-  .animate-scanline {
+  .animate-scanline,
+  .animate-pulse,
+  .animate-ping,
+  .animate-bounce {
     animation: none !important;
+  }
+}
+
+/* Isolate printable 300 DPI Collar QR Tag when staff click Print */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  .tfb-print-modal-root,
+  .tfb-print-modal-card,
+  .tfb-print-collar-tag,
+  .tfb-print-collar-tag * {
+    visibility: visible !important;
+  }
+  .tfb-no-print {
+    display: none !important;
+  }
+  .tfb-print-modal-root {
+    position: fixed !important;
+    inset: 0 !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+  }
+  .tfb-print-modal-card {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 3.2in !important;
+    width: 3.2in !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .tfb-print-collar-tag {
+    border: none !important;
+    box-shadow: none !important;
   }
 }
 
