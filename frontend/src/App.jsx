@@ -39,7 +39,7 @@ function getInitialPublicPetId() {
 
 function PageLoadingFallback() {
   return (
-    <div className="min-h-dvh bg-[#F3EFE9] dark:bg-[#0E0E10] flex flex-col items-center justify-center p-6 text-slate-500 dark:text-zinc-400">
+    <div className="min-h-dvh bg-[#F3EFE9] dark:bg-[#0C0C0E] flex flex-col items-center justify-center p-6 text-slate-500 dark:text-zinc-400">
       <div className="w-9 h-9 border-3 border-slate-200 dark:border-zinc-800 border-t-[#5C0612] dark:border-t-[#DFBE6F] rounded-full animate-spin mb-3" />
       <p className="text-xs font-medium">Loading Wildcat Welfare Portal...</p>
     </div>
@@ -526,7 +526,7 @@ export default function App() {
 
       {/* Core Portal Views */}
       {!session ? (
-        <div className="min-h-dvh bg-[#F3EFE9] dark:bg-[#0E0E10] font-sans antialiased">
+        <div className="min-h-dvh bg-[#F3EFE9] dark:bg-[#0C0C0E] font-sans antialiased">
           {isLogin ? (
             <Login
               onLoginSuccess={(s) => handleLoginSuccess(s)}

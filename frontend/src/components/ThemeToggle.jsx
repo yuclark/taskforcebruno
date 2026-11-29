@@ -70,7 +70,7 @@ export default function ThemeToggle({ variant = 'compact', className = '' }) {
       className={`inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all shrink-0 bg-stone-100/90 hover:bg-stone-200/80 border-stone-200/90 text-slate-700 dark:bg-[#1E1E22] dark:hover:bg-[#27272C] dark:border-[#2E2E34] dark:text-zinc-200 ${className}`}
     >
       {isDark ? (
-        <Sun className="w-3.5 h-3.5 text-zinc-300 shrink-0" />
+        <Sun className="w-3.5 h-3.5 text-[#DFBE6F] shrink-0" />
       ) : (
         <Moon className="w-3.5 h-3.5 text-[#5C0612] shrink-0" />
       )}
