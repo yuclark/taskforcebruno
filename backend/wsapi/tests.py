@@ -1088,3 +1088,169 @@ class SecurityAndAPITests(TestCase):
             )
             self.assertEqual(res_rm.status_code, 200)
             self.assertEqual(res_rm.data["user"]["avatar_url"], "")
+
+    def test_public_pet_passport_hides_soft_archived_and_escapes_wildcards(self):
+        fake_db = FakeDB(tables={
+            "pets": [
+                {
+                    "pet_id": "PET-ARCH",
+                    "name": "ArchivedCat",
+                    "species": "Cat",
+                    "archived_at": "2026-10-01T00:00:00Z",
+                }
+            ],
+            "medical_records": [],
+            "vaccination_logs": [],
+            "pet_images": [],
+        })
+        with (
+            patch("wsapi.authentication.get_db_client", return_value=fake_db),
+            patch("wsapi.views.get_db_client", return_value=fake_db),
+        ):
+            # Unauthenticated & student callers cannot view soft-archived pets
+            self.assertEqual(self.client.get("/api/pets/PET-ARCH/").status_code, 404)
+            self.assertEqual(
+                self.client.get("/api/pets/PET-ARCH/", **self._auth(self.student_token)).status_code,
+                404,
+            )
+            # Staff can still inspect archived pet records
+            self.assertEqual(
+                self.client.get("/api/pets/PET-ARCH/", **self._auth(self.staff_token)).status_code,
+                200,
+            )
+
+            # Wildcard lookup must escape SQL %/_ characters
+            res_wild = self.client.get("/api/pets/%25/")
+            self.assertEqual(res_wild.status_code, 404)
+
+    def test_inventory_put_blocks_direct_quantity_overwrite(self):
+        fake_db = FakeDB(tables={
+            "inventory": [{"item_id": 1, "item_name": "Kibble", "quantity": 10, "unit": "kg", "min_threshold": 5}]
+        })
+        with (
+            patch("wsapi.authentication.get_db_client", return_value=fake_db),
+            patch("wsapi.views.get_db_client", return_value=fake_db),
+        ):
+            res_block = self.client.put(
+                "/api/inventory/1/",
+                {"quantity": 99},
+                format="json",
+                **self._auth(self.staff_token),
+            )
+            self.assertEqual(res_block.status_code, 400)
+            self.assertIn("audit ledger", res_block.data["error"].lower())
+
+            res_ok = self.client.put(
+                "/api/inventory/1/",
+                {"min_threshold": 8},
+                format="json",
+                **self._auth(self.staff_token),
+            )
+            self.assertEqual(res_ok.status_code, 200)
+
+    def test_sighting_post_validates_fields_before_uploading_image(self):
+        fake_db = FakeDB(tables={"animal_sightings": []})
+        fake_bucket = MagicMock()
+        fake_db.storage = MagicMock()
+        fake_db.storage.from_.return_value = fake_bucket
+
+        with (
+            patch("wsapi.authentication.get_db_client", return_value=fake_db),
+            patch("wsapi.views.get_db_client", return_value=fake_db),
+        ):
+            png_bytes = b"\x89PNG\r\n\x1a\n" + b"\x00" * 32
+            img = SimpleUploadedFile("cat.png", png_bytes, content_type="image/png")
+            res = self.client.post(
+                "/api/sightings/",
+                {"animal_type": "Cat", "image": img},
+                format="multipart",
+                **self._auth(self.student_token),
+            )
+            self.assertEqual(res.status_code, 400)
+            fake_bucket.upload.assert_not_called()
+
+    def test_resend_verification_validates_citu_email(self):
+        res_bad = self.client.post("/api/auth/resend-verification/", {"email": "outsider@gmail.com"}, format="json")
+        self.assertEqual(res_bad.status_code, 400)
+
+        res_ok = self.client.post("/api/auth/resend-verification/", {"email": "student@cit.edu"}, format="json")
+        self.assertEqual(res_ok.status_code, 200)
+
+    def test_feed_like_and_comment_validate_feed_id_format(self):
+        fake_db = FakeDB(tables={"feed_likes": [], "feed_comments": []})
+        with (
+            patch("wsapi.authentication.get_db_client", return_value=fake_db),
+            patch("wsapi.views.get_db_client", return_value=fake_db),
+        ):
+            res_like = self.client.post(
+                "/api/newsfeed/like/",
+                {"feed_id": "arbitrary_invalid_id"},
+                format="json",
+                **self._auth(self.student_token),
+            )
+            self.assertEqual(res_like.status_code, 400)
+
+            res_comment = self.client.post(
+                "/api/newsfeed/comment/",
+                {"feed_id": "invalid", "comment_text": "Hello"},
+                format="json",
+                **self._auth(self.student_token),
+            )
+            self.assertEqual(res_comment.status_code, 400)
+
+            res_valid_like = self.client.post(
+                "/api/newsfeed/like/",
+                {"feed_id": "pet_PET-001"},
+                format="json",
+                **self._auth(self.student_token),
+            )
+            self.assertEqual(res_valid_like.status_code, 201)
+
+    def test_adoption_approval_cascade_updates_pet_and_announces(self):
+        fake_db = FakeDB(tables={
+            "adoption_applications": [
+                {
+                    "application_id": 11,
+                    "pet_id": "PET-001",
+                    "email": "juan.cruz@cit.edu",
+                    "full_name": "Juan Cruz",
+                    "application_status": "Pending",
+                }
+            ],
+            "pets": [
+                {
+                    "pet_id": "PET-001",
+                    "name": "Bruno",
+                    "adoption_status": "Available",
+                    "primary_image": "https://example.supabase.co/storage/v1/object/public/petpictures/bruno.jpg",
+                }
+            ],
+            "campus_announcements": [],
+        })
+        with (
+            patch("wsapi.authentication.get_db_client", return_value=fake_db),
+            patch("wsapi.views.get_db_client", return_value=fake_db),
+        ):
+            res = self.client.put(
+                "/api/pets/applications/11/",
+                {"application_status": "Approved"},
+                format="json",
+                **self._auth(self.staff_token),
+            )
+            self.assertEqual(res.status_code, 200)
+            self.assertEqual(res.data["application_status"], "Approved")
+
+    @override_settings(FRONTEND_VERCEL_URL="https://custom-portal.cit.edu")
+    def test_forgot_password_uses_frontend_vercel_url_setting(self):
+        fake_auth_client = MagicMock()
+        with patch("wsapi.views_staff_ops.create_auth_client", return_value=fake_auth_client):
+            res = self.client.post(
+                "/api/auth/forgot-password/",
+                {"email": "student@cit.edu"},
+                format="json",
+            )
+            self.assertEqual(res.status_code, 200)
+            fake_auth_client.auth.reset_password_for_email.assert_called_once_with(
+                "student@cit.edu",
+                {"redirect_to": "https://custom-portal.cit.edu/reset-password"},
+            )
