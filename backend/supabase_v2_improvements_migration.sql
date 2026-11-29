@@ -5,13 +5,22 @@
 
 -- 1. Ensure consistent service_role RLS policy on volunteer_applications
 ALTER TABLE public.volunteer_applications ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "Backend service role access" ON public.volunteer_applications;
-CREATE POLICY "Backend service role access"
-  ON public.volunteer_applications
-  FOR ALL
-  TO service_role
-  USING (true)
-  WITH CHECK (true);
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'public'
+      AND tablename = 'volunteer_applications'
+      AND policyname = 'Backend service role access'
+  ) THEN
+    CREATE POLICY "Backend service role access"
+      ON public.volunteer_applications
+      FOR ALL
+      TO service_role
+      USING (true)
+      WITH CHECK (true);
+  END IF;
+END $$;
 
 -- 2. Persistent staff mutation audit log table
 CREATE TABLE IF NOT EXISTS public.audit_logs (
@@ -25,13 +34,22 @@ CREATE TABLE IF NOT EXISTS public.audit_logs (
 );
 
 ALTER TABLE public.audit_logs ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "Backend service role access" ON public.audit_logs;
-CREATE POLICY "Backend service role access"
-  ON public.audit_logs
-  FOR ALL
-  TO service_role
-  USING (true)
-  WITH CHECK (true);
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'public'
+      AND tablename = 'audit_logs'
+      AND policyname = 'Backend service role access'
+  ) THEN
+    CREATE POLICY "Backend service role access"
+      ON public.audit_logs
+      FOR ALL
+      TO service_role
+      USING (true)
+      WITH CHECK (true);
+  END IF;
+END $$;
 
 -- 3. Composite & partial indexes on hot filter/sort columns
 CREATE INDEX IF NOT EXISTS idx_pets_active_created
@@ -78,7 +96,7 @@ CREATE OR REPLACE FUNCTION public.approve_adoption_application(
 )
 RETURNS jsonb
 LANGUAGE plpgsql
-SECURITY DEFINER
+SECURITY INVOKER
 SET search_path TO ''
 AS $function$
 DECLARE
