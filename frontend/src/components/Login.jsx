@@ -158,7 +158,7 @@ export default function Login({
   };
 
   return (
-    <div className="min-h-dvh flex flex-col md:flex-row bg-[#F3EFE9] dark:bg-[#0E0E10] text-slate-800 dark:text-zinc-100">
+    <div className="min-h-dvh flex flex-col md:flex-row bg-[#F3EFE9] dark:bg-[#0C0C0E] text-slate-800 dark:text-zinc-100">
       {/* Desktop Left Branding Panel */}
       <div className="hidden md:flex md:w-1/2 bg-gradient-to-br from-[#6D0A19] via-[#5C0612] to-[#38030A] dark:from-[#26080E] dark:via-[#1C060B] dark:to-[#120508] p-10 lg:p-16 flex-col justify-between relative overflow-hidden border-r-4 border-[#D4AF37] dark:border-r dark:border-zinc-800">
         <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#D4AF37]/10 blur-3xl pointer-events-none dark:hidden" />
@@ -231,7 +231,7 @@ export default function Login({
       </div>
 
       {/* Mobile Compact Maroon Top Bar */}
-      <div className="md:hidden bg-gradient-to-r from-[#6D0A19] to-[#4A050F] text-white px-5 py-4 border-b-2 border-[#D4AF37] flex items-center justify-between gap-3">
+      <div className="md:hidden bg-gradient-to-r from-[#6D0A19] to-[#4A050F] dark:from-[#1C1215] dark:to-[#131012] text-white px-5 py-4 border-b-2 border-[#D4AF37] dark:border-b dark:border-zinc-800 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <img
             src="/logo.png"
@@ -251,7 +251,7 @@ export default function Login({
       </div>
 
       {/* Interactive Sign-In Column */}
-      <div className="flex-1 relative overflow-hidden bg-[#F3EFE9] dark:bg-[#0E0E10] flex items-center justify-center p-4 sm:p-8 md:p-12 lg:p-16 pb-12">
+      <div className="flex-1 relative overflow-hidden bg-[#F3EFE9] dark:bg-[#0C0C0E] flex items-center justify-center p-4 sm:p-8 md:p-12 lg:p-16 pb-12">
         <PageBackdrop variant="auth" />
         <div className="hidden md:block absolute top-5 right-5 z-20">
           <ThemeToggle variant="compact" />

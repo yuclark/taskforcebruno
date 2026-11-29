@@ -196,7 +196,7 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
   };
 
   return (
-    <div className="h-dvh bg-[#F3EFE9] dark:bg-[#0E0E10] flex text-slate-800 dark:text-zinc-100 font-sans antialiased relative overflow-hidden">
+    <div className="h-dvh bg-[#F3EFE9] dark:bg-[#0C0C0E] flex text-slate-800 dark:text-zinc-100 font-sans antialiased relative overflow-hidden">
       <a
         href="#student-main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[130] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#5C0612] focus:text-white focus:text-xs focus:font-semibold focus:shadow-lg"
@@ -230,7 +230,7 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
       <aside
         aria-label="Main navigation"
         className={`
-          w-72 max-w-[85vw] bg-[#5C0612] dark:bg-[#141416] text-white flex flex-col justify-between border-r-4 border-[#D4AF37] dark:border-r dark:border-zinc-800 shrink-0
+          w-72 max-w-[85vw] bg-[#5C0612] dark:bg-[#121215] text-white flex flex-col justify-between border-r-4 border-[#D4AF37] dark:border-r dark:border-zinc-800 shrink-0
           fixed md:sticky top-0 h-dvh z-40 shadow-2xl md:shadow-none transition-transform duration-250 ease-out
           ${isMobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
         `}
@@ -378,7 +378,7 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
       {/* Main Content Container */}
       <main id="student-main-content" className="flex-1 flex flex-col h-dvh overflow-hidden relative min-w-0 pb-16 md:pb-0">
         {/* Top Bar */}
-        <header className="h-15 sm:h-16 bg-white border-b border-slate-200 flex items-center justify-between px-3 sm:px-6 md:px-8 shrink-0 z-10">
+        <header className="h-15 sm:h-16 bg-white dark:bg-[#121215]/95 dark:backdrop-blur-md border-b border-slate-200 dark:border-[#232329] flex items-center justify-between px-3 sm:px-6 md:px-8 shrink-0 z-10">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
@@ -443,7 +443,7 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
         </header>
 
         {/* Active View Surface with Ambient Page Backdrop */}
-        <div className="flex-1 relative min-h-0 bg-[#F3EFE9] dark:bg-[#0E0E10] overflow-hidden">
+        <div className="flex-1 relative min-h-0 bg-[#F3EFE9] dark:bg-[#0C0C0E] overflow-hidden">
           <PageBackdrop variant={currentTab} />
           <div className="relative z-10 h-full overflow-y-auto">
             {currentTab === 'newsfeed' && (
@@ -543,7 +543,7 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
       {/* Mobile Bottom Navigation Bar */}
       <nav
         aria-label="Mobile quick navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 z-30 pb-safe shadow-[0_-4px_16px_rgba(0,0,0,0.06)]"
+        className="md:hidden fixed bottom-0 inset-x-0 bg-white/95 dark:bg-[#121215]/95 backdrop-blur-md border-t border-slate-200 dark:border-[#232329] z-30 pb-safe shadow-[0_-4px_16px_rgba(0,0,0,0.06)] dark:shadow-[0_-8px_24px_rgba(0,0,0,0.45)]"
       >
         <div className="flex items-center justify-around h-16 px-1">
           {[

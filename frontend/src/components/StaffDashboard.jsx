@@ -448,7 +448,7 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
       : 0;
 
   return (
-    <div className="h-dvh flex bg-[#F3EFE9] dark:bg-[#0E0E10] text-slate-800 dark:text-zinc-100 font-sans antialiased relative overflow-hidden">
+    <div className="h-dvh flex bg-[#F3EFE9] dark:bg-[#0C0C0E] text-slate-800 dark:text-zinc-100 font-sans antialiased relative overflow-hidden">
       {/* Mobile Drawer Backdrop */}
       {isMobileOpen && (
         <div
@@ -461,7 +461,7 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
       <aside
         aria-label="Staff navigation"
         className={`
-          w-72 max-w-[85vw] bg-[#5C0612] dark:bg-[#141416] text-white flex flex-col justify-between border-r-4 border-[#D4AF37] dark:border-r dark:border-zinc-800 shrink-0
+          w-72 max-w-[85vw] bg-[#5C0612] dark:bg-[#121215] text-white flex flex-col justify-between border-r-4 border-[#D4AF37] dark:border-r dark:border-zinc-800 shrink-0
           fixed md:sticky top-0 h-dvh z-40 shadow-2xl md:shadow-none transition-transform duration-250 ease-out
           ${isMobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
         `}
@@ -609,7 +609,7 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
 
       {/* Main Content */}
       <main id="staff-main-content" className="flex-1 flex flex-col h-dvh overflow-hidden min-w-0 pb-16 md:pb-0">
-        <header className="shrink-0 h-15 sm:h-16 md:h-auto bg-white border-b border-slate-200 flex items-center justify-between gap-3 px-3 sm:px-6 md:px-8 md:py-4 z-10">
+        <header className="shrink-0 h-15 sm:h-16 md:h-auto bg-white dark:bg-[#121215]/95 dark:backdrop-blur-md border-b border-slate-200 dark:border-[#232329] flex items-center justify-between gap-3 px-3 sm:px-6 md:px-8 md:py-4 z-10">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
@@ -697,7 +697,7 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
           }}
         />
 
-        <div className="flex-1 relative min-h-0 bg-[#F3EFE9] dark:bg-[#0E0E10] overflow-hidden">
+        <div className="flex-1 relative min-h-0 bg-[#F3EFE9] dark:bg-[#0C0C0E] overflow-hidden">
           <PageBackdrop variant={STAFF_BACKDROP_MAP[activeMenu] || 'pet-listings'} />
           <div className="relative z-10 h-full overflow-y-auto p-3 sm:p-5 md:p-7 space-y-5">
           {/* Collapsible Live MDC Operations KPI & RA 9482 Export Strip */}
@@ -872,7 +872,7 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
       {/* Staff Mobile Bottom Navigation Bar */}
       <nav
         aria-label="Mobile staff quick navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 z-30 pb-safe shadow-[0_-4px_16px_rgba(0,0,0,0.06)]"
+        className="md:hidden fixed bottom-0 inset-x-0 bg-white/95 dark:bg-[#121215]/95 backdrop-blur-md border-t border-slate-200 dark:border-[#232329] z-30 pb-safe shadow-[0_-4px_16px_rgba(0,0,0,0.06)] dark:shadow-[0_-8px_24px_rgba(0,0,0,0.45)]"
       >
         <div className="flex items-center justify-around h-16 px-1">
           {[
