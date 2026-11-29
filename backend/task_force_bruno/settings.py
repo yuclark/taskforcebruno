@@ -17,7 +17,11 @@ TESTING = "test" in sys.argv or "pytest" in sys.modules
 
 DEBUG = os.getenv("DEBUG", "False").strip().lower() in ("true", "1", "yes")
 
-SECRET_KEY = os.getenv("DJANGO_SECRET_KEY") or secrets.token_urlsafe(50)
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY") or ""
+if not SECRET_KEY:
+    if not DEBUG and not TESTING and os.getenv("RENDER"):
+        raise RuntimeError("DJANGO_SECRET_KEY must be set in production.")
+    SECRET_KEY = secrets.token_urlsafe(50)
 
 ALLOWED_HOSTS = [
     "localhost",
@@ -92,17 +96,19 @@ CORS_ALLOWED_ORIGINS = [
     "https://taskforcebruno.vercel.app",
 ]
 
-frontend_url = (os.getenv("FRONTEND_VERCEL_URL") or "").strip().rstrip("/")
-if frontend_url and frontend_url not in CORS_ALLOWED_ORIGINS:
-    CORS_ALLOWED_ORIGINS.append(frontend_url)
+FRONTEND_VERCEL_URL = (os.getenv("FRONTEND_VERCEL_URL") or "").strip().rstrip("/")
+if FRONTEND_VERCEL_URL and FRONTEND_VERCEL_URL not in CORS_ALLOWED_ORIGINS:
+    CORS_ALLOWED_ORIGINS.append(FRONTEND_VERCEL_URL)
 
 for origin in (os.getenv("EXTRA_CORS_ORIGINS") or "").split(","):
     clean_origin = origin.strip().rstrip("/")
     if clean_origin and clean_origin not in CORS_ALLOWED_ORIGINS:
         CORS_ALLOWED_ORIGINS.append(clean_origin)
 
+# Scoped to project-owned Vercel preview deployments (override via VERCEL_PREVIEW_ORIGIN_REGEX if needed)
+_preview_regex = (os.getenv("VERCEL_PREVIEW_ORIGIN_REGEX") or "").strip()
 CORS_ALLOWED_ORIGIN_REGEXES = [
-    r"^https://taskforcebruno(?:-[a-z0-9-]+)?\.vercel\.app$",
+    _preview_regex or r"^https://taskforcebruno(?:-[a-z0-9-]+-yuclarks-projects)?\.vercel\.app$",
 ]
 
 CORS_ALLOW_HEADERS = [
@@ -157,13 +163,31 @@ else:
     SESSION_COOKIE_SECURE = False
     CSRF_COOKIE_SECURE = False
 
+# Optional Redis cache for shared multi-worker rate limiting; falls back cleanly to LocMemCache
+REDIS_URL = (os.getenv("REDIS_URL") or "").strip()
+if REDIS_URL:
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.redis.RedisCache",
+            "LOCATION": REDIS_URL,
+        }
+    }
+
+# Optional SMTP email transport for alert/status notifications
+EMAIL_HOST = (os.getenv("EMAIL_HOST") or "").strip()
+EMAIL_PORT = int(os.getenv("EMAIL_PORT") or "587")
+EMAIL_HOST_USER = (os.getenv("EMAIL_HOST_USER") or "").strip()
+EMAIL_HOST_PASSWORD = (os.getenv("EMAIL_HOST_PASSWORD") or "").strip()
+EMAIL_USE_TLS = (os.getenv("EMAIL_USE_TLS", "True").strip().lower() in ("true", "1", "yes"))
+DEFAULT_FROM_EMAIL = (os.getenv("NOTIFICATION_FROM_EMAIL") or "noreply@taskforcebruno.vercel.app").strip()
+
 # Django REST Framework configuration
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "wsapi.authentication.SupabaseJWTAuthentication",
     ],
     "DEFAULT_PERMISSION_CLASSES": [
-        "rest_framework.permissions.AllowAny",
+        "wsapi.permissions.IsAuthenticatedUser",
     ],
     "DEFAULT_RENDERER_CLASSES": (
         ["rest_framework.renderers.JSONRenderer", "rest_framework.renderers.BrowsableAPIRenderer"]
@@ -180,9 +204,10 @@ REST_FRAMEWORK = {
         ]
     ),
     "DEFAULT_THROTTLE_RATES": {
-        "anon": "120/minute",
+        "anon": "150/minute",
         "user": "300/minute",
-        "auth": "15/minute",
+        "auth": "30/minute",
+        "auth_refresh": "90/minute",
         "search": "60/minute",
     },
     "EXCEPTION_HANDLER": "rest_framework.views.exception_handler",
