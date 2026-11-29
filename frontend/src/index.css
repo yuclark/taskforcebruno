@@ -26,8 +26,8 @@
   }
 
   html.dark body {
-    background-color: #0E0E10;
-    color: #E4E4E7;
+    background-color: #0C0C0E;
+    color: #ECECEF;
   }
 
   /* Smooth theme transition only during active toggle */
@@ -106,53 +106,89 @@
     background-color: #F3EFE9;
   }
 
-  /* Primary elevated surfaces (crisp matte zinc, no murky translucency) */
+  /* Primary elevated surfaces (4-tier neutral graphite hierarchy with subtle top hairline) */
   .dark :where(.bg-white:not(.tfb-keep-light)) {
-    background-color: #161618;
+    background-color: #17171B;
   }
   .dark :where(.bg-white\/95:not(.tfb-keep-light)) {
-    background-color: #161618;
+    background-color: rgba(23, 23, 27, 0.96);
   }
   .dark :where(.bg-white\/90:not(.tfb-keep-light)) {
-    background-color: rgba(22, 22, 24, 0.94);
+    background-color: rgba(23, 23, 27, 0.92);
   }
   .dark :where(.bg-white\/80:not(.tfb-keep-light)) {
-    background-color: #1C1C1F;
+    background-color: #1D1D22;
   }
   .dark :where(.bg-white\/60:not(.tfb-keep-light)) {
-    background-color: rgba(32, 32, 36, 0.72);
+    background-color: rgba(32, 32, 38, 0.75);
   }
 
-  /* Secondary / recessed surfaces (inputs, stat tiles, comment trays) */
+  /* Subtle tactile top specular edge on dark cards */
+  .dark :where(.bg-white.rounded-2xl:not(.tfb-keep-light)),
+  .dark :where(.bg-white.rounded-3xl:not(.tfb-keep-light)) {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 3px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Elevated modal dialogs float clearly above page cards */
+  .dark :where([role="dialog"] > .bg-white:not(.tfb-keep-light)),
+  .dark :where([role="dialog"] > form.bg-white:not(.tfb-keep-light)) {
+    background-color: #1C1C22;
+    border-color: #303039;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 28px 64px -12px rgba(0, 0, 0, 0.78);
+  }
+
+  /* Secondary / recessed surfaces (inputs, stat tiles, comment trays, table headers) */
   .dark :where(.bg-slate-50:not(.tfb-keep-light)) {
-    background-color: #111113;
+    background-color: #111114;
   }
   .dark :where(.bg-slate-50\/90:not(.tfb-keep-light)) {
-    background-color: #121214;
+    background-color: #121216;
   }
   .dark :where(.bg-slate-50\/80:not(.tfb-keep-light)) {
-    background-color: #121214;
+    background-color: #121216;
   }
   .dark :where(.bg-slate-50\/70:not(.tfb-keep-light)) {
-    background-color: #121214;
+    background-color: #121216;
   }
   .dark :where(.bg-slate-50\/60:not(.tfb-keep-light)) {
-    background-color: #111113;
+    background-color: #111114;
   }
   .dark :where(.bg-slate-50\/50:not(.tfb-keep-light)) {
-    background-color: #121214;
+    background-color: #121216;
   }
   .dark :where(.bg-slate-100:not(.tfb-keep-light)) {
-    background-color: #1E1E22;
+    background-color: #1E1E24;
   }
   .dark :where(.bg-slate-100\/70:not(.tfb-keep-light)) {
-    background-color: rgba(30, 30, 34, 0.85);
+    background-color: rgba(30, 30, 36, 0.85);
   }
   .dark :where(.bg-slate-200:not(.tfb-keep-light)) {
-    background-color: #27272A;
+    background-color: #282830;
   }
   .dark :where(.bg-slate-200\/70:not(.tfb-keep-light)) {
-    background-color: rgba(39, 39, 42, 0.85);
+    background-color: rgba(40, 40, 48, 0.85);
+  }
+  .dark :where(.bg-stone-100\/90:not(.tfb-keep-light)) {
+    background-color: #1E1E24;
+  }
+
+  /* Neutralize cool-blue slate dark blocks so QR cards & secondary buttons match neutral graphite */
+  .dark :where(.bg-slate-900:not(.tfb-keep-light)) {
+    background-color: #1A1A20;
+  }
+  .dark :where(.bg-slate-800:not(.tfb-keep-light)) {
+    background-color: #24242B;
+  }
+  .dark :where(.bg-slate-800\/90:not(.tfb-keep-light)),
+  .dark :where(.bg-slate-800\/70:not(.tfb-keep-light)),
+  .dark :where(.bg-slate-800\/60:not(.tfb-keep-light)),
+  .dark :where(.bg-slate-800\/50:not(.tfb-keep-light)) {
+    background-color: rgba(34, 34, 42, 0.82);
+  }
+  .dark :where(.hover\:bg-slate-800):hover,
+  .dark :where(.hover\:bg-slate-700):hover,
+  .dark :where(.hover\:bg-black):hover {
+    background-color: #2C2C35;
   }
 
   /* Interactive hover & focus surface transitions */
@@ -160,75 +196,122 @@
   .dark :where(.hover\:bg-slate-50\/80):hover,
   .dark :where(.hover\:bg-slate-50\/70):hover,
   .dark :where(.hover\:bg-slate-50\/50):hover {
-    background-color: #1F1F23;
+    background-color: #202026;
   }
   .dark :where(.hover\:bg-slate-100):hover,
   .dark :where(.hover\:bg-slate-100\/60):hover {
-    background-color: #26262B;
+    background-color: #282830;
   }
   .dark :where(.hover\:bg-slate-200):hover {
-    background-color: #2F2F35;
+    background-color: #32323B;
   }
   .dark :where(.hover\:bg-white):hover,
   .dark :where(.hover\:bg-white\/60):hover {
-    background-color: #222226;
+    background-color: #23232A;
   }
   .dark :where(.focus\:bg-white):focus,
   .dark :where(.focus-within\:bg-white):focus-within {
-    background-color: #1A1A1E;
+    background-color: #16161B;
   }
 
   /* Crisp hairline borders & dividers */
   .dark :where(.border-slate-100:not(.tfb-keep-light)) {
-    border-color: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.07);
   }
   .dark :where(.border-slate-200:not(.tfb-keep-light)),
   .dark :where(.border-slate-200\/90:not(.tfb-keep-light)),
   .dark :where(.border-slate-200\/80:not(.tfb-keep-light)),
   .dark :where(.border-slate-200\/70:not(.tfb-keep-light)),
-  .dark :where(.border-slate-200\/60:not(.tfb-keep-light)) {
-    border-color: #26262A;
+  .dark :where(.border-slate-200\/60:not(.tfb-keep-light)),
+  .dark :where(.border-slate-200\/50:not(.tfb-keep-light)),
+  .dark :where(.border-stone-200\/90:not(.tfb-keep-light)) {
+    border-color: #27272F;
   }
   .dark :where(.border-slate-300:not(.tfb-keep-light)),
   .dark :where(.border-slate-300\/80:not(.tfb-keep-light)) {
-    border-color: #34343A;
+    border-color: #363640;
+  }
+  .dark :where(.border-slate-700),
+  .dark :where(.border-slate-700\/60),
+  .dark :where(.border-slate-700\/50),
+  .dark :where(.border-slate-800) {
+    border-color: #2D2D36;
+  }
+  .dark :where(.hover\:border-slate-200):hover {
+    border-color: #383844;
   }
   .dark :where(.divide-slate-100 > :not(:last-child)) {
-    border-color: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.065);
   }
   .dark :where(.divide-slate-200 > :not(:last-child)) {
-    border-color: #26262A;
+    border-color: #27272F;
+  }
+
+  /* Tactile form controls in dark mode with warm gold focus ring */
+  .dark :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) {
+    border-color: #2C2C35;
+  }
+  .dark :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea):focus {
+    border-color: #DFBE6F;
+    box-shadow: 0 0 0 3px rgba(223, 190, 111, 0.16);
   }
 
   /* Neutral high-legibility typography */
+  .dark :where(.text-slate-950:not(.tfb-keep-light)),
   .dark :where(.text-slate-900:not(.tfb-keep-light)) {
-    color: #F4F4F5;
+    color: #F4F4F6;
   }
   .dark :where(.text-slate-800:not(.tfb-keep-light)) {
-    color: #E4E4E7;
+    color: #E4E4E9;
   }
   .dark :where(.text-slate-700:not(.tfb-keep-light)) {
-    color: #D4D4D8;
+    color: #D4D4DC;
   }
   .dark :where(.text-slate-600:not(.tfb-keep-light)) {
-    color: #A1A1AA;
+    color: #A8A8B3;
   }
   .dark :where(.text-slate-500:not(.tfb-keep-light)) {
-    color: #A1A1AA;
+    color: #9E9EA9;
   }
   .dark :where(.text-slate-400:not(.tfb-keep-light)) {
-    color: #9A9AA4;
+    color: #9696A2;
+  }
+  .dark :where(.text-slate-300:not(.tfb-keep-light)) {
+    color: #52525C;
   }
   .dark :where(.placeholder-slate-400)::placeholder {
-    color: #82828C;
+    color: #7D7D88;
   }
   .dark :where(.hover\:text-slate-900):hover,
   .dark :where(.hover\:text-slate-800):hover,
-  .dark :where(.hover\:text-slate-700):hover {
-    color: #FAFAFA;
+  .dark :where(.hover\:text-slate-700):hover,
+  .dark :where(.hover\:text-slate-600):hover {
+    color: #FAFAFC;
   }
 
-  /* Brand Maroon accents -> restrained warm gold/sand on dark surfaces (never neon) */
+  /* Lifted Brand Crimson CTAs & restrained warm gold accents on dark surfaces */
+  .dark :where(button.bg-\[\#5C0612\]:not(.tfb-keep-light)),
+  .dark :where(a.bg-\[\#5C0612\]:not(.tfb-keep-light)) {
+    background-color: #881527;
+    border-color: rgba(255, 255, 255, 0.12);
+    border-bottom-width: 1px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 6px rgba(0, 0, 0, 0.4);
+  }
+  .dark :where(button.bg-\[\#5C0612\]:not(.tfb-keep-light)):hover:not(:disabled),
+  .dark :where(a.bg-\[\#5C0612\]:not(.tfb-keep-light)):hover {
+    background-color: #9E1B30;
+  }
+  .dark :where(button.from-\[\#5C0612\]:not(.tfb-keep-light)) {
+    --tw-gradient-from: #881527;
+    --tw-gradient-to: #A11D33;
+    border-bottom-width: 1px;
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+  .dark :where(button.from-\[\#5C0612\]:not(.tfb-keep-light)):hover:not(:disabled) {
+    --tw-gradient-from: #9E1B30;
+    --tw-gradient-to: #B5243C;
+  }
+
   .dark :where(.text-\[\#5C0612\]:not(.tfb-keep-light):not(.bg-\[\#D4AF37\])) {
     color: #DFBE6F;
   }
@@ -239,21 +322,34 @@
     color: #2A050A;
   }
   .dark :where(.hover\:text-\[\#5C0612\]):hover {
-    color: #EBD18C;
+    color: #F0D68D;
   }
   .dark :where(.bg-\[\#5C0612\]\/10) {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgba(223, 190, 111, 0.1);
   }
   .dark :where(.bg-\[\#5C0612\]\/5) {
-    background-color: #161618;
+    background-color: #1A1A20;
   }
-  .dark :where(.border-\[\#5C0612\]\/20),
+  .dark :where(.border-\[\#5C0612\]),
+  .dark :where(.border-\[\#5C0612\]\/30),
   .dark :where(.border-\[\#5C0612\]\/25),
+  .dark :where(.border-\[\#5C0612\]\/20),
   .dark :where(.border-\[\#5C0612\]\/15) {
-    border-color: #2A2A2F;
+    border-color: rgba(223, 190, 111, 0.34);
+  }
+  .dark :where(.hover\:border-\[\#5C0612\]\/40):hover {
+    border-color: rgba(223, 190, 111, 0.55);
+  }
+  .dark :where(.focus\:border-\[\#5C0612\]):focus {
+    border-color: #DFBE6F;
+  }
+  .dark :where(.focus\:ring-\[\#5C0612\]\/15):focus,
+  .dark :where(.focus\:ring-\[\#5C0612\]\/20):focus,
+  .dark :where(.focus\:ring-\[\#5C0612\]\/25):focus {
+    --tw-ring-color: rgba(223, 190, 111, 0.25);
   }
 
-  /* Restrained, low-glare semantic surfaces (Rose, Amber, Emerald, Blue, Indigo, Purple, Orange) */
+  /* Restrained, low-glare semantic surfaces (Rose, Amber, Emerald, Blue, Indigo, Purple, Orange, Cyan) */
   .dark :where(.bg-rose-50),
   .dark :where(.bg-rose-50\/80),
   .dark :where(.bg-rose-50\/70),
@@ -262,37 +358,45 @@
   .dark :where(.bg-rose-50\/30),
   .dark :where(.bg-rose-50\/25),
   .dark :where(.bg-rose-50\/20) {
-    background-color: rgba(225, 29, 72, 0.1);
+    background-color: rgba(225, 29, 72, 0.11);
   }
   .dark :where(.bg-rose-100),
   .dark :where(.bg-rose-100\/80) {
-    background-color: rgba(225, 29, 72, 0.16);
+    background-color: rgba(225, 29, 72, 0.17);
   }
   .dark :where(.bg-rose-200),
   .dark :where(.bg-rose-200\/70) {
-    background-color: rgba(225, 29, 72, 0.22);
+    background-color: rgba(225, 29, 72, 0.24);
   }
   .dark :where(.hover\:bg-rose-100):hover,
   .dark :where(.hover\:bg-rose-50):hover {
-    background-color: rgba(225, 29, 72, 0.18);
+    background-color: rgba(225, 29, 72, 0.2);
   }
   .dark :where(.border-rose-200),
   .dark :where(.border-rose-200\/80),
+  .dark :where(.border-rose-200\/60),
   .dark :where(.border-rose-300),
   .dark :where(.border-rose-400) {
-    border-color: rgba(244, 63, 94, 0.22);
+    border-color: rgba(244, 63, 94, 0.26);
   }
   .dark :where(.ring-rose-100) {
-    --tw-ring-color: rgba(244, 63, 94, 0.18);
+    --tw-ring-color: rgba(244, 63, 94, 0.2);
   }
   .dark :where(.text-rose-950),
   .dark :where(.text-rose-900),
   .dark :where(.text-rose-800),
-  .dark :where(.text-rose-700) {
+  .dark :where(.text-rose-700),
+  .dark :where(.text-rose-700\/80) {
     color: #FDA4AF;
   }
   .dark :where(.text-rose-600) {
     color: #FB7185;
+  }
+  .dark :where(.hover\:text-rose-950):hover,
+  .dark :where(.hover\:text-rose-900):hover,
+  .dark :where(.hover\:text-rose-800):hover,
+  .dark :where(.hover\:text-rose-600):hover {
+    color: #FECDD3;
   }
 
   .dark :where(.bg-amber-50),
@@ -301,44 +405,53 @@
   .dark :where(.bg-amber-50\/60),
   .dark :where(.bg-amber-50\/50),
   .dark :where(.bg-amber-50\/40) {
-    background-color: rgba(217, 119, 6, 0.09);
+    background-color: rgba(217, 119, 6, 0.1);
   }
   .dark :where(.bg-amber-100),
   .dark :where(.hover\:bg-amber-100):hover,
   .dark :where(.hover\:bg-amber-100\/60):hover,
   .dark :where(.hover\:bg-amber-50):hover {
-    background-color: rgba(217, 119, 6, 0.15);
+    background-color: rgba(217, 119, 6, 0.17);
   }
   .dark :where(.border-amber-200),
   .dark :where(.border-amber-200\/80),
   .dark :where(.border-amber-200\/70),
   .dark :where(.border-amber-200\/60),
-  .dark :where(.border-amber-300) {
-    border-color: rgba(245, 158, 11, 0.2);
+  .dark :where(.border-amber-300),
+  .dark :where(.border-amber-400) {
+    border-color: rgba(245, 158, 11, 0.24);
   }
   .dark :where(.text-amber-950),
   .dark :where(.text-amber-900),
   .dark :where(.text-amber-800),
-  .dark :where(.text-amber-700) {
-    color: #E5C170;
+  .dark :where(.text-amber-700),
+  .dark :where(.text-amber-700\/80),
+  .dark :where(.text-amber-600) {
+    color: #F0C973;
+  }
+  .dark :where(.hover\:text-amber-900):hover,
+  .dark :where(.hover\:text-amber-700):hover {
+    color: #FDE68A;
   }
 
   .dark :where(.bg-emerald-50),
   .dark :where(.bg-emerald-50\/70) {
-    background-color: rgba(16, 185, 129, 0.1);
+    background-color: rgba(16, 185, 129, 0.11);
   }
   .dark :where(.bg-emerald-100),
   .dark :where(.hover\:bg-emerald-100):hover {
-    background-color: rgba(16, 185, 129, 0.16);
+    background-color: rgba(16, 185, 129, 0.18);
   }
   .dark :where(.border-emerald-200),
-  .dark :where(.border-emerald-200\/70) {
-    border-color: rgba(16, 185, 129, 0.22);
+  .dark :where(.border-emerald-200\/70),
+  .dark :where(.border-emerald-300) {
+    border-color: rgba(16, 185, 129, 0.26);
   }
   .dark :where(.text-emerald-950),
   .dark :where(.text-emerald-900),
   .dark :where(.text-emerald-800),
-  .dark :where(.text-emerald-700) {
+  .dark :where(.text-emerald-700),
+  .dark :where(.text-emerald-700\/80) {
     color: #6EE7B7;
   }
   .dark :where(.text-emerald-600) {
@@ -347,65 +460,74 @@
 
   .dark :where(.bg-blue-50),
   .dark :where(.bg-sky-50) {
-    background-color: rgba(59, 130, 246, 0.1);
+    background-color: rgba(59, 130, 246, 0.11);
   }
   .dark :where(.bg-blue-100),
   .dark :where(.bg-sky-100) {
-    background-color: rgba(59, 130, 246, 0.16);
+    background-color: rgba(59, 130, 246, 0.18);
   }
   .dark :where(.border-blue-200),
   .dark :where(.border-blue-200\/70),
   .dark :where(.border-sky-200) {
-    border-color: rgba(59, 130, 246, 0.22);
+    border-color: rgba(59, 130, 246, 0.26);
   }
   .dark :where(.text-blue-900),
   .dark :where(.text-blue-800),
   .dark :where(.text-blue-700),
+  .dark :where(.text-blue-600),
   .dark :where(.text-sky-600) {
     color: #93C5FD;
+  }
+  .dark :where(.text-cyan-700) {
+    color: #67E8F9;
   }
 
   .dark :where(.bg-indigo-50),
   .dark :where(.bg-indigo-50\/70) {
-    background-color: rgba(99, 102, 241, 0.1);
+    background-color: rgba(99, 102, 241, 0.11);
   }
   .dark :where(.bg-indigo-100) {
-    background-color: rgba(99, 102, 241, 0.16);
+    background-color: rgba(99, 102, 241, 0.18);
   }
   .dark :where(.border-indigo-200),
   .dark :where(.border-indigo-200\/70) {
-    border-color: rgba(129, 140, 248, 0.22);
+    border-color: rgba(129, 140, 248, 0.26);
   }
   .dark :where(.text-indigo-900),
   .dark :where(.text-indigo-800),
-  .dark :where(.text-indigo-700) {
+  .dark :where(.text-indigo-700),
+  .dark :where(.text-indigo-600) {
     color: #A5B4FC;
   }
 
   .dark :where(.bg-purple-50),
   .dark :where(.bg-purple-50\/70),
   .dark :where(.bg-purple-50\/40) {
-    background-color: rgba(168, 85, 247, 0.1);
+    background-color: rgba(168, 85, 247, 0.11);
   }
   .dark :where(.bg-purple-100),
   .dark :where(.bg-purple-200) {
-    background-color: rgba(168, 85, 247, 0.16);
+    background-color: rgba(168, 85, 247, 0.18);
   }
   .dark :where(.border-purple-200),
   .dark :where(.border-purple-200\/60) {
-    border-color: rgba(192, 132, 252, 0.22);
+    border-color: rgba(192, 132, 252, 0.26);
   }
   .dark :where(.text-purple-900),
   .dark :where(.text-purple-800),
-  .dark :where(.text-purple-700) {
+  .dark :where(.text-purple-700),
+  .dark :where(.text-purple-600) {
     color: #D8B4FE;
+  }
+  .dark :where(.hover\:text-purple-700):hover {
+    color: #E9D5FF;
   }
 
   .dark :where(.bg-orange-50) {
-    background-color: rgba(249, 115, 22, 0.1);
+    background-color: rgba(249, 115, 22, 0.11);
   }
   .dark :where(.border-orange-200) {
-    border-color: rgba(251, 146, 60, 0.22);
+    border-color: rgba(251, 146, 60, 0.26);
   }
   .dark :where(.text-orange-900),
   .dark :where(.text-orange-800) {
