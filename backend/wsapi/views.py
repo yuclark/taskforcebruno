@@ -1,8 +1,10 @@
 import logging
 import re
+import urllib.request
 import uuid
 from datetime import date, datetime, timedelta, timezone
 
+from django.conf import settings
 from rest_framework import status
 from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.permissions import AllowAny
@@ -10,6 +12,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .authentication import invalidate_cached_token, resolve_is_staff
+from .notifications import notify_adoption_status, notify_urgent_sighting
 from .clinical import (
     SPAY_NEUTER_KEYWORDS,
     compute_active_quarantine,
@@ -111,6 +114,29 @@ def _strip_urgent_marker(text: str | None) -> str:
     for marker in URGENT_MARKERS:
         val = val.replace(marker, "")
     return val.strip()
+
+
+VALID_FEED_ID_RE = re.compile(r"^(?:pet|sighting|announcement)_[A-Za-z0-9_-]{1,80}$")
+
+
+def _escape_ilike(val: str) -> str:
+    return val.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
+def _try_delete_storage_url(db, url: str | None, bucket: str) -> None:
+    if not url or not bucket:
+        return
+    marker = f"/object/public/{bucket}/"
+    idx = str(url).find(marker)
+    if idx == -1:
+        return
+    obj_path = str(url)[idx + len(marker):].split("?", 1)[0].strip()
+    if not obj_path:
+        return
+    try:
+        db.storage.from_(bucket).remove([obj_path])
+    except Exception as exc:
+        logger.debug("Storage cleanup skipped for %s/%s: %s", bucket, obj_path, exc)
 
 
 def _upload_image_to_bucket(image_file, bucket: str, prefix: str) -> str:
@@ -590,6 +616,24 @@ class LogoutView(APIView):
         token = getattr(request, "auth", None)
         if isinstance(token, str) and token:
             invalidate_cached_token(token)
+            supabase_url = (settings.SUPABASE_URL or "").rstrip("/")
+            api_key = settings.SUPABASE_ANON_KEY or settings.SUPABASE_KEY
+            if supabase_url and api_key and not getattr(settings, "TESTING", False):
+                req = urllib.request.Request(
+                    f"{supabase_url}/auth/v1/logout",
+                    data=b"{}",
+                    method="POST",
+                    headers={
+                        "Content-Type": "application/json",
+                        "apikey": api_key,
+                        "Authorization": f"Bearer {token}",
+                    },
+                )
+                try:
+                    with urllib.request.urlopen(req, timeout=5):
+                        pass
+                except Exception as exc:
+                    logger.debug("GoTrue logout call skipped: %s", exc)
         return Response({"message": "Signed out successfully."}, status=status.HTTP_200_OK)
 
 
@@ -693,9 +737,11 @@ class PetListAPIView(APIView):
                     return Response({"error": "Animal name is required."}, status=status.HTTP_400_BAD_REQUEST)
 
             image_file = request.FILES.get("image")
+            uploaded_image_url = None
             try:
                 if image_file:
-                    image_url = _upload_image_to_bucket(image_file, "petpictures", "pet")
+                    uploaded_image_url = _upload_image_to_bucket(image_file, "petpictures", "pet")
+                    image_url = uploaded_image_url
                 else:
                     supplied_url = validate_http_url(d.get("primary_image"))
                     image_url = supplied_url or DEFAULT_PET_PLACEHOLDER_IMAGE
@@ -728,8 +774,16 @@ class PetListAPIView(APIView):
             }
             insert_payload = {k: v for k, v in insert_payload.items() if v is not None}
 
-            res = get_db_client().table("pets").insert(insert_payload).execute()
+            db = get_db_client()
+            try:
+                res = db.table("pets").insert(insert_payload).execute()
+            except Exception:
+                if uploaded_image_url:
+                    _try_delete_storage_url(db, uploaded_image_url, "petpictures")
+                raise
             if not res.data:
+                if uploaded_image_url:
+                    _try_delete_storage_url(db, uploaded_image_url, "petpictures")
                 return Response({"error": "Failed to save animal profile."}, status=status.HTTP_400_BAD_REQUEST)
 
             created_pet = res.data[0]
@@ -765,19 +819,24 @@ class PetDetailAPIView(APIView):
                 return Response({"error": "Animal record not found."}, status=status.HTTP_404_NOT_FOUND)
 
             pet_data = None
+            escaped_id = _escape_ilike(clean_id)
             exact_query = db.table("pets").select("*").eq("pet_id", clean_id).execute()
             if exact_query.data:
                 pet_data = exact_query.data[0]
             else:
-                ci_id_query = db.table("pets").select("*").ilike("pet_id", clean_id).execute()
+                ci_id_query = db.table("pets").select("*").ilike("pet_id", escaped_id).execute()
                 if ci_id_query.data:
                     pet_data = ci_id_query.data[0]
                 else:
-                    ci_name_query = db.table("pets").select("*").ilike("name", clean_id).execute()
+                    ci_name_query = db.table("pets").select("*").ilike("name", escaped_id).execute()
                     if ci_name_query.data:
                         pet_data = ci_name_query.data[0]
 
             if not pet_data:
+                return Response({"error": f'Animal record for "{clean_id}" was not found.'}, status=status.HTTP_404_NOT_FOUND)
+
+            is_staff = bool(getattr(request.user, "is_staff", False))
+            if pet_data.get("archived_at") and not is_staff:
                 return Response({"error": f'Animal record for "{clean_id}" was not found.'}, status=status.HTTP_404_NOT_FOUND)
 
             resolved_pet_id = pet_data.get("pet_id", clean_id)
@@ -934,6 +993,11 @@ class PetDetailAPIView(APIView):
                     status=status.HTTP_200_OK,
                 )
 
+            existing_pet = db.table("pets").select("pet_id, primary_image").eq("pet_id", pet_id).execute()
+            if not existing_pet.data:
+                return Response({"error": f'Animal "{pet_id}" not found.'}, status=status.HTTP_404_NOT_FOUND)
+            pet_img_url = existing_pet.data[0].get("primary_image")
+
             logger.info("Permanently deleting pet %s and dependent records by %s", pet_id, request.user.email)
 
             feed_id_token = f"pet_{pet_id}"
@@ -947,6 +1011,7 @@ class PetDetailAPIView(APIView):
             res = db.table("pets").delete().eq("pet_id", pet_id).execute()
             if not res.data:
                 return Response({"error": f'Animal "{pet_id}" not found.'}, status=status.HTTP_404_NOT_FOUND)
+            _try_delete_storage_url(db, pet_img_url, "petpictures")
 
             return Response({"message": "Animal profile permanently deleted."}, status=status.HTTP_200_OK)
         except Exception as exc:
@@ -1023,19 +1088,12 @@ class MedicalRecordsAPIView(APIView):
             p["log_date"] = parsed_log_dt.strftime("%Y-%m-%d")
             p["next_followup_date"] = normalize_date_str(p.get("next_followup_date"))
 
-            if "Bite" in record_type or "Scratch" in record_type:
+            is_quarantine_incident = "Bite" in record_type or "Scratch" in record_type
+            if is_quarantine_incident:
                 expiry_dt = parsed_log_dt + timedelta(days=14)
                 expiry_str = expiry_dt.strftime("%Y-%m-%d")
                 if not p.get("next_followup_date"):
                     p["next_followup_date"] = expiry_str
-
-                try:
-                    db.table("pets").update({
-                        "status": "Quarantine / Rabies Observation",
-                        "current_conditions": f"Under 14-day Rabies Observation (until {p['next_followup_date']})",
-                    }).eq("pet_id", target_pet).execute()
-                except Exception as exc:
-                    logger.warning("Failed to update quarantine status for %s: %s", target_pet, exc)
 
             p["notes"] = clean_text(p.get("notes"), 3000)
             p["medication_prescribed"] = clean_text(p.get("medication_prescribed"), 500)
@@ -1069,6 +1127,15 @@ class MedicalRecordsAPIView(APIView):
                 raise last_err
             if not res or not res.data:
                 return Response({"error": "Failed to save medical record."}, status=status.HTTP_400_BAD_REQUEST)
+
+            if is_quarantine_incident:
+                try:
+                    db.table("pets").update({
+                        "status": "Quarantine / Rabies Observation",
+                        "current_conditions": f"Under 14-day Rabies Observation (until {p['next_followup_date']})",
+                    }).eq("pet_id", target_pet).execute()
+                except Exception as exc:
+                    logger.warning("Failed to update quarantine status for %s: %s", target_pet, exc)
 
             if is_spay_neuter:
                 try:
@@ -1276,7 +1343,13 @@ class InventoryDetailAPIView(APIView):
 
     def put(self, request, item_id):
         try:
-            payload, err = _validate_inventory_payload(dict(request.data), require_core=False)
+            raw_data = dict(request.data)
+            if "quantity" in raw_data:
+                return Response(
+                    {"error": "Stock quantities must be changed via inventory IN/OUT transactions to preserve the audit ledger."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+            payload, err = _validate_inventory_payload(raw_data, require_core=False)
             if err:
                 return Response(err, status=status.HTTP_400_BAD_REQUEST)
             if not payload:
@@ -1370,12 +1443,27 @@ class InventoryTransactionAPIView(APIView):
                     if tx_row:
                         return Response(tx_row, status=status.HTTP_201_CREATED)
                 except Exception as rpc_err:
-                    err_str = str(rpc_err)
-                    if "exceeds available balance" in err_str.lower() or "greater than zero" in err_str.lower():
-                        return Response({"error": err_str}, status=status.HTTP_400_BAD_REQUEST)
-                    if "not found in inventory" in err_str.lower():
+                    err_low = str(rpc_err).lower()
+                    if "exceeds available balance" in err_low:
+                        return Response(
+                            {"error": "Disbursement quantity exceeds available stock balance."},
+                            status=status.HTTP_400_BAD_REQUEST,
+                        )
+                    if "greater than zero" in err_low:
+                        return Response(
+                            {"error": "Disbursement or replenishment quantity must be greater than zero."},
+                            status=status.HTTP_400_BAD_REQUEST,
+                        )
+                    if "not found in inventory" in err_low:
                         return Response({"error": "Item not found in inventory."}, status=status.HTTP_404_NOT_FOUND)
-                    logger.warning("Atomic inventory RPC fallback triggered: %s", rpc_err)
+                    # Only fall back if the Postgres RPC function itself is not deployed yet
+                    if "could not find the function" not in err_low and "42883" not in err_low and "pgrst202" not in err_low:
+                        logger.error("Atomic inventory RPC failed: %s", rpc_err)
+                        return Response(
+                            {"error": "Unable to record inventory transaction. Please try again."},
+                            status=status.HTTP_400_BAD_REQUEST,
+                        )
+                    logger.warning("Atomic inventory RPC unavailable, falling back: %s", rpc_err)
 
             i_q = db.table("inventory").select("quantity, item_name, unit").eq("item_id", item_id).execute()
             if not i_q.data:
@@ -1583,14 +1671,47 @@ class AdoptionApplicationDetailAPIView(APIView):
                 return Response({"error": "Invalid application status."}, status=status.HTTP_400_BAD_REQUEST)
 
             pet_id = existing_app.get("pet_id") or d.get("pet_id")
+            cached_pet_row = None
 
             if status_candidates[0] == "Approved" and pet_id:
+                # Prefer atomic Postgres RPC (locks pet & application rows to prevent competing approval race)
+                if hasattr(db, "rpc"):
+                    try:
+                        rpc_res = db.rpc(
+                            "approve_adoption_application",
+                            {
+                                "p_application_id": int(target_id),
+                                "p_staff_email": request.user.email or "mdc.operations@cit.edu",
+                            },
+                        ).execute()
+                        approved_row = rpc_res.data[0] if isinstance(rpc_res.data, list) and rpc_res.data else rpc_res.data
+                        if approved_row:
+                            notify_adoption_status(
+                                app_owner_email,
+                                existing_app.get("full_name") or "",
+                                str(pet_id),
+                                "Approved",
+                            )
+                            return Response(approved_row, status=status.HTTP_200_OK)
+                    except Exception as rpc_err:
+                        err_low = str(rpc_err).lower()
+                        if "already been placed" in err_low:
+                            return Response(
+                                {"error": "This companion has already been placed with an approved applicant."},
+                                status=status.HTTP_400_BAD_REQUEST,
+                            )
+                        if "not found" in err_low and "function" not in err_low:
+                            return Response({"error": "Adoption application not found."}, status=status.HTTP_404_NOT_FOUND)
+                        logger.debug("Atomic adoption RPC unavailable, using standard approval flow: %s", rpc_err)
+
                 current_pet = db.table("pets").select("adoption_status, name, primary_image").eq("pet_id", pet_id).execute()
-                if current_pet.data and current_pet.data[0].get("adoption_status") == "Adopted":
-                    return Response(
-                        {"error": "This companion has already been placed with an approved applicant."},
-                        status=status.HTTP_400_BAD_REQUEST,
-                    )
+                if current_pet.data:
+                    cached_pet_row = current_pet.data[0]
+                    if cached_pet_row.get("adoption_status") == "Adopted":
+                        return Response(
+                            {"error": "This companion has already been placed with an approved applicant."},
+                            status=status.HTTP_400_BAD_REQUEST,
+                        )
 
             res = None
             last_err = None
@@ -1635,9 +1756,8 @@ class AdoptionApplicationDetailAPIView(APIView):
                             break
 
                 try:
-                    pet_query = db.table("pets").select("name, primary_image").eq("pet_id", pet_id).execute()
-                    pet_name = pet_query.data[0].get("name", "A companion") if pet_query.data else "A companion"
-                    pet_image = pet_query.data[0].get("primary_image") if pet_query.data else None
+                    pet_name = (cached_pet_row or {}).get("name") or "A companion"
+                    pet_image = (cached_pet_row or {}).get("primary_image")
                     db.table("campus_announcements").insert({
                         "title": f"Adoption Confirmed: {pet_name} Found a Forever Home!",
                         "content": f"Great news! The adoption application for {pet_name} ({pet_id}) has been approved by MDC staff.",
@@ -1646,6 +1766,14 @@ class AdoptionApplicationDetailAPIView(APIView):
                     }).execute()
                 except Exception as inner_err:
                     logger.warning("Could not auto-post adoption announcement: %s", inner_err)
+
+            if request.user.is_staff and not is_withdrawal:
+                notify_adoption_status(
+                    app_owner_email,
+                    existing_app.get("full_name") or "",
+                    str(pet_id or ""),
+                    status_val,
+                )
 
             return Response(res.data[0], status=status.HTTP_200_OK)
         except Exception as exc:
@@ -1687,14 +1815,6 @@ class AnimalSightingAPIView(APIView):
     def post(self, request):
         try:
             d = request.data
-            image_file = request.FILES.get("image")
-            image_url = None
-            if image_file:
-                try:
-                    image_url = _upload_image_to_bucket(image_file, "sightings", "sighting")
-                except ValueError as val_err:
-                    return Response({"error": str(val_err)}, status=status.HTTP_400_BAD_REQUEST)
-
             campus_zone = clean_text(d.get("campus_zone"), 120)
             is_emergency = str(d.get("is_emergency", "")).strip().lower() in ("true", "1", "yes")
             location_details = clean_text(d.get("location_details"), 400)
@@ -1708,6 +1828,14 @@ class AnimalSightingAPIView(APIView):
                     {"error": "Both location details and distinguishing features are required."},
                     status=status.HTTP_400_BAD_REQUEST,
                 )
+
+            image_file = request.FILES.get("image")
+            image_url = None
+            if image_file:
+                try:
+                    image_url = _upload_image_to_bucket(image_file, "sightings", "sighting")
+                except ValueError as val_err:
+                    return Response({"error": str(val_err)}, status=status.HTTP_400_BAD_REQUEST)
 
             if campus_zone and not location_details.startswith(f"[{campus_zone}]"):
                 location_details = f"[{campus_zone}] {location_details}"
@@ -1725,10 +1853,21 @@ class AnimalSightingAPIView(APIView):
                 "image_url": image_url,
                 "status": "Pending",
             }
-            res = get_db_client().table("animal_sightings").insert(insert_payload).execute()
+            db = get_db_client()
+            try:
+                res = db.table("animal_sightings").insert(insert_payload).execute()
+            except Exception:
+                if image_url:
+                    _try_delete_storage_url(db, image_url, "sightings")
+                raise
             if not res.data:
+                if image_url:
+                    _try_delete_storage_url(db, image_url, "sightings")
                 return Response({"error": "Failed to save sighting report."}, status=status.HTTP_400_BAD_REQUEST)
-            return Response(res.data[0], status=status.HTTP_201_CREATED)
+            created_sighting = res.data[0]
+            if is_emergency:
+                notify_urgent_sighting(created_sighting, reporter_email=request.user.email)
+            return Response(created_sighting, status=status.HTTP_201_CREATED)
         except Exception as exc:
             logger.exception("Failed to submit sighting report: %s", exc)
             return Response(
@@ -1811,8 +1950,16 @@ class CampusAnnouncementAPIView(APIView):
                 "author_email": request.user.email or "mdc.staff@cit.edu",
                 "image_url": uploaded_image_url,
             }
-            res = get_db_client().table("campus_announcements").insert(insert_payload).execute()
+            db = get_db_client()
+            try:
+                res = db.table("campus_announcements").insert(insert_payload).execute()
+            except Exception:
+                if uploaded_image_url:
+                    _try_delete_storage_url(db, uploaded_image_url, "announcements")
+                raise
             if not res.data:
+                if uploaded_image_url:
+                    _try_delete_storage_url(db, uploaded_image_url, "announcements")
                 return Response({"error": "Failed to publish campus announcement."}, status=status.HTTP_400_BAD_REQUEST)
             return Response(res.data[0], status=status.HTTP_201_CREATED)
         except Exception as exc:
@@ -1860,6 +2007,7 @@ class UnifiedNewsfeedAPIView(APIView):
                     user_liked_set.add(fid)
 
             comments_map = {}
+            viewer_is_staff = bool(getattr(request.user, "is_staff", False))
             for comment in all_comments:
                 fid = comment.get("feed_id")
                 if not fid:
@@ -1867,11 +2015,16 @@ class UnifiedNewsfeedAPIView(APIView):
                 resolved_cid = comment.get("comment_id") if comment.get("comment_id") is not None else comment.get("id")
                 c_email = (comment.get("user_email") or "").strip().lower()
                 c_prof = profiles_by_email.get(c_email, {})
+                is_owner = bool(current_user and c_email == current_user)
+                fallback_name = c_prof.get("full_name") or (
+                    "CIT-U MDC Clinic" if "mdc" in c_email else "CIT-U Member"
+                )
                 comments_map.setdefault(fid, []).append({
                     "comment_id": resolved_cid,
                     "id": resolved_cid,
-                    "user_email": comment.get("user_email"),
-                    "user_name": c_prof.get("full_name") or "",
+                    "user_email": comment.get("user_email") if (viewer_is_staff or is_owner) else "",
+                    "is_owner": is_owner,
+                    "user_name": fallback_name,
                     "user_avatar": c_prof.get("avatar_url") or "",
                     "comment_text": comment.get("comment_text"),
                     "timestamp": comment.get("created_at"),
@@ -1892,6 +2045,7 @@ class UnifiedNewsfeedAPIView(APIView):
                 badge = "URGENT EMERGENCY" if is_urgent else ("Verified Sighting" if status_val == "Investigated" else status_val)
                 rep_email = (s.get("reporter_email") or "").strip().lower()
                 rep_prof = profiles_by_email.get(rep_email, {})
+                rep_name = rep_prof.get("full_name") or "Campus Community Member"
                 unified_feed.append({
                     "feed_id": fid,
                     "item_type": "sighting",
@@ -1902,8 +2056,8 @@ class UnifiedNewsfeedAPIView(APIView):
                     "meta_details": s.get("location_details") or "CIT-U Campus Grounds",
                     "campus_zone": s.get("campus_zone") or "",
                     "image_url": s.get("image_url"),
-                    "author_tag": s.get("reporter_email") or "Campus Reporter",
-                    "author_name": rep_prof.get("full_name") or "",
+                    "author_tag": (s.get("reporter_email") or rep_name) if viewer_is_staff else rep_name,
+                    "author_name": rep_name,
                     "author_avatar": rep_prof.get("avatar_url") or "",
                     "timestamp": s.get("logged_at") or "",
                     "likes_count": likes_map.get(fid, 0),
@@ -1983,8 +2137,8 @@ class ToggleLikeAPIView(APIView):
             db = get_db_client()
             feed_id = clean_text(request.data.get("feed_id"), 100)
             user_email = request.user.email
-            if not feed_id:
-                return Response({"error": "feed_id is required."}, status=status.HTTP_400_BAD_REQUEST)
+            if not feed_id or not VALID_FEED_ID_RE.match(feed_id):
+                return Response({"error": "A valid feed_id is required."}, status=status.HTTP_400_BAD_REQUEST)
 
             existing = db.table("feed_likes").select("*").eq("feed_id", feed_id).eq("user_email", user_email).execute()
             if existing.data:
@@ -2006,9 +2160,9 @@ class AddCommentAPIView(APIView):
             feed_id = clean_text(request.data.get("feed_id"), 100)
             user_email = request.user.email
             comment_text = clean_text(request.data.get("comment_text"), 1000)
-            if not feed_id or not comment_text:
+            if not feed_id or not VALID_FEED_ID_RE.match(feed_id) or not comment_text:
                 return Response(
-                    {"error": "feed_id and non-empty comment_text are required."},
+                    {"error": "A valid feed_id and non-empty comment_text are required."},
                     status=status.HTTP_400_BAD_REQUEST,
                 )
 
@@ -2149,11 +2303,17 @@ class NewsfeedItemActionAPIView(APIView):
                 except ValueError:
                     return Response({"error": "Invalid announcement ID."}, status=status.HTTP_400_BAD_REQUEST)
 
+                existing_ann = db.table("campus_announcements").select("announcement_id, image_url").eq("announcement_id", announcement_id).execute()
+                if not existing_ann.data:
+                    return Response({"error": "Announcement not found."}, status=status.HTTP_404_NOT_FOUND)
+                ann_img = existing_ann.data[0].get("image_url")
+
                 db.table("feed_likes").delete().eq("feed_id", feed_id).execute()
                 db.table("feed_comments").delete().eq("feed_id", feed_id).execute()
                 delete_res = db.table("campus_announcements").delete().eq("announcement_id", announcement_id).execute()
                 if not delete_res.data:
                     return Response({"error": "Announcement not found."}, status=status.HTTP_404_NOT_FOUND)
+                _try_delete_storage_url(db, ann_img, "announcements")
 
             elif feed_id.startswith("sighting_"):
                 raw_id = feed_id.replace("sighting_", "", 1)
@@ -2162,11 +2322,17 @@ class NewsfeedItemActionAPIView(APIView):
                 except ValueError:
                     return Response({"error": "Invalid sighting ID."}, status=status.HTTP_400_BAD_REQUEST)
 
+                existing_sight = db.table("animal_sightings").select("sighting_id, image_url").eq("sighting_id", sighting_id).execute()
+                if not existing_sight.data:
+                    return Response({"error": "Sighting report not found."}, status=status.HTTP_404_NOT_FOUND)
+                sight_img = existing_sight.data[0].get("image_url")
+
                 db.table("feed_likes").delete().eq("feed_id", feed_id).execute()
                 db.table("feed_comments").delete().eq("feed_id", feed_id).execute()
                 delete_res = db.table("animal_sightings").delete().eq("sighting_id", sighting_id).execute()
                 if not delete_res.data:
                     return Response({"error": "Sighting report not found."}, status=status.HTTP_404_NOT_FOUND)
+                _try_delete_storage_url(db, sight_img, "sightings")
 
             elif feed_id.startswith("pet_"):
                 # Feed moderation clears comments/likes without deleting the master pet profile
@@ -2225,7 +2391,27 @@ class HealthCheckAPIView(APIView):
     permission_classes = [AllowAny]
 
     def get(self, request):
-        return Response({"status": "ok", "service": "task-force-bruno-api"}, status=status.HTTP_200_OK)
+        supabase_configured = bool(
+            settings.SUPABASE_URL
+            and settings.SUPABASE_KEY
+            and "placeholder" not in settings.SUPABASE_URL.lower()
+        )
+        payload = {
+            "status": "ok",
+            "service": "task-force-bruno-api",
+            "supabase_configured": supabase_configured,
+        }
+        deep = str(request.query_params.get("deep", "")).strip().lower() in ("true", "1", "yes")
+        if deep and supabase_configured:
+            try:
+                get_db_client().table("pets").select("pet_id").limit(1).execute()
+                payload["database"] = "reachable"
+            except Exception as exc:
+                logger.warning("Deep health check DB probe failed: %s", exc)
+                payload["status"] = "degraded"
+                payload["database"] = "unreachable"
+                return Response(payload, status=status.HTTP_503_SERVICE_UNAVAILABLE)
+        return Response(payload, status=status.HTTP_200_OK)
 
 
 class PetAISearchAPIView(APIView):
