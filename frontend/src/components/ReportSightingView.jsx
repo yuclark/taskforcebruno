@@ -13,6 +13,7 @@ import {
 import EmergencyProtocolModal from './EmergencyProtocolModal';
 import CampusMap from './CampusMap';
 import { apiPost } from '../lib/api';
+import { compressImageFile } from '../lib/imageCompression';
 import { SIGHTING_CAMPUS_ZONES } from '../lib/pets';
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
@@ -43,15 +44,17 @@ export default function ReportSightingView({ session, initialZone = '' }) {
     };
   }, [imagePreview]);
 
-  const handleFileChange = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const handleFileChange = async (e) => {
+    const rawFile = e.target.files?.[0];
+    if (!rawFile) return;
 
-    if (!file.type.startsWith('image/')) {
+    if (!rawFile.type.startsWith('image/')) {
       setMsg({ text: 'Please select a valid image file (JPG, PNG, WebP, or GIF).', isError: true });
       e.target.value = '';
       return;
     }
+
+    const file = await compressImageFile(rawFile);
     if (file.size > MAX_IMAGE_BYTES) {
       setMsg({ text: 'Photo must be 5 MB or smaller. Please choose a smaller image.', isError: true });
       e.target.value = '';

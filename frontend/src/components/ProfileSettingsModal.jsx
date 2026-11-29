@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import UserAvatar from './UserAvatar';
 import { apiGet, apiPut } from '../lib/api';
+import { compressImageFile } from '../lib/imageCompression';
 import {
   PHONE_PATTERN,
   getUserDisplayName,
@@ -117,18 +118,19 @@ function ProfileSettingsDialog({ onClose, session, onProfileUpdated }) {
     if (successMsg) setSuccessMsg('');
   };
 
-  const handleFileChange = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const handleFileChange = async (e) => {
+    const rawFile = e.target.files?.[0];
+    if (!rawFile) return;
 
     setError('');
     setSuccessMsg('');
 
-    if (!ALLOWED_AVATAR_TYPES.has(file.type)) {
+    if (!ALLOWED_AVATAR_TYPES.has(rawFile.type)) {
       setError('Please choose a valid JPG, PNG, WebP, or GIF image.');
       e.target.value = '';
       return;
     }
+    const file = await compressImageFile(rawFile, { maxDimension: 800, quality: 0.85 });
     if (file.size > MAX_AVATAR_BYTES) {
       setError('Profile picture must be 5 MB or smaller.');
       e.target.value = '';

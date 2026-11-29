@@ -115,7 +115,9 @@ export default function QRScannerView({ onProfileIdentified }) {
     resolveCard1Profile(manualId.trim());
   };
 
-  const tickScanLoop = () => {
+  const lastScanTimeRef = useRef(0);
+
+  const tickScanLoop = (timestamp = 0) => {
     if (!isMountedRef.current) return;
     const video = videoRef.current;
     if (
@@ -128,15 +130,24 @@ export default function QRScannerView({ onProfileIdentified }) {
       return;
     }
 
+    if (timestamp > 0 && lastScanTimeRef.current > 0 && timestamp - lastScanTimeRef.current < 140) {
+      animationFrameRef.current = requestAnimationFrame(tickScanLoop);
+      return;
+    }
+    if (timestamp > 0) {
+      lastScanTimeRef.current = timestamp;
+    }
+
     let canvas = canvasRef.current;
     if (!canvas) {
       canvas = document.createElement('canvas');
       canvasRef.current = canvas;
     }
 
+    const scale = Math.min(1, 640 / Math.max(video.videoWidth, video.videoHeight));
     const context = canvas.getContext('2d', { willReadFrequently: true });
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
+    canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+    canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
     context.drawImage(video, 0, 0, canvas.width, canvas.height);
 
     const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
@@ -218,9 +229,10 @@ export default function QRScannerView({ onProfileIdentified }) {
         try {
           const canvas = document.createElement('canvas');
           const context = canvas.getContext('2d', { willReadFrequently: true });
-          canvas.width = image.width;
-          canvas.height = image.height;
-          context.drawImage(image, 0, 0, image.width, image.height);
+          const scale = Math.min(1, 1200 / Math.max(image.width, image.height));
+          canvas.width = Math.max(1, Math.round(image.width * scale));
+          canvas.height = Math.max(1, Math.round(image.height * scale));
+          context.drawImage(image, 0, 0, canvas.width, canvas.height);
 
           const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
           const qrCode = jsQR(imageData.data, imageData.width, imageData.height, {

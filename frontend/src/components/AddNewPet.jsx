@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Image as ImageIcon, Info, Plus } from 'lucide-react';
 import { apiGet, apiPost } from '../lib/api';
+import { compressImageFile } from '../lib/imageCompression';
 import { getLocalTodayIso } from '../lib/dates';
 import {
   CAMPUS_LOCATIONS,
@@ -119,9 +120,10 @@ export default function AddNewPet({ onRefresh }) {
     }
   };
 
-  const handleFileChange = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const handleFileChange = async (e) => {
+    const rawFile = e.target.files?.[0];
+    if (!rawFile) return;
+    const file = await compressImageFile(rawFile);
     if (file.size > MAX_IMAGE_MB * 1024 * 1024) {
       setFormMessage({
         type: 'error',

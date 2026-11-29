@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Send, Image as ImageIcon, Heart, MessageCircle, X, Megaphone } from 'lucide-react';
 import { apiPost } from '../lib/api';
+import { compressImageFile } from '../lib/imageCompression';
 import { getUserDisplayName, getUserInitials } from '../lib/auth';
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
@@ -25,15 +26,16 @@ export default function PostAnnouncement({ session }) {
     };
   }, [imagePreview]);
 
-  const handleFileChange = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const handleFileChange = async (e) => {
+    const rawFile = e.target.files?.[0];
+    if (!rawFile) return;
 
-    if (!file.type.startsWith('image/')) {
+    if (!rawFile.type.startsWith('image/')) {
       setStatusMsg({ type: 'error', text: 'Please select a valid image file (JPG, PNG, WebP, or GIF).' });
       e.target.value = '';
       return;
     }
+    const file = await compressImageFile(rawFile);
     if (file.size > MAX_IMAGE_BYTES) {
       setStatusMsg({ type: 'error', text: 'Attached image must be 5 MB or smaller.' });
       e.target.value = '';

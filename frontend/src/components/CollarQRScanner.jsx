@@ -65,7 +65,8 @@ export default function CollarQRScanner({ onScanSuccess, onClose }) {
   useEffect(() => {
     isMountedRef.current = true;
 
-    const scanLoop = () => {
+    let lastScanAt = 0;
+    const scanLoop = (timestamp = 0) => {
       if (!isMountedRef.current) return;
       const video = videoRef.current;
       if (!video || video.readyState !== video.HAVE_ENOUGH_DATA || video.videoWidth === 0 || video.videoHeight === 0) {
@@ -73,14 +74,22 @@ export default function CollarQRScanner({ onScanSuccess, onClose }) {
         return;
       }
 
+      // Throttle QR decode to ~7 FPS and downscale to 640px max for smooth mobile performance
+      if (timestamp && timestamp - lastScanAt < 140) {
+        animationFrameRef.current = requestAnimationFrame(scanLoop);
+        return;
+      }
+      lastScanAt = timestamp || performance.now();
+
       let canvas = canvasRef.current;
       if (!canvas) {
         canvas = document.createElement('canvas');
         canvasRef.current = canvas;
       }
 
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
+      const scale = Math.min(1, 640 / Math.max(video.videoWidth, video.videoHeight));
+      canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+      canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
       const ctx = canvas.getContext('2d', { willReadFrequently: true });
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
@@ -172,8 +181,9 @@ export default function CollarQRScanner({ onScanSuccess, onClose }) {
       img.onload = () => {
         try {
           const canvas = document.createElement('canvas');
-          canvas.width = img.width;
-          canvas.height = img.height;
+          const scale = Math.min(1, 1200 / Math.max(img.width, img.height));
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
           const ctx = canvas.getContext('2d', { willReadFrequently: true });
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
           const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);

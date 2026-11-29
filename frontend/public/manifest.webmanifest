@@ -12,7 +12,27 @@
       "src": "/logo.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Scan Collar QR Tag",
+      "short_name": "Scan Tag",
+      "url": "/student/scanner",
+      "icons": [{ "src": "/logo.png", "sizes": "512x512", "type": "image/png" }]
+    },
+    {
+      "name": "Report Campus Sighting",
+      "short_name": "Report",
+      "url": "/student/report",
+      "icons": [{ "src": "/logo.png", "sizes": "512x512", "type": "image/png" }]
+    },
+    {
+      "name": "CIT-U Campus Map",
+      "short_name": "Campus Map",
+      "url": "/student/campus-map",
+      "icons": [{ "src": "/logo.png", "sizes": "512x512", "type": "image/png" }]
     }
   ]
 }
