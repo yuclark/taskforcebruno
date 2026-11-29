@@ -11,7 +11,6 @@ import {
   Newspaper,
   Package,
   PawPrint,
-  Pencil,
   QrCode,
   ShieldAlert,
   X,
@@ -21,7 +20,6 @@ import UserGuideModal from './UserGuideModal';
 import EmergencyProtocolModal from './EmergencyProtocolModal';
 import ProfileSettingsModal from './ProfileSettingsModal';
 import UserAvatar from './UserAvatar';
-import PageBackdrop from './PageBackdrop';
 import ThemeToggle from './ThemeToggle';
 import { apiGet } from '../lib/api';
 import { getUserDisplayName, getUserInitials } from '../lib/auth';
@@ -62,9 +60,9 @@ function getTabFromUrl() {
 
 function TabSpinner() {
   return (
-    <div className="w-full py-16 flex flex-col items-center justify-center text-slate-500">
-      <div className="w-7 h-7 border-3 border-slate-200 dark:border-zinc-800 border-t-[#5C0612] dark:border-t-[#DFBE6F] rounded-full animate-spin mb-2.5" />
-      <span className="text-xs font-medium">Loading view...</span>
+    <div className="w-full py-16 flex flex-col items-center justify-center text-zinc-500">
+      <div className="w-6 h-6 border-2 border-[#E5E1D8] dark:border-zinc-800 border-t-[#6B0F1A] dark:border-t-[#DFBE6F] rounded-full animate-spin mb-2.5" />
+      <span className="text-xs font-medium">Loading view…</span>
     </div>
   );
 }
@@ -136,7 +134,6 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
     }
   }, [currentTab, currentNav.label]);
 
-  // Sync tab selection with browser Back / Forward navigation
   useEffect(() => {
     const onPopState = () => {
       const urlTab = getTabFromUrl();
@@ -171,7 +168,6 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
     return () => controller.abort();
   }, [currentTab]);
 
-  // Close mobile drawer on Escape
   useEffect(() => {
     if (!isMobileOpen) return undefined;
     const onKeyDown = (e) => {
@@ -196,13 +192,14 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
   };
 
   return (
-    <div className="h-dvh bg-[#F3EFE9] dark:bg-[#0C0C0E] flex text-slate-800 dark:text-zinc-100 font-sans antialiased relative overflow-hidden">
+    <div className="h-dvh bg-[#F7F6F3] dark:bg-[#0E0E11] flex text-zinc-900 dark:text-zinc-100 font-sans antialiased relative overflow-hidden">
       <a
         href="#student-main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[130] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#5C0612] focus:text-white focus:text-xs focus:font-semibold focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[130] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#6B0F1A] focus:text-white focus:text-xs focus:font-semibold"
       >
         Skip to main content
       </a>
+
       <UserGuideModal isOpen={isGuideOpen} onClose={handleCloseGuide} />
 
       <EmergencyProtocolModal
@@ -221,7 +218,7 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
       {/* Mobile Drawer Backdrop */}
       {isMobileOpen && (
         <div
-          className="fixed inset-0 bg-slate-950/50 backdrop-blur-[2px] z-30 md:hidden animate-fade-in"
+          className="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-30 md:hidden animate-fade-in"
           onClick={() => setIsMobileOpen(false)}
         />
       )}
@@ -230,26 +227,28 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
       <aside
         aria-label="Main navigation"
         className={`
-          w-72 max-w-[85vw] bg-[#5C0612] dark:bg-[#121215] text-white flex flex-col justify-between border-r-4 border-[#D4AF37] dark:border-r dark:border-zinc-800 shrink-0
-          fixed md:sticky top-0 h-dvh z-40 shadow-2xl md:shadow-none transition-transform duration-250 ease-out
+          w-64 max-w-[82vw] bg-[#520A14] dark:bg-[#121216] text-white flex flex-col justify-between border-r border-black/15 dark:border-[#24242C] shrink-0
+          fixed md:sticky top-0 h-dvh z-40 shadow-2xl md:shadow-none transition-transform duration-200 ease-out overscroll-contain
           ${isMobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
         `}
       >
         <div className="flex flex-col min-h-0 flex-1">
-          <div className="p-5 border-b border-white/10 flex items-center justify-between shrink-0">
-            <div className="flex items-center gap-3 min-w-0">
+          <div className="px-4 h-14 border-b border-white/10 dark:border-[#24242C] flex items-center justify-between shrink-0">
+            <div className="flex items-center gap-2.5 min-w-0">
               <img
                 src="/logo.png"
-                alt="Wildcat Welfare Portal Logo"
-                className="w-10 h-10 object-contain drop-shadow-md shrink-0 select-none"
+                alt="Wildcat Welfare Portal crest"
+                width={32}
+                height={32}
+                className="w-8 h-8 object-contain shrink-0 select-none"
               />
               <div className="min-w-0">
-                <h2 className="text-sm font-bold tracking-tight text-white leading-tight truncate">
+                <p className="text-sm font-semibold tracking-tight text-white leading-tight truncate">
                   Task Force Bruno
-                </h2>
-                <span className="text-[10px] text-[#D4AF37] tracking-widest uppercase font-semibold block mt-0.5 truncate">
+                </p>
+                <p className="text-[11px] text-white/60 leading-tight truncate">
                   Wildcat Welfare Portal
-                </span>
+                </p>
               </div>
             </div>
 
@@ -257,17 +256,13 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
               type="button"
               onClick={() => setIsMobileOpen(false)}
               aria-label="Close navigation menu"
-              className="md:hidden p-1.5 text-stone-300 hover:text-white rounded-xl hover:bg-white/10 transition-colors"
+              className="md:hidden p-1.5 text-white/70 hover:text-white rounded-lg hover:bg-white/10 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          <nav className="p-3.5 space-y-1 overflow-y-auto flex-1">
-            <span className="text-[10px] font-semibold tracking-wider uppercase text-white/45 block px-3 pb-1.5">
-              Community Portal
-            </span>
-
+          <nav className="p-3 space-y-0.5 overflow-y-auto flex-1">
             {NAV_ITEMS.map(({ key, label, Icon }) => {
               const isActive = currentTab === key;
               return (
@@ -276,15 +271,16 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
                   type="button"
                   aria-current={isActive ? 'page' : undefined}
                   onClick={() => navigateTo(key)}
-                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-all text-left ${
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] transition-colors text-left ${
                     isActive
-                      ? 'bg-white text-[#5C0612] dark:bg-white/[0.09] dark:text-white dark:ring-1 dark:ring-white/10 font-semibold shadow-sm'
-                      : 'text-stone-200 dark:text-zinc-400 hover:bg-white/10 dark:hover:bg-white/[0.05] hover:text-white'
+                      ? 'bg-white/14 text-white font-semibold'
+                      : 'text-white/75 dark:text-zinc-400 hover:bg-white/[0.07] hover:text-white font-medium'
                   }`}
                 >
                   <Icon
+                    aria-hidden="true"
                     className={`w-4 h-4 shrink-0 ${
-                      isActive ? 'text-[#5C0612] dark:text-[#DFBE6F]' : 'text-[#D4AF37]/85 dark:text-zinc-500'
+                      isActive ? 'text-[#DFBE6F]' : 'text-white/55 dark:text-zinc-500'
                     }`}
                   />
                   <span className="truncate">{label}</span>
@@ -292,17 +288,17 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
               );
             })}
 
-            <div className="pt-3 border-t border-white/10 dark:border-zinc-800/80 mt-3 space-y-1.5">
+            <div className="pt-3 mt-3 border-t border-white/10 dark:border-[#24242C] space-y-0.5">
               <button
                 type="button"
                 onClick={() => {
                   setIsEmergencyOpen(true);
                   setIsMobileOpen(false);
                 }}
-                className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-rose-100 hover:text-white bg-rose-950/50 hover:bg-rose-900/70 dark:bg-rose-500/10 dark:hover:bg-rose-500/15 border border-rose-400/30 dark:border-rose-500/20 dark:text-rose-200 transition-colors text-left"
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium text-rose-200 hover:text-white hover:bg-rose-500/15 transition-colors text-left"
               >
-                <ShieldAlert className="w-4 h-4 text-rose-300 dark:text-rose-400 shrink-0" />
-                <span>Bite &amp; Emergency Guide</span>
+                <ShieldAlert className="w-4 h-4 text-rose-300 shrink-0" aria-hidden="true" />
+                <span className="truncate">Bite &amp; Emergency Guide</span>
               </button>
 
               <button
@@ -311,115 +307,88 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
                   setIsGuideOpen(true);
                   setIsMobileOpen(false);
                 }}
-                className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-[#D4AF37] dark:text-zinc-300 hover:bg-white/10 dark:hover:bg-white/[0.05] dark:hover:text-white transition-colors text-left"
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium text-white/75 hover:text-white hover:bg-white/[0.07] transition-colors text-left"
               >
-                <BookOpen className="w-4 h-4 text-[#D4AF37] dark:text-zinc-400 shrink-0" />
-                <span>Getting Started Guide</span>
+                <BookOpen className="w-4 h-4 text-white/55 shrink-0" aria-hidden="true" />
+                <span className="truncate">Getting Started Guide</span>
               </button>
             </div>
           </nav>
         </div>
 
-        {/* User Profile Footer */}
-        <div className="border-t border-white/10 p-4 flex flex-col gap-3 shrink-0 bg-black/15">
+        {/* Clean Single-Row User Footer */}
+        <div className="border-t border-white/10 dark:border-[#24242C] p-3 flex flex-col gap-2.5 shrink-0 bg-black/15 dark:bg-white/[0.02]">
           <ThemeToggle variant="sidebar" />
 
-          <button
-            type="button"
-            onClick={() => {
-              setIsProfileOpen(true);
-              setIsMobileOpen(false);
-            }}
-            aria-label="Edit profile"
-            title="Edit profile info and photo"
-            className="w-full flex items-center gap-2.5 min-w-0 p-1.5 -m-1.5 rounded-xl hover:bg-white/10 transition-colors text-left group"
-          >
-            <UserAvatar
-              src={session?.avatar_url}
-              initials={initials}
-              name={displayName}
-              size="md"
-              className="ring-1 ring-[#D4AF37]/50"
-            />
-            <div className="truncate flex-1">
-              <p className="text-xs font-semibold text-white leading-tight truncate">{displayName}</p>
-              <span className="text-[11px] text-stone-300/80 block truncate mt-0.5">
-                {session?.email || ''}
-              </span>
-            </div>
-            <Pencil className="w-3.5 h-3.5 text-[#D4AF37]/80 group-hover:text-[#D4AF37] shrink-0" />
-          </button>
-
-          <div className="grid grid-cols-2 gap-2">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => {
                 setIsProfileOpen(true);
                 setIsMobileOpen(false);
               }}
-              className="py-2 bg-white/10 hover:bg-white/20 dark:bg-white/[0.06] dark:hover:bg-white/[0.11] text-[#D4AF37] dark:text-zinc-200 hover:text-white rounded-xl text-xs font-semibold border border-[#D4AF37]/25 dark:border-white/10 transition-colors inline-flex items-center justify-center gap-1.5"
+              aria-label="Edit Profile"
+              title="Edit profile info and photo"
+              className="flex-1 flex items-center gap-2.5 min-w-0 p-1.5 rounded-lg hover:bg-white/10 transition-colors text-left"
             >
-              <Pencil className="w-3.5 h-3.5 shrink-0" />
-              <span>Edit Profile</span>
+              <UserAvatar
+                src={session?.avatar_url}
+                initials={initials}
+                name={displayName}
+                size="sm"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-semibold text-white leading-tight truncate">{displayName}</p>
+                <p className="text-[11px] text-white/60 truncate mt-0.5">{session?.email || ''}</p>
+              </div>
             </button>
 
             <button
               type="button"
               onClick={onLogout}
-              className="py-2 bg-white/10 hover:bg-rose-950/60 dark:bg-white/[0.04] dark:hover:bg-rose-500/15 text-stone-200 dark:text-zinc-300 hover:text-white rounded-xl text-xs font-medium border border-white/10 transition-colors inline-flex items-center justify-center gap-1.5"
+              aria-label="Sign Out"
+              title="Sign Out"
+              className="p-2 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors shrink-0"
             >
-              <LogOut className="w-3.5 h-3.5 shrink-0" />
-              <span>Sign Out</span>
+              <LogOut className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
         </div>
       </aside>
 
       {/* Main Content Container */}
-      <main id="student-main-content" className="flex-1 flex flex-col h-dvh overflow-hidden relative min-w-0 pb-16 md:pb-0">
-        {/* Top Bar */}
-        <header className="h-15 sm:h-16 bg-white dark:bg-[#121215]/95 dark:backdrop-blur-md border-b border-slate-200 dark:border-[#232329] flex items-center justify-between px-3 sm:px-6 md:px-8 shrink-0 z-10">
+      <main id="student-main-content" className="flex-1 flex flex-col h-dvh overflow-hidden relative min-w-0 pb-15 md:pb-0">
+        {/* Clean Single-Row Top Header */}
+        <header className="h-14 bg-white dark:bg-[#141418] border-b border-[#E5E1D8] dark:border-[#24242C] flex items-center justify-between gap-3 px-3 sm:px-6 shrink-0 z-10">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
               onClick={() => setIsMobileOpen(true)}
               aria-label="Open navigation menu"
-              className="md:hidden p-2 text-slate-700 bg-slate-50 border border-slate-200 rounded-xl hover:bg-slate-100 transition-colors shrink-0"
+              className="md:hidden w-9 h-9 inline-flex items-center justify-center text-zinc-700 dark:text-zinc-200 border border-[#E5E1D8] dark:border-[#2C2C36] rounded-lg hover:bg-[#F1EFEA] dark:hover:bg-[#1E1E25] transition-colors shrink-0"
             >
-              <Menu className="w-4 h-4" />
+              <Menu className="w-4 h-4" aria-hidden="true" />
             </button>
 
-            <img
-              src="/logo.png"
-              alt="Task Force Bruno"
-              className="w-7 h-7 object-contain md:hidden shrink-0 select-none"
-            />
-            <h1 className="text-sm sm:text-base font-bold text-slate-900 tracking-tight truncate">
+            <h1 className="text-[15px] sm:text-base font-semibold text-zinc-900 dark:text-zinc-100 tracking-tight truncate">
               {currentNav.label}
             </h1>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <ThemeToggle variant="compact" />
+            <div className="hidden md:block">
+              <ThemeToggle variant="compact" />
+            </div>
 
             <button
               type="button"
               onClick={() => setIsEmergencyOpen(true)}
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 rounded-xl text-xs font-semibold transition-colors"
+              aria-label="Emergency Protocol"
               title="Immediate Bite & Injury Protocol (RA 9482)"
+              className="inline-flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-lg border border-rose-200 dark:border-rose-500/25 bg-rose-50/70 dark:bg-rose-500/10 hover:bg-rose-100/80 dark:hover:bg-rose-500/18 text-rose-700 dark:text-rose-300 text-xs font-medium transition-colors"
             >
-              <ShieldAlert className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+              <ShieldAlert className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span className="hidden sm:inline">Emergency</span>
-              <span className="hidden md:inline">Protocol</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setIsGuideOpen(true)}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[#5C0612] dark:bg-[#1E1E22] dark:hover:bg-[#27272C] dark:border-[#2E2E34] dark:text-zinc-200 rounded-xl text-xs font-semibold transition-colors"
-            >
-              <BookOpen className="w-3.5 h-3.5 text-amber-700 dark:text-zinc-400 shrink-0" />
-              <span>User Guide</span>
             </button>
 
             <button
@@ -427,143 +396,145 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
               onClick={() => setIsProfileOpen(true)}
               aria-label="Open profile settings"
               title="Edit Profile & Photo"
-              className="inline-flex items-center gap-2 text-xs font-semibold bg-slate-50 hover:bg-slate-100 p-1 lg:pl-1.5 lg:pr-3 lg:py-1 rounded-xl border border-slate-200 text-slate-700 transition-colors"
+              className="inline-flex items-center gap-2 h-9 pl-1 pr-1 lg:pr-2.5 rounded-lg border border-[#E5E1D8] dark:border-[#2C2C36] bg-white dark:bg-[#1B1B21] hover:bg-[#F1EFEA] dark:hover:bg-[#23232B] text-zinc-700 dark:text-zinc-200 text-xs font-medium transition-colors"
             >
               <UserAvatar
                 src={session?.avatar_url}
                 initials={initials}
                 name={displayName}
                 size="sm"
-                roundedClass="rounded-lg"
+                roundedClass="rounded-md"
               />
-              <span className="hidden lg:inline max-w-[120px] truncate">{displayName}</span>
-              <Pencil className="hidden lg:inline w-3 h-3 text-slate-400 shrink-0" />
+              <span className="hidden lg:inline max-w-[128px] truncate">{displayName}</span>
             </button>
           </div>
         </header>
 
-        {/* Active View Surface with Ambient Page Backdrop */}
-        <div className="flex-1 relative min-h-0 bg-[#F3EFE9] dark:bg-[#0C0C0E] overflow-hidden">
-          <PageBackdrop variant={currentTab} />
-          <div className="relative z-10 h-full overflow-y-auto">
-            {currentTab === 'newsfeed' && (
-              <div className="w-full lg:h-full p-3 sm:p-5 md:p-7">
-                <NewsfeedView session={session} />
-              </div>
-            )}
+        {/* Active View Surface */}
+        <div className="flex-1 relative min-h-0 bg-[#F7F6F3] dark:bg-[#0E0E11] overflow-y-auto">
+          {currentTab === 'newsfeed' && (
+            <div className="w-full p-4 sm:p-6">
+              <NewsfeedView session={session} />
+            </div>
+          )}
 
-            {currentTab === 'campus-map' && (
-              <div className="w-full p-3 sm:p-5 md:p-7">
+          {currentTab === 'campus-map' && (
+            <div className="w-full p-4 sm:p-6">
+              <Suspense fallback={<TabSpinner />}>
+                <CampusMap
+                  mode="explorer"
+                  onReportAtZone={(zoneName) => {
+                    setPrefilledSightingZone(zoneName);
+                    navigateTo('report');
+                  }}
+                  onInspectPet={(petId) => {
+                    setCurrentTab('scanner');
+                    setActivePetId(petId);
+                  }}
+                />
+              </Suspense>
+            </div>
+          )}
+
+          {currentTab === 'pet-listings' && (
+            <div className="w-full p-4 sm:p-6">
+              <div className="max-w-7xl mx-auto pb-6">
                 <Suspense fallback={<TabSpinner />}>
-                  <CampusMap
-                    mode="explorer"
-                    onReportAtZone={(zoneName) => {
-                      setPrefilledSightingZone(zoneName);
-                      navigateTo('report');
-                    }}
-                    onInspectPet={(petId) => {
-                      setCurrentTab('scanner');
-                      setActivePetId(petId);
-                    }}
+                  <PetListings
+                    pets={pets}
+                    loadingPets={loadingPets}
+                    loadError={petsError}
+                    onRefresh={fetchAllPets}
+                    readOnly
                   />
                 </Suspense>
               </div>
-            )}
+            </div>
+          )}
 
-            {currentTab === 'pet-listings' && (
-              <div className="w-full p-3 sm:p-5 md:p-7">
-                <div className="max-w-7xl mx-auto pb-6">
-                  <Suspense fallback={<TabSpinner />}>
-                    <PetListings
-                      pets={pets}
-                      loadingPets={loadingPets}
-                      loadError={petsError}
-                      onRefresh={fetchAllPets}
-                      readOnly
-                    />
-                  </Suspense>
-                </div>
-              </div>
-            )}
-
-            {currentTab === 'scanner' && (
-              <div className="w-full p-3 sm:p-5 md:p-7">
-                <Suspense fallback={<TabSpinner />}>
-                  {!activePetId ? (
-                    <QRScannerView onProfileIdentified={(id) => setActivePetId(id)} />
-                  ) : (
-                    <PetProfileView
-                      petId={activePetId}
-                      onBackToScanner={() => setActivePetId(null)}
-                    />
-                  )}
-                </Suspense>
-              </div>
-            )}
-
-            {currentTab === 'report' && (
-              <div className="w-full p-3 sm:p-5 md:p-7">
-                <Suspense fallback={<TabSpinner />}>
-                  <ReportSightingView
-                    key={prefilledSightingZone || 'default-zone'}
-                    session={session}
-                    initialZone={prefilledSightingZone}
+          {currentTab === 'scanner' && (
+            <div className="w-full p-4 sm:p-6">
+              <Suspense fallback={<TabSpinner />}>
+                {!activePetId ? (
+                  <QRScannerView onProfileIdentified={(id) => setActivePetId(id)} />
+                ) : (
+                  <PetProfileView
+                    petId={activePetId}
+                    onBackToScanner={() => setActivePetId(null)}
                   />
-                </Suspense>
-              </div>
-            )}
+                )}
+              </Suspense>
+            </div>
+          )}
 
-            {currentTab === 'adoption' && (
-              <div className="w-full p-3 sm:p-5 md:p-7">
-                <Suspense fallback={<TabSpinner />}>
-                  <AdoptionGallery session={session} />
-                </Suspense>
-              </div>
-            )}
+          {currentTab === 'report' && (
+            <div className="w-full p-4 sm:p-6">
+              <Suspense fallback={<TabSpinner />}>
+                <ReportSightingView
+                  key={prefilledSightingZone || 'default-zone'}
+                  session={session}
+                  initialZone={prefilledSightingZone}
+                />
+              </Suspense>
+            </div>
+          )}
 
-            {currentTab === 'support' && (
-              <div className="w-full p-3 sm:p-5 md:p-7">
-                <Suspense fallback={<TabSpinner />}>
-                  <SupportAndVolunteers session={session} />
-                </Suspense>
-              </div>
-            )}
+          {currentTab === 'adoption' && (
+            <div className="w-full p-4 sm:p-6">
+              <Suspense fallback={<TabSpinner />}>
+                <AdoptionGallery session={session} />
+              </Suspense>
+            </div>
+          )}
 
-            {currentTab === 'resources' && (
-              <div className="w-full p-3 sm:p-5 md:p-7">
-                <Suspense fallback={<TabSpinner />}>
-                  <SupplyLogistics />
-                </Suspense>
-              </div>
-            )}
-          </div>
+          {currentTab === 'support' && (
+            <div className="w-full p-4 sm:p-6">
+              <Suspense fallback={<TabSpinner />}>
+                <SupportAndVolunteers session={session} />
+              </Suspense>
+            </div>
+          )}
+
+          {currentTab === 'resources' && (
+            <div className="w-full p-4 sm:p-6">
+              <Suspense fallback={<TabSpinner />}>
+                <SupplyLogistics />
+              </Suspense>
+            </div>
+          )}
         </div>
       </main>
 
       {/* Mobile Bottom Navigation Bar */}
       <nav
         aria-label="Mobile quick navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 bg-white/95 dark:bg-[#121215]/95 backdrop-blur-md border-t border-slate-200 dark:border-[#232329] z-30 pb-safe shadow-[0_-4px_16px_rgba(0,0,0,0.06)] dark:shadow-[0_-8px_24px_rgba(0,0,0,0.45)]"
+        className="md:hidden fixed bottom-0 inset-x-0 bg-white/95 dark:bg-[#141418]/95 backdrop-blur-md border-t border-[#E5E1D8] dark:border-[#24242C] z-30 pb-safe"
       >
-        <div className="flex items-center justify-around h-16 px-1">
+        <div className="flex items-center justify-around h-15 px-1">
           {[
-            { key: 'newsfeed', label: 'Feed', Icon: Newspaper, activeColor: 'text-[#5C0612]' },
-            { key: 'campus-map', label: 'Map', Icon: MapPin, activeColor: 'text-[#5C0612]' },
-            { key: 'scanner', label: 'Scan', Icon: QrCode, activeColor: 'text-[#5C0612]' },
-            { key: 'report', label: 'Report', Icon: AlertTriangle, activeColor: 'text-rose-600' },
-          ].map(({ key, label, Icon, activeColor }) => {
+            { key: 'newsfeed', label: 'Feed', Icon: Newspaper },
+            { key: 'campus-map', label: 'Map', Icon: MapPin },
+            { key: 'scanner', label: 'Scan', Icon: QrCode },
+            { key: 'report', label: 'Report', Icon: AlertTriangle },
+          ].map(({ key, label, Icon }) => {
             const isActive = currentTab === key;
             return (
               <button
                 key={key}
                 type="button"
+                aria-current={isActive ? 'page' : undefined}
                 onClick={() => navigateTo(key)}
-                className={`flex flex-col items-center justify-center flex-1 h-full py-1 transition-colors ${
-                  isActive ? `${activeColor} font-bold` : 'text-slate-500 font-medium'
+                className={`relative flex flex-col items-center justify-center flex-1 h-full py-1 transition-colors ${
+                  isActive
+                    ? 'text-[#6B0F1A] dark:text-[#DFBE6F] font-semibold'
+                    : 'text-zinc-500 dark:text-zinc-400 font-medium'
                 }`}
               >
-                <Icon className="w-5 h-5" />
-                <span className="text-[10px] mt-1 tracking-tight">{label}</span>
+                {isActive && (
+                  <span className="absolute top-0 inset-x-4 h-0.5 rounded-b-full bg-[#6B0F1A] dark:bg-[#DFBE6F]" />
+                )}
+                <Icon className="w-5 h-5" aria-hidden="true" />
+                <span className="text-[11px] mt-0.5 leading-none">{label}</span>
               </button>
             );
           })}
@@ -571,14 +542,17 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
           <button
             type="button"
             onClick={() => setIsMobileOpen(true)}
-            className={`flex flex-col items-center justify-center flex-1 h-full py-1 transition-colors ${
+            className={`relative flex flex-col items-center justify-center flex-1 h-full py-1 transition-colors ${
               ['pet-listings', 'adoption', 'support', 'resources'].includes(currentTab)
-                ? 'text-[#5C0612] font-bold'
-                : 'text-slate-500 font-medium'
+                ? 'text-[#6B0F1A] dark:text-[#DFBE6F] font-semibold'
+                : 'text-zinc-500 dark:text-zinc-400 font-medium'
             }`}
           >
-            <MoreHorizontal className="w-5 h-5" />
-            <span className="text-[10px] mt-1 tracking-tight">More</span>
+            {['pet-listings', 'adoption', 'support', 'resources'].includes(currentTab) && (
+              <span className="absolute top-0 inset-x-4 h-0.5 rounded-b-full bg-[#6B0F1A] dark:bg-[#DFBE6F]" />
+            )}
+            <MoreHorizontal className="w-5 h-5" aria-hidden="true" />
+            <span className="text-[11px] mt-0.5 leading-none">More</span>
           </button>
         </div>
       </nav>

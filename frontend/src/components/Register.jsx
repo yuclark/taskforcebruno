@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { ShieldCheck, PawPrint, BellRing, Eye, EyeOff, Check } from 'lucide-react';
-import PageBackdrop from './PageBackdrop';
+import { Eye, EyeOff, Check } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import { apiPost } from '../lib/api';
 import { EMAIL_PATTERN, ID_PATTERN, formatStudentIdInput } from '../lib/auth';
@@ -128,7 +127,7 @@ export default function Register({ togglePage, onRegisterSuccess }) {
         }
 
         if (res.data?.session && onRegisterSuccess) {
-          onRegisterSuccess(res.data.session, res.data.message || `Welcome, ${firstNameClean}!`);
+          onRegisterSuccess(res.data.session, res.data.message || `Welcome, ${firstNameClean}.`);
           return;
         }
 
@@ -137,7 +136,7 @@ export default function Register({ togglePage, onRegisterSuccess }) {
           type: 'success',
           text:
             res.data?.message ||
-            'Account created successfully! Please check your @cit.edu inbox to verify your email before signing in.',
+            'Account created. Check your @cit.edu inbox to verify your email before signing in.',
         });
         setFormData({ id: '', first_name: '', last_name: '', email: '', password: '' });
       } else {
@@ -151,129 +150,113 @@ export default function Register({ togglePage, onRegisterSuccess }) {
     }
   };
 
-  return (
-    <div className="min-h-dvh flex flex-col md:flex-row-reverse bg-[#F3EFE9] dark:bg-[#0C0C0E] text-slate-800 dark:text-zinc-100">
-      {/* Desktop Right Branding Column */}
-      <div className="hidden md:flex md:w-1/2 bg-gradient-to-bl from-[#6D0A19] via-[#5C0612] to-[#38030A] dark:from-[#26080E] dark:via-[#1C060B] dark:to-[#120508] p-10 lg:p-16 flex-col justify-between relative overflow-hidden border-l-4 border-[#D4AF37] dark:border-l dark:border-zinc-800">
-        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#D4AF37]/10 blur-3xl pointer-events-none dark:hidden" />
-        <div className="absolute -bottom-32 -left-24 w-96 h-96 rounded-full bg-black/30 blur-3xl pointer-events-none dark:hidden" />
+  const inputClass =
+    'w-full px-3.5 py-2.5 rounded-lg border border-[#D8D3C9] dark:border-[#2C2C36] bg-white dark:bg-[#121216] text-base sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 transition-colors';
 
-        <div className="relative z-10 flex items-center justify-end gap-3">
-          <span className="text-[#D4AF37] tracking-[0.2em] text-[11px] font-semibold uppercase">
-            Cebu Institute of Technology – University
-          </span>
-          <span className="h-0.5 w-8 bg-[#D4AF37]" />
+  return (
+    <div className="min-h-dvh flex flex-col lg:flex-row bg-[#F7F6F3] dark:bg-[#0E0E11] text-zinc-900 dark:text-zinc-100">
+      {/* Desktop Institutional Left Column */}
+      <aside className="hidden lg:flex lg:w-[46%] xl:w-[44%] bg-[#580B15] dark:bg-[#141113] text-white p-12 xl:p-16 flex-col justify-between border-r border-black/15 dark:border-[#24242C]">
+        <div className="text-xs font-medium text-white/70">
+          Cebu Institute of Technology – University
         </div>
 
-        <div className="relative z-10 my-auto max-w-md ml-auto space-y-7 text-left">
+        <div className="max-w-md space-y-8">
           <div className="flex items-center gap-4">
             <img
               src="/logo.png"
-              alt="Wildcat Welfare Portal Logo"
-              className="w-24 h-24 object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.4)] select-none shrink-0"
+              alt="Wildcat Welfare Portal crest"
+              width={64}
+              height={64}
+              className="w-16 h-16 object-contain shrink-0 select-none"
             />
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D4AF37]/90 block mb-1">
-                Wildcat Welfare Portal
-              </span>
-              <h1 className="text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-[1.08]">
-                Join the <span className="text-[#D4AF37]">Community</span>
+              <h1 className="font-editorial text-3xl xl:text-4xl font-semibold text-white tracking-tight leading-tight">
+                Task Force Bruno
               </h1>
+              <p className="text-sm text-[#E5C97B] font-medium mt-0.5">
+                Community Registration
+              </p>
             </div>
           </div>
 
-          <p className="text-stone-200/90 text-sm font-normal leading-relaxed">
-            Create your verified <strong className="text-white">@cit.edu</strong> account to help care for campus pets, report sightings, and apply for adoption.
+          <p className="text-sm text-white/80 leading-relaxed max-w-sm">
+            Register with your verified <strong className="text-white">@cit.edu</strong> credentials to report campus sightings, apply for adoption, or join feeding patrols.
           </p>
 
-          <div className="space-y-3 pt-3 border-t border-white/10">
-            <div className="flex items-center gap-3 text-xs text-stone-200">
-              <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center text-[#D4AF37] shrink-0">
-                <ShieldCheck className="w-4 h-4" />
-              </div>
-              <div>
-                <span className="font-semibold text-white block">Verified Campus Access</span>
-                <span className="text-stone-300/80 text-[11px]">Exclusive to CIT-U students, faculty, and staff</span>
-              </div>
+          <dl className="divide-y divide-white/12 border-y border-white/12 text-sm">
+            <div className="py-3.5 flex items-baseline justify-between gap-4">
+              <dt className="font-medium text-white">Verified Access</dt>
+              <dd className="text-xs text-white/65 text-right">Students, faculty &amp; staff</dd>
             </div>
-
-            <div className="flex items-center gap-3 text-xs text-stone-200">
-              <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center text-[#D4AF37] shrink-0">
-                <BellRing className="w-4 h-4" />
-              </div>
-              <div>
-                <span className="font-semibold text-white block">Real-Time Sighting Alerts</span>
-                <span className="text-stone-300/80 text-[11px]">Notify campus responders about injured or stray animals</span>
-              </div>
+            <div className="py-3.5 flex items-baseline justify-between gap-4">
+              <dt className="font-medium text-white">Sighting Alerts</dt>
+              <dd className="text-xs text-white/65 text-right">Flag injured or roaming pets</dd>
             </div>
-
-            <div className="flex items-center gap-3 text-xs text-stone-200">
-              <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center text-[#D4AF37] shrink-0">
-                <PawPrint className="w-4 h-4" />
-              </div>
-              <div>
-                <span className="font-semibold text-white block">Adoption &amp; Volunteer Portal</span>
-                <span className="text-stone-300/80 text-[11px]">Track applications and join campus feeding patrols</span>
-              </div>
+            <div className="py-3.5 flex items-baseline justify-between gap-4">
+              <dt className="font-medium text-white">Adoption &amp; Patrols</dt>
+              <dd className="text-xs text-white/65 text-right">Track requests in real time</dd>
             </div>
-          </div>
+          </dl>
         </div>
 
-        <div className="relative z-10 text-[11px] text-stone-300/75 tracking-wide text-right">
-          CIT-U Medical-Dental Clinic &bull; Task Force Bruno
+        <div className="text-xs text-white/55">
+          CIT-U Medical-Dental Clinic · Task Force Bruno
         </div>
-      </div>
+      </aside>
 
-      {/* Mobile Compact Maroon Top Bar */}
-      <div className="md:hidden bg-gradient-to-r from-[#6D0A19] to-[#4A050F] dark:from-[#1C1215] dark:to-[#131012] text-white px-5 py-4 border-b-2 border-[#D4AF37] dark:border-b dark:border-zinc-800 flex items-center justify-between gap-3">
+      {/* Mobile Compact Header */}
+      <header className="lg:hidden bg-[#580B15] dark:bg-[#141113] text-white px-4 py-3.5 border-b border-black/15 dark:border-[#24242C] flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <img
             src="/logo.png"
-            alt="Wildcat Welfare Portal Logo"
-            className="w-11 h-11 object-contain drop-shadow-md select-none shrink-0"
+            alt="Wildcat Welfare Portal crest"
+            width={40}
+            height={40}
+            className="w-10 h-10 object-contain shrink-0 select-none"
           />
           <div className="min-w-0">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#D4AF37] block">
-              CIT-U Wildcat Welfare Portal
-            </span>
-            <h1 className="text-lg font-extrabold tracking-tight leading-tight">
-              Create Your Account
+            <h1 className="font-editorial text-lg font-semibold tracking-tight leading-tight truncate">
+              Task Force Bruno
             </h1>
+            <p className="text-xs text-white/70 truncate">Create Community Account</p>
           </div>
         </div>
         <ThemeToggle variant="on-maroon" />
-      </div>
+      </header>
 
       {/* Registration Form Column */}
-      <div className="flex-1 relative overflow-hidden bg-[#F3EFE9] dark:bg-[#0C0C0E] flex items-center justify-center p-4 sm:p-8 md:p-12 pb-12">
-        <PageBackdrop variant="auth" />
-        <div className="hidden md:block absolute top-5 left-5 z-20">
+      <div className="flex-1 relative flex items-center justify-center px-4 py-8 sm:p-8 lg:p-12">
+        <div className="hidden lg:block absolute top-6 right-6 z-20">
           <ThemeToggle variant="compact" />
         </div>
-        <div className="relative z-10 w-full max-w-md bg-white/95 dark:bg-[#161618] backdrop-blur-xs p-6 sm:p-8 rounded-2xl shadow-lg shadow-slate-200/70 dark:shadow-2xl dark:shadow-black/50 border border-slate-200/80 dark:border-[#26262A]">
+
+        <div className="w-full max-w-[440px] bg-white dark:bg-[#16161B] p-6 sm:p-8 rounded-xl border border-[#E5E1D8] dark:border-[#272730]">
           <div className="mb-6">
-            <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Create an Account</h2>
-            <p className="text-xs text-slate-500 mt-1">
-              Register with your CIT-U student or employee details to get started.
+            <h2 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100 tracking-tight">
+              Create an Account
+            </h2>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+              Enter your CIT-U student or employee details to get started.
             </p>
           </div>
 
           {message.text && (
             <div
               role="alert"
-              className={`p-3.5 rounded-xl text-xs mb-5 font-medium border space-y-2 ${
+              className={`p-3.5 rounded-lg text-xs mb-5 font-medium border space-y-2 ${
                 message.type === 'success'
                   ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                   : 'bg-rose-50 text-rose-800 border-rose-200'
               }`}
             >
-              <p>{message.text}</p>
+              <p className="leading-relaxed">{message.text}</p>
               {needsEmailConfirm && (
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={togglePage}
-                    className="inline-flex items-center px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-xs font-semibold transition-colors"
+                    className="inline-flex items-center px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-md text-xs font-medium transition-colors"
                   >
                     Go to Sign In
                   </button>
@@ -281,9 +264,9 @@ export default function Register({ togglePage, onRegisterSuccess }) {
                     type="button"
                     disabled={resending}
                     onClick={handleResendVerification}
-                    className="inline-flex items-center px-3 py-1.5 bg-white hover:bg-emerald-100 disabled:opacity-60 text-emerald-800 border border-emerald-300 rounded-lg text-xs font-semibold transition-colors"
+                    className="inline-flex items-center px-3 py-1.5 bg-white hover:bg-emerald-100 disabled:opacity-60 text-emerald-800 border border-emerald-300 rounded-md text-xs font-medium transition-colors"
                   >
-                    {resending ? 'Sending...' : 'Resend Link'}
+                    {resending ? 'Sending…' : 'Resend Link'}
                   </button>
                 </div>
               )}
@@ -293,7 +276,7 @@ export default function Register({ togglePage, onRegisterSuccess }) {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label htmlFor="reg-first" className="block text-[11px] font-semibold text-slate-700 mb-1">
+                <label htmlFor="reg-first" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
                   First Name
                 </label>
                 <input
@@ -307,11 +290,11 @@ export default function Register({ togglePage, onRegisterSuccess }) {
                   required
                   placeholder="Juan"
                   disabled={isLoading}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#5C0612]/25 focus:border-[#5C0612] text-base sm:text-sm bg-slate-50/60 focus:bg-white"
+                  className={inputClass}
                 />
               </div>
               <div>
-                <label htmlFor="reg-last" className="block text-[11px] font-semibold text-slate-700 mb-1">
+                <label htmlFor="reg-last" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
                   Last Name
                 </label>
                 <input
@@ -325,33 +308,36 @@ export default function Register({ togglePage, onRegisterSuccess }) {
                   required
                   placeholder="Dela Cruz"
                   disabled={isLoading}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#5C0612]/25 focus:border-[#5C0612] text-base sm:text-sm bg-slate-50/60 focus:bg-white"
+                  className={inputClass}
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="reg-id" className="block text-[11px] font-semibold text-slate-700 mb-1">
-                Student / Employee ID
-              </label>
+              <div className="flex items-center justify-between mb-1.5">
+                <label htmlFor="reg-id" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                  Student / Employee ID
+                </label>
+                <span className="text-xs text-zinc-500 font-mono">XX-XXXX-XXX</span>
+              </div>
               <input
                 id="reg-id"
                 type="text"
                 name="id"
                 inputMode="numeric"
+                spellCheck={false}
                 value={formData.id}
                 onChange={handleIdChange}
                 onFocus={handleInputFocus}
                 required
                 placeholder="22-1234-567"
                 disabled={isLoading}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#5C0612]/25 focus:border-[#5C0612] font-mono text-base sm:text-sm bg-slate-50/60 focus:bg-white tracking-wider"
+                className={`${inputClass} font-mono tracking-wider`}
               />
-              <span className="text-[11px] text-slate-400 mt-1 block">Format: XX-XXXX-XXX</span>
             </div>
 
             <div>
-              <label htmlFor="reg-email" className="block text-[11px] font-semibold text-slate-700 mb-1">
+              <label htmlFor="reg-email" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
                 Institutional Email
               </label>
               <input
@@ -359,18 +345,19 @@ export default function Register({ togglePage, onRegisterSuccess }) {
                 type="email"
                 name="email"
                 autoComplete="email"
+                spellCheck={false}
                 value={formData.email}
                 onChange={handleChange}
                 onFocus={handleInputFocus}
                 required
                 placeholder="juan.delacruz@cit.edu"
                 disabled={isLoading}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#5C0612]/25 focus:border-[#5C0612] text-base sm:text-sm bg-slate-50/60 focus:bg-white"
+                className={inputClass}
               />
             </div>
 
             <div>
-              <label htmlFor="reg-password" className="block text-[11px] font-semibold text-slate-700 mb-1">
+              <label htmlFor="reg-password" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
                 Password
               </label>
               <div className="relative">
@@ -385,26 +372,26 @@ export default function Register({ togglePage, onRegisterSuccess }) {
                   required
                   placeholder="Create a strong password"
                   disabled={isLoading}
-                  className="w-full pl-3.5 pr-11 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#5C0612]/25 focus:border-[#5C0612] text-base sm:text-sm bg-slate-50/60 focus:bg-white"
+                  className={`${inputClass} pr-11`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-700 rounded-lg transition-colors"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-zinc-500 hover:text-zinc-800 rounded-md transition-colors"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
-              <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-[11px]">
-                <span className={`inline-flex items-center gap-1 ${hasMinLen ? 'text-emerald-700 font-medium' : 'text-slate-400'}`}>
-                  <Check className="w-3 h-3" /> 8+ characters
+              <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-xs">
+                <span className={`inline-flex items-center gap-1 ${hasMinLen ? 'text-emerald-700 font-medium' : 'text-zinc-500'}`}>
+                  <Check className="w-3 h-3" aria-hidden="true" /> 8+ characters
                 </span>
-                <span className={`inline-flex items-center gap-1 ${hasLetter ? 'text-emerald-700 font-medium' : 'text-slate-400'}`}>
-                  <Check className="w-3 h-3" /> Letter
+                <span className={`inline-flex items-center gap-1 ${hasLetter ? 'text-emerald-700 font-medium' : 'text-zinc-500'}`}>
+                  <Check className="w-3 h-3" aria-hidden="true" /> Letter
                 </span>
-                <span className={`inline-flex items-center gap-1 ${hasDigit ? 'text-emerald-700 font-medium' : 'text-slate-400'}`}>
-                  <Check className="w-3 h-3" /> Number
+                <span className={`inline-flex items-center gap-1 ${hasDigit ? 'text-emerald-700 font-medium' : 'text-zinc-500'}`}>
+                  <Check className="w-3 h-3" aria-hidden="true" /> Number
                 </span>
               </div>
             </div>
@@ -412,12 +399,12 @@ export default function Register({ togglePage, onRegisterSuccess }) {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-3.5 bg-[#5C0612] hover:bg-[#42040B] dark:bg-[#7A1121] dark:hover:bg-[#8E1628] disabled:opacity-60 text-white font-semibold rounded-xl text-sm shadow-md transition-colors border-b-4 border-[#D4AF37] dark:border-b-0 dark:ring-1 dark:ring-white/10 mt-2 flex items-center justify-center gap-2"
+              className="w-full h-11 bg-[#6B0F1A] hover:bg-[#520B13] disabled:opacity-60 text-white font-semibold rounded-lg text-sm transition-colors mt-2 flex items-center justify-center gap-2"
             >
               {isLoading ? (
                 <>
                   <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  <span>Creating account...</span>
+                  <span>Creating account…</span>
                 </>
               ) : (
                 <span>Create Account</span>
@@ -425,13 +412,13 @@ export default function Register({ togglePage, onRegisterSuccess }) {
             </button>
           </form>
 
-          <div className="text-center mt-6 pt-4 border-t border-slate-100">
-            <p className="text-xs text-slate-500">
+          <div className="text-center mt-6 pt-5 border-t border-[#E5E1D8] dark:border-[#272730]">
+            <p className="text-xs text-zinc-600 dark:text-zinc-400">
               Already have an account?{' '}
               <button
                 type="button"
                 onClick={togglePage}
-                className="text-[#5C0612] font-semibold hover:underline"
+                className="text-[#6B0F1A] dark:text-[#DFBE6F] font-semibold hover:underline"
               >
                 Sign In
               </button>

@@ -13,7 +13,6 @@ import {
   Newspaper,
   Package,
   PawPrint,
-  Pencil,
   PlusCircle,
   ShieldAlert,
   ShieldCheck,
@@ -24,7 +23,6 @@ import {
 import EmergencyProtocolModal from './EmergencyProtocolModal';
 import ProfileSettingsModal from './ProfileSettingsModal';
 import UserAvatar from './UserAvatar';
-import PageBackdrop from './PageBackdrop';
 import ThemeToggle from './ThemeToggle';
 import { apiGet } from '../lib/api';
 import { getUserDisplayName, getUserInitials } from '../lib/auth';
@@ -84,9 +82,9 @@ function getStaffMenuFromUrl() {
 
 function StaffSpinner() {
   return (
-    <div className="w-full py-16 flex flex-col items-center justify-center text-slate-500">
-      <div className="w-7 h-7 border-3 border-slate-200 dark:border-zinc-800 border-t-[#5C0612] dark:border-t-[#DFBE6F] rounded-full animate-spin mb-2.5" />
-      <span className="text-xs font-medium">Loading staff workspace...</span>
+    <div className="w-full py-16 flex flex-col items-center justify-center text-zinc-500">
+      <div className="w-6 h-6 border-2 border-[#E5E1D8] dark:border-zinc-800 border-t-[#6B0F1A] dark:border-t-[#DFBE6F] rounded-full animate-spin mb-2.5" />
+      <span className="text-xs font-medium">Loading staff workspace…</span>
     </div>
   );
 }
@@ -107,7 +105,9 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isEmergencyOpen, setIsEmergencyOpen] = useState(false);
-  const [showKpiStrip, setShowKpiStrip] = useState(true);
+  const [showKpiStrip, setShowKpiStrip] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+  );
   const [exportingCsv, setExportingCsv] = useState('');
   const [exportError, setExportError] = useState('');
   const [inspectedPetId, setInspectedPetId] = useState('');
@@ -230,7 +230,6 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
     };
     loadInitial();
 
-    // Poll live operational summary every 60 seconds only while tab is visible
     const intervalId = setInterval(() => {
       if (document.visibilityState === 'visible') {
         fetchStaffSummary();
@@ -448,11 +447,18 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
       : 0;
 
   return (
-    <div className="h-dvh flex bg-[#F3EFE9] dark:bg-[#0C0C0E] text-slate-800 dark:text-zinc-100 font-sans antialiased relative overflow-hidden">
+    <div className="h-dvh flex bg-[#F7F6F3] dark:bg-[#0E0E11] text-zinc-900 dark:text-zinc-100 font-sans antialiased relative overflow-hidden">
+      <a
+        href="#staff-main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[130] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#6B0F1A] focus:text-white focus:text-xs focus:font-semibold"
+      >
+        Skip to main content
+      </a>
+
       {/* Mobile Drawer Backdrop */}
       {isMobileOpen && (
         <div
-          className="fixed inset-0 bg-slate-950/50 backdrop-blur-[2px] z-30 md:hidden animate-fade-in"
+          className="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-30 md:hidden animate-fade-in"
           onClick={() => setIsMobileOpen(false)}
         />
       )}
@@ -461,24 +467,28 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
       <aside
         aria-label="Staff navigation"
         className={`
-          w-72 max-w-[85vw] bg-[#5C0612] dark:bg-[#121215] text-white flex flex-col justify-between border-r-4 border-[#D4AF37] dark:border-r dark:border-zinc-800 shrink-0
-          fixed md:sticky top-0 h-dvh z-40 shadow-2xl md:shadow-none transition-transform duration-250 ease-out
+          w-64 max-w-[82vw] bg-[#520A14] dark:bg-[#121216] text-white flex flex-col justify-between border-r border-black/15 dark:border-[#24242C] shrink-0
+          fixed md:sticky top-0 h-dvh z-40 shadow-2xl md:shadow-none transition-transform duration-200 ease-out overscroll-contain
           ${isMobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
         `}
       >
         <div className="flex flex-col min-h-0 flex-1">
-          <div className="p-5 border-b border-white/10 flex items-center justify-between shrink-0">
-            <div className="flex items-center gap-3 min-w-0">
+          <div className="px-4 h-14 border-b border-white/10 dark:border-[#24242C] flex items-center justify-between shrink-0">
+            <div className="flex items-center gap-2.5 min-w-0">
               <img
                 src="/logo.png"
-                alt="Wildcat Welfare Portal Logo"
-                className="w-10 h-10 object-contain drop-shadow-md shrink-0 select-none"
+                alt="Wildcat Welfare Portal crest"
+                width={32}
+                height={32}
+                className="w-8 h-8 object-contain shrink-0 select-none"
               />
               <div className="min-w-0">
-                <h2 className="text-sm font-bold tracking-tight truncate">Task Force Bruno</h2>
-                <span className="text-[10px] text-[#D4AF37] font-semibold tracking-wider uppercase block mt-0.5 truncate">
-                  MDC Staff Portal
-                </span>
+                <p className="text-sm font-semibold tracking-tight text-white leading-tight truncate">
+                  Task Force Bruno
+                </p>
+                <p className="text-[11px] text-[#E5C97B] leading-tight truncate">
+                  MDC Operations
+                </p>
               </div>
             </div>
 
@@ -486,16 +496,13 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
               type="button"
               onClick={() => setIsMobileOpen(false)}
               aria-label="Close staff menu"
-              className="md:hidden p-1.5 text-stone-300 hover:text-white rounded-xl hover:bg-white/10 transition-colors"
+              className="md:hidden p-1.5 text-white/70 hover:text-white rounded-lg hover:bg-white/10 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          <nav className="p-3.5 space-y-1 overflow-y-auto flex-1">
-            <span className="text-[10px] font-semibold tracking-wider uppercase text-white/45 block px-3 pb-1.5">
-              Clinic &amp; Operations
-            </span>
+          <nav className="p-3 space-y-0.5 overflow-y-auto flex-1">
             {STAFF_NAV_ITEMS.map(({ key, label, Icon }) => {
               const isActive = activeMenu === key;
               const badge = getBadgeForMenu(key);
@@ -505,16 +512,17 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
                   type="button"
                   aria-current={isActive ? 'page' : undefined}
                   onClick={() => handleMenuChange(key)}
-                  className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-medium transition-all text-left ${
+                  className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-[13px] transition-colors text-left ${
                     isActive
-                      ? 'bg-white text-[#5C0612] dark:bg-white/[0.09] dark:text-white dark:ring-1 dark:ring-white/10 shadow-sm font-semibold'
-                      : 'text-stone-200 dark:text-zinc-400 hover:bg-white/10 dark:hover:bg-white/[0.05] hover:text-white'
+                      ? 'bg-white/14 text-white font-semibold'
+                      : 'text-white/75 dark:text-zinc-400 hover:bg-white/[0.07] hover:text-white font-medium'
                   }`}
                 >
                   <span className="flex items-center gap-3 min-w-0">
                     <Icon
+                      aria-hidden="true"
                       className={`w-4 h-4 shrink-0 ${
-                        isActive ? 'text-[#5C0612] dark:text-[#DFBE6F]' : 'text-[#D4AF37]/85 dark:text-zinc-500'
+                        isActive ? 'text-[#DFBE6F]' : 'text-white/55 dark:text-zinc-500'
                       }`}
                     />
                     <span className="truncate">{label}</span>
@@ -522,12 +530,10 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
 
                   {badge && (
                     <span
-                      className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold tabular-nums shrink-0 ${
+                      className={`px-1.5 py-0.5 rounded-full text-[11px] font-semibold tabular-nums shrink-0 ${
                         badge.urgent
-                          ? 'bg-rose-500 text-white animate-pulse'
-                          : isActive
-                          ? 'bg-[#5C0612] text-[#D4AF37] dark:bg-white/15 dark:text-[#DFBE6F]'
-                          : 'bg-[#D4AF37] text-[#5C0612] dark:bg-white/10 dark:text-zinc-200'
+                          ? 'bg-rose-500 text-white'
+                          : 'bg-white/15 text-white'
                       }`}
                     >
                       {badge.count}
@@ -537,127 +543,111 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
               );
             })}
 
-            <div className="pt-3 border-t border-white/10 dark:border-zinc-800/80 mt-3">
+            <div className="pt-3 mt-3 border-t border-white/10 dark:border-[#24242C]">
               <button
                 type="button"
                 onClick={() => {
                   setIsEmergencyOpen(true);
                   setIsMobileOpen(false);
                 }}
-                className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-rose-100 hover:text-white bg-rose-950/50 hover:bg-rose-900/70 dark:bg-rose-500/10 dark:hover:bg-rose-500/15 border border-rose-400/30 dark:border-rose-500/20 dark:text-rose-200 transition-colors text-left"
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium text-rose-200 hover:text-white hover:bg-rose-500/15 transition-colors text-left"
               >
-                <ShieldAlert className="w-4 h-4 text-rose-300 dark:text-rose-400 shrink-0" />
-                <span>Bite Protocol (RA 9482)</span>
+                <ShieldAlert className="w-4 h-4 text-rose-300 shrink-0" aria-hidden="true" />
+                <span className="truncate">Bite Protocol (RA 9482)</span>
               </button>
             </div>
           </nav>
         </div>
 
-        <div className="border-t border-white/10 p-4 flex flex-col gap-3 shrink-0 bg-black/15">
+        {/* Clean Single-Row Staff Footer */}
+        <div className="border-t border-white/10 dark:border-[#24242C] p-3 flex flex-col gap-2.5 shrink-0 bg-black/15 dark:bg-white/[0.02]">
           <ThemeToggle variant="sidebar" />
 
-          <button
-            type="button"
-            onClick={() => {
-              setIsProfileOpen(true);
-              setIsMobileOpen(false);
-            }}
-            aria-label="Edit staff profile"
-            title="Edit profile info and photo"
-            className="w-full flex items-center gap-2.5 min-w-0 p-1.5 -m-1.5 rounded-xl hover:bg-white/10 transition-colors text-left group"
-          >
-            <UserAvatar
-              src={session?.avatar_url}
-              initials={initials}
-              name={displayName}
-              size="md"
-              className="ring-1 ring-[#D4AF37]/50"
-            />
-            <div className="truncate flex-1">
-              <p className="text-xs font-semibold text-white leading-tight truncate">{displayName}</p>
-              <span className="text-[11px] text-stone-300/80 block truncate mt-0.5">
-                {session?.email || ''}
-              </span>
-            </div>
-            <Pencil className="w-3.5 h-3.5 text-[#D4AF37]/80 group-hover:text-[#D4AF37] shrink-0" />
-          </button>
-
-          <div className="grid grid-cols-2 gap-2">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => {
                 setIsProfileOpen(true);
                 setIsMobileOpen(false);
               }}
-              className="py-2 bg-white/10 hover:bg-white/20 dark:bg-white/[0.06] dark:hover:bg-white/[0.11] text-[#D4AF37] dark:text-zinc-200 hover:text-white rounded-xl text-xs font-semibold border border-[#D4AF37]/25 dark:border-white/10 transition-colors inline-flex items-center justify-center gap-1.5"
+              aria-label="Edit Profile"
+              title="Edit profile info and photo"
+              className="flex-1 flex items-center gap-2.5 min-w-0 p-1.5 rounded-lg hover:bg-white/10 transition-colors text-left"
             >
-              <Pencil className="w-3.5 h-3.5 shrink-0" />
-              <span>Edit Profile</span>
+              <UserAvatar
+                src={session?.avatar_url}
+                initials={initials}
+                name={displayName}
+                size="sm"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-semibold text-white leading-tight truncate">{displayName}</p>
+                <p className="text-[11px] text-white/60 truncate mt-0.5">{session?.email || ''}</p>
+              </div>
             </button>
 
             <button
               type="button"
               onClick={onLogout}
-              className="py-2 bg-white/10 hover:bg-rose-950/60 dark:bg-white/[0.04] dark:hover:bg-rose-500/15 text-stone-200 dark:text-zinc-300 hover:text-white rounded-xl text-xs font-medium border border-white/10 transition-colors inline-flex items-center justify-center gap-1.5"
+              aria-label="Sign Out"
+              title="Sign Out"
+              className="p-2 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors shrink-0"
             >
-              <LogOut className="w-3.5 h-3.5 shrink-0" />
-              <span>Sign Out</span>
+              <LogOut className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
         </div>
       </aside>
 
       {/* Main Content */}
-      <main id="staff-main-content" className="flex-1 flex flex-col h-dvh overflow-hidden min-w-0 pb-16 md:pb-0">
-        <header className="shrink-0 h-15 sm:h-16 md:h-auto bg-white dark:bg-[#121215]/95 dark:backdrop-blur-md border-b border-slate-200 dark:border-[#232329] flex items-center justify-between gap-3 px-3 sm:px-6 md:px-8 md:py-4 z-10">
+      <main id="staff-main-content" className="flex-1 flex flex-col h-dvh overflow-hidden min-w-0 pb-15 md:pb-0">
+        <header className="shrink-0 h-14 bg-white dark:bg-[#141418] border-b border-[#E5E1D8] dark:border-[#24242C] flex items-center justify-between gap-2 px-3 sm:px-6 z-10">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
               onClick={() => setIsMobileOpen(true)}
               aria-label="Open staff menu"
-              className="md:hidden p-2 text-slate-700 bg-slate-50 border border-slate-200 rounded-xl hover:bg-slate-100 transition-colors shrink-0"
+              className="md:hidden w-9 h-9 inline-flex items-center justify-center text-zinc-700 dark:text-zinc-200 border border-[#E5E1D8] dark:border-[#2C2C36] rounded-lg hover:bg-[#F1EFEA] dark:hover:bg-[#1E1E25] transition-colors shrink-0"
             >
-              <Menu className="w-4 h-4" />
+              <Menu className="w-4 h-4" aria-hidden="true" />
             </button>
 
-            <img
-              src="/logo.png"
-              alt="Task Force Bruno"
-              className="w-7 h-7 object-contain md:hidden shrink-0 select-none"
-            />
-            <div className="min-w-0">
-              <h1 className="text-sm sm:text-base md:text-xl font-bold tracking-tight text-slate-900 truncate">
-                {currentNav.label}
-              </h1>
-              <p className="text-xs text-slate-500 mt-0.5 hidden md:block">
-                Campus animal welfare, clinical records, and clinic operations portal.
-              </p>
-            </div>
+            <h1 className="text-[15px] sm:text-base font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 truncate">
+              {currentNav.label}
+            </h1>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <ThemeToggle variant="compact" />
+            <div className="hidden md:block">
+              <ThemeToggle variant="compact" />
+            </div>
 
             <button
               type="button"
               onClick={() => setShowKpiStrip((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition-colors"
+              aria-expanded={showKpiStrip}
+              aria-label="Toggle KPI Summary and CSV Exports"
               title="Toggle MDC KPI Summary & CSV Exports"
+              className="inline-flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3 bg-white dark:bg-[#1B1B21] hover:bg-[#F1EFEA] dark:hover:bg-[#23232B] border border-[#E5E1D8] dark:border-[#2C2C36] text-zinc-700 dark:text-zinc-200 rounded-lg text-xs font-medium transition-colors"
             >
-              <BarChart3 className="w-3.5 h-3.5 text-[#5C0612] shrink-0" />
+              <BarChart3 className="w-3.5 h-3.5 text-[#6B0F1A] dark:text-[#DFBE6F] shrink-0" aria-hidden="true" />
               <span className="hidden sm:inline">KPIs &amp; CSV</span>
-              {showKpiStrip ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+              {showKpiStrip ? (
+                <ChevronUp className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
+              )}
             </button>
 
             <button
               type="button"
               onClick={() => setIsEmergencyOpen(true)}
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 rounded-xl text-xs font-semibold transition-colors"
+              aria-label="Bite Protocol (RA 9482)"
               title="Bite Protocol & Rabies Guidelines (RA 9482)"
+              className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 bg-rose-50/70 dark:bg-rose-500/10 hover:bg-rose-100/80 border border-rose-200 dark:border-rose-500/25 text-rose-700 dark:text-rose-300 rounded-lg text-xs font-medium transition-colors"
             >
-              <ShieldAlert className="w-3.5 h-3.5 text-rose-600 shrink-0" />
-              <span className="hidden sm:inline">Bite Protocol</span>
-              <span className="sm:hidden">RA 9482</span>
+              <ShieldAlert className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Bite Protocol</span>
             </button>
 
             <button
@@ -665,18 +655,17 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
               onClick={() => setIsProfileOpen(true)}
               aria-label="Open staff profile settings"
               title="Edit Profile & Photo"
-              className="inline-flex items-center gap-2 text-xs font-semibold bg-slate-50 hover:bg-slate-100 p-1 lg:pl-1.5 lg:pr-3 lg:py-1 rounded-xl border border-slate-200 text-slate-700 transition-colors"
+              className="inline-flex items-center gap-2 h-9 pl-1 pr-1 lg:pr-2.5 rounded-lg border border-[#E5E1D8] dark:border-[#2C2C36] bg-white dark:bg-[#1B1B21] hover:bg-[#F1EFEA] dark:hover:bg-[#23232B] text-zinc-700 dark:text-zinc-200 text-xs font-medium transition-colors"
             >
               <UserAvatar
                 src={session?.avatar_url}
                 initials={initials}
                 name={displayName}
                 size="sm"
-                roundedClass="rounded-lg"
+                roundedClass="rounded-md"
               />
-              <ShieldCheck className="hidden lg:inline w-3.5 h-3.5 text-emerald-600 shrink-0" />
+              <ShieldCheck className="hidden lg:inline w-3.5 h-3.5 text-emerald-600 shrink-0" aria-hidden="true" />
               <span className="hidden lg:inline max-w-[120px] truncate">{displayName}</span>
-              <Pencil className="hidden lg:inline w-3 h-3 text-slate-400 shrink-0" />
             </button>
           </div>
         </header>
@@ -697,107 +686,164 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
           }}
         />
 
-        <div className="flex-1 relative min-h-0 bg-[#F3EFE9] dark:bg-[#0C0C0E] overflow-hidden">
-          <PageBackdrop variant={STAFF_BACKDROP_MAP[activeMenu] || 'pet-listings'} />
-          <div className="relative z-10 h-full overflow-y-auto p-3 sm:p-5 md:p-7 space-y-5">
-          {/* Collapsible Live MDC Operations KPI & RA 9482 Export Strip */}
+        <div className="flex-1 relative min-h-0 bg-[#F7F6F3] dark:bg-[#0E0E11] overflow-y-auto p-4 sm:p-6 space-y-5">
+          {/* Unified Architectural MDC Operations KPI & CSV Export Bar */}
           {showKpiStrip && summary && (
-            <section className="max-w-7xl mx-auto bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3 animate-fade-in">
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-left">
-                <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
-                  <span className="text-[10px] font-bold uppercase text-slate-500 block">Active Pets</span>
-                  <span className="text-lg font-black text-slate-900 tabular-nums">
+            <section
+              aria-label="MDC operations summary"
+              className="max-w-7xl mx-auto bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl overflow-hidden animate-fade-in"
+            >
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-x divide-y lg:divide-y-0 divide-[#E5E1D8] dark:divide-[#272730] text-left">
+                <div className="px-4 py-3">
+                  <span className="text-xs text-zinc-500 dark:text-zinc-400 block">Active Pets</span>
+                  <span className="text-xl font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums mt-0.5 block">
                     {summary.total_active_pets}
                   </span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/70">
-                  <span className="text-[10px] font-bold uppercase text-emerald-700 block">Anti-Rabies</span>
-                  <span className="text-lg font-black text-emerald-900 tabular-nums">{vaxPct}%</span>
-                  <span className="text-[10px] text-emerald-700 ml-1">({summary.fully_vaccinated_pets})</span>
+
+                <div className="px-4 py-3">
+                  <span className="text-xs text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" aria-hidden="true" />
+                    Anti-Rabies
+                  </span>
+                  <div className="flex items-baseline gap-1.5 mt-0.5">
+                    <span className="text-xl font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
+                      {vaxPct}%
+                    </span>
+                    <span className="text-xs text-zinc-500 tabular-nums">
+                      ({summary.fully_vaccinated_pets})
+                    </span>
+                  </div>
                 </div>
-                <div className="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200/70">
-                  <span className="text-[10px] font-bold uppercase text-indigo-700 block">TNR Rate</span>
-                  <span className="text-lg font-black text-indigo-900 tabular-nums">{tnrPct}%</span>
-                  <span className="text-[10px] text-indigo-700 ml-1">({summary.tnr_certified_pets})</span>
+
+                <div className="px-4 py-3">
+                  <span className="text-xs text-zinc-500 dark:text-zinc-400 block">TNR Sterilized</span>
+                  <div className="flex items-baseline gap-1.5 mt-0.5">
+                    <span className="text-xl font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
+                      {tnrPct}%
+                    </span>
+                    <span className="text-xs text-zinc-500 tabular-nums">
+                      ({summary.tnr_certified_pets})
+                    </span>
+                  </div>
                 </div>
+
                 <button
                   type="button"
                   onClick={() => handleMenuChange('Medical Logs')}
-                  className={`p-2.5 rounded-xl border text-left transition-colors ${
-                    summary.active_quarantines > 0
-                      ? 'bg-rose-50 border-rose-300'
-                      : 'bg-slate-50 border-slate-200/70'
-                  }`}
+                  className="px-4 py-3 text-left hover:bg-[#F7F6F3] dark:hover:bg-[#1E1E25] transition-colors"
                 >
-                  <span className="text-[10px] font-bold uppercase text-rose-700 block">Quarantine</span>
-                  <span className="text-lg font-black text-rose-900 tabular-nums">
+                  <span className="text-xs text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                        summary.active_quarantines > 0 ? 'bg-rose-600' : 'bg-zinc-300 dark:bg-zinc-600'
+                      }`}
+                      aria-hidden="true"
+                    />
+                    Quarantine
+                  </span>
+                  <span
+                    className={`text-xl font-semibold tabular-nums mt-0.5 block ${
+                      summary.active_quarantines > 0
+                        ? 'text-rose-700 dark:text-rose-400'
+                        : 'text-zinc-900 dark:text-zinc-100'
+                    }`}
+                  >
                     {summary.active_quarantines}
                   </span>
                 </button>
+
                 <button
                   type="button"
                   onClick={() => handleMenuChange('Pending Applications')}
-                  className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80 text-left hover:bg-amber-100/60 transition-colors"
+                  className="px-4 py-3 text-left hover:bg-[#F7F6F3] dark:hover:bg-[#1E1E25] transition-colors"
                 >
-                  <span className="text-[10px] font-bold uppercase text-amber-800 block">Pending Queue</span>
-                  <span className="text-lg font-black text-amber-950 tabular-nums">
-                    {summary.pending_applications_total}
+                  <span className="text-xs text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                        summary.pending_applications_total > 0 ? 'bg-amber-600' : 'bg-zinc-300 dark:bg-zinc-600'
+                      }`}
+                      aria-hidden="true"
+                    />
+                    Pending Queue
                   </span>
-                  <span className="text-[10px] text-amber-800 ml-1">
-                    ({summary.pending_adoptions}A/{summary.pending_volunteers}V)
-                  </span>
+                  <div className="flex items-baseline gap-1.5 mt-0.5">
+                    <span className="text-xl font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
+                      {summary.pending_applications_total}
+                    </span>
+                    <span className="text-xs text-zinc-500 tabular-nums">
+                      {summary.pending_adoptions}A / {summary.pending_volunteers}V
+                    </span>
+                  </div>
                 </button>
+
                 <button
                   type="button"
                   onClick={() => handleMenuChange('Sighting Reports')}
-                  className={`p-2.5 rounded-xl border text-left transition-colors ${
+                  className={`px-4 py-3 text-left transition-colors ${
                     summary.urgent_sightings > 0
-                      ? 'bg-rose-600 text-white border-rose-700'
-                      : 'bg-slate-50 border-slate-200/70 text-slate-900'
+                      ? 'bg-rose-50/70 dark:bg-rose-500/12 hover:bg-rose-100/70 dark:hover:bg-rose-500/18'
+                      : 'hover:bg-[#F7F6F3] dark:hover:bg-[#1E1E25]'
                   }`}
                 >
                   <span
-                    className={`text-[10px] font-bold uppercase block ${
-                      summary.urgent_sightings > 0 ? 'text-rose-100' : 'text-slate-500'
+                    className={`text-xs flex items-center gap-1.5 ${
+                      summary.urgent_sightings > 0
+                        ? 'text-rose-700 dark:text-rose-300 font-medium'
+                        : 'text-zinc-500 dark:text-zinc-400'
                     }`}
                   >
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                        summary.urgent_sightings > 0 ? 'bg-rose-600' : 'bg-zinc-300 dark:bg-zinc-600'
+                      }`}
+                      aria-hidden="true"
+                    />
                     Urgent Sightings
                   </span>
-                  <span className="text-lg font-black tabular-nums">{summary.urgent_sightings}</span>
+                  <span
+                    className={`text-xl font-semibold tabular-nums mt-0.5 block ${
+                      summary.urgent_sightings > 0
+                        ? 'text-rose-700 dark:text-rose-300'
+                        : 'text-zinc-900 dark:text-zinc-100'
+                    }`}
+                  >
+                    {summary.urgent_sightings}
+                  </span>
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-                <span className="text-[11px] font-semibold text-slate-500">
-                  RA 9482 &amp; Operations CSV Exports:
+              <div className="px-4 py-2.5 bg-[#FAF9F6] dark:bg-[#121216] border-t border-[#E5E1D8] dark:border-[#272730] flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                  RA 9482 &amp; Operations Exports
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   <button
                     type="button"
                     disabled={Boolean(exportingCsv)}
                     onClick={() => handleExportCsv('pets')}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700 transition-colors disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-white dark:bg-[#1B1B21] hover:bg-[#F1EFEA] dark:hover:bg-[#23232B] border border-[#E5E1D8] dark:border-[#2C2C36] text-xs font-medium text-zinc-700 dark:text-zinc-200 transition-colors disabled:opacity-50"
                   >
-                    <Download className="w-3 h-3 text-[#5C0612]" />
-                    <span>{exportingCsv === 'pets' ? 'Exporting...' : 'Pet Registry CSV'}</span>
+                    <Download className="w-3.5 h-3.5 text-[#6B0F1A] dark:text-[#DFBE6F]" aria-hidden="true" />
+                    <span>{exportingCsv === 'pets' ? 'Exporting…' : 'Pet Registry'}</span>
                   </button>
                   <button
                     type="button"
                     disabled={Boolean(exportingCsv)}
                     onClick={() => handleExportCsv('clinical')}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700 transition-colors disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-white dark:bg-[#1B1B21] hover:bg-[#F1EFEA] dark:hover:bg-[#23232B] border border-[#E5E1D8] dark:border-[#2C2C36] text-xs font-medium text-zinc-700 dark:text-zinc-200 transition-colors disabled:opacity-50"
                   >
-                    <Download className="w-3 h-3 text-[#5C0612]" />
-                    <span>{exportingCsv === 'clinical' ? 'Exporting...' : 'RA 9482 Clinical CSV'}</span>
+                    <Download className="w-3.5 h-3.5 text-[#6B0F1A] dark:text-[#DFBE6F]" aria-hidden="true" />
+                    <span>{exportingCsv === 'clinical' ? 'Exporting…' : 'RA 9482 Clinical'}</span>
                   </button>
                   <button
                     type="button"
                     disabled={Boolean(exportingCsv)}
                     onClick={() => handleExportCsv('inventory')}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700 transition-colors disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-white dark:bg-[#1B1B21] hover:bg-[#F1EFEA] dark:hover:bg-[#23232B] border border-[#E5E1D8] dark:border-[#2C2C36] text-xs font-medium text-zinc-700 dark:text-zinc-200 transition-colors disabled:opacity-50"
                   >
-                    <Download className="w-3 h-3 text-[#5C0612]" />
-                    <span>{exportingCsv === 'inventory' ? 'Exporting...' : 'Inventory Ledger CSV'}</span>
+                    <Download className="w-3.5 h-3.5 text-[#6B0F1A] dark:text-[#DFBE6F]" aria-hidden="true" />
+                    <span>{exportingCsv === 'inventory' ? 'Exporting…' : 'Inventory Ledger'}</span>
                   </button>
                 </div>
               </div>
@@ -805,7 +851,10 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
           )}
 
           {exportError && (
-            <div role="alert" className="mb-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center justify-between gap-2">
+            <div
+              role="alert"
+              className="max-w-7xl mx-auto p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center justify-between gap-2"
+            >
               <span>{exportError}</span>
               <button
                 type="button"
@@ -865,16 +914,15 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
             )}
             {activeMenu === 'Broadcast Bulletin' && <PostAnnouncement session={session} />}
           </Suspense>
-          </div>
         </div>
       </main>
 
       {/* Staff Mobile Bottom Navigation Bar */}
       <nav
         aria-label="Mobile staff quick navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 bg-white/95 dark:bg-[#121215]/95 backdrop-blur-md border-t border-slate-200 dark:border-[#232329] z-30 pb-safe shadow-[0_-4px_16px_rgba(0,0,0,0.06)] dark:shadow-[0_-8px_24px_rgba(0,0,0,0.45)]"
+        className="md:hidden fixed bottom-0 inset-x-0 bg-white/95 dark:bg-[#141418]/95 backdrop-blur-md border-t border-[#E5E1D8] dark:border-[#24242C] z-30 pb-safe"
       >
-        <div className="flex items-center justify-around h-16 px-1">
+        <div className="flex items-center justify-around h-15 px-1">
           {[
             { key: 'Pet Listings', label: 'Pets', Icon: PawPrint },
             { key: 'Pending Applications', label: 'Apps', Icon: ClipboardCheck },
@@ -887,40 +935,51 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
               <button
                 key={key}
                 type="button"
+                aria-current={isActive ? 'page' : undefined}
                 onClick={() => handleMenuChange(key)}
                 className={`relative flex flex-col items-center justify-center flex-1 h-full py-1 transition-colors ${
-                  isActive ? 'text-[#5C0612] font-bold' : 'text-slate-500 font-medium'
+                  isActive
+                    ? 'text-[#6B0F1A] dark:text-[#DFBE6F] font-semibold'
+                    : 'text-zinc-500 dark:text-zinc-400 font-medium'
                 }`}
               >
+                {isActive && (
+                  <span className="absolute top-0 inset-x-4 h-0.5 rounded-b-full bg-[#6B0F1A] dark:bg-[#DFBE6F]" />
+                )}
                 <div className="relative">
-                  <Icon className="w-5 h-5" />
+                  <Icon className="w-5 h-5" aria-hidden="true" />
                   {badge && (
                     <span
-                      className={`absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full text-[9px] font-bold flex items-center justify-center ${
-                        badge.urgent ? 'bg-rose-600 text-white' : 'bg-[#D4AF37] text-[#5C0612]'
+                      className={`absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full text-[10px] font-semibold tabular-nums flex items-center justify-center ${
+                        badge.urgent ? 'bg-rose-600 text-white' : 'bg-[#6B0F1A] text-white dark:bg-[#DFBE6F] dark:text-zinc-950'
                       }`}
                     >
                       {badge.count}
                     </span>
                   )}
                 </div>
-                <span className="text-[10px] mt-1 tracking-tight">{label}</span>
+                <span className="text-[11px] mt-0.5 leading-none">{label}</span>
               </button>
             );
           })}
           <button
             type="button"
             onClick={() => setIsMobileOpen(true)}
-            className={`flex flex-col items-center justify-center flex-1 h-full py-1 transition-colors ${
+            className={`relative flex flex-col items-center justify-center flex-1 h-full py-1 transition-colors ${
               ['Campus Map', 'Add New Pet', 'Inventory Control', 'Community Newsfeed', 'Broadcast Bulletin'].includes(
                 activeMenu
               )
-                ? 'text-[#5C0612] font-bold'
-                : 'text-slate-500 font-medium'
+                ? 'text-[#6B0F1A] dark:text-[#DFBE6F] font-semibold'
+                : 'text-zinc-500 dark:text-zinc-400 font-medium'
             }`}
           >
-            <MoreHorizontal className="w-5 h-5" />
-            <span className="text-[10px] mt-1 tracking-tight">More</span>
+            {['Campus Map', 'Add New Pet', 'Inventory Control', 'Community Newsfeed', 'Broadcast Bulletin'].includes(
+              activeMenu
+            ) && (
+              <span className="absolute top-0 inset-x-4 h-0.5 rounded-b-full bg-[#6B0F1A] dark:bg-[#DFBE6F]" />
+            )}
+            <MoreHorizontal className="w-5 h-5" aria-hidden="true" />
+            <span className="text-[11px] mt-0.5 leading-none">More</span>
           </button>
         </div>
       </nav>
