@@ -12,9 +12,9 @@ import {
   Package,
   PawPrint,
   QrCode,
-  ShieldAlert,
   X,
 } from 'lucide-react';
+import MedicalCrossIcon from './MedicalCrossIcon';
 import NewsfeedView from './NewsfeedView';
 import UserGuideModal from './UserGuideModal';
 import EmergencyProtocolModal from './EmergencyProtocolModal';
@@ -279,6 +279,7 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
                 >
                   <Icon
                     aria-hidden="true"
+                    strokeWidth={1.65}
                     className={`w-4 h-4 shrink-0 ${
                       isActive ? 'text-[#DFBE6F]' : 'text-white/55 dark:text-zinc-500'
                     }`}
@@ -297,7 +298,7 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
                 }}
                 className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium text-rose-200 hover:text-white hover:bg-rose-500/15 transition-colors text-left"
               >
-                <ShieldAlert className="w-4 h-4 text-rose-300 shrink-0" aria-hidden="true" />
+                <MedicalCrossIcon className="w-3.5 h-3.5 text-rose-300 shrink-0" />
                 <span className="truncate">Bite &amp; Emergency Guide</span>
               </button>
 
@@ -309,7 +310,7 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
                 }}
                 className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium text-white/75 hover:text-white hover:bg-white/[0.07] transition-colors text-left"
               >
-                <BookOpen className="w-4 h-4 text-white/55 shrink-0" aria-hidden="true" />
+                <BookOpen className="w-4 h-4 text-white/55 shrink-0" strokeWidth={1.65} aria-hidden="true" />
                 <span className="truncate">Getting Started Guide</span>
               </button>
             </div>
@@ -385,9 +386,9 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
               onClick={() => setIsEmergencyOpen(true)}
               aria-label="Emergency Protocol"
               title="Immediate Bite & Injury Protocol (RA 9482)"
-              className="inline-flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-lg border border-rose-200 dark:border-rose-500/25 bg-rose-50/70 dark:bg-rose-500/10 hover:bg-rose-100/80 dark:hover:bg-rose-500/18 text-rose-700 dark:text-rose-300 text-xs font-medium transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-lg border border-[#E5E1D8] dark:border-[#2C2C36] bg-white dark:bg-[#1B1B21] hover:border-rose-300 dark:hover:border-rose-500/40 hover:bg-rose-50/50 dark:hover:bg-rose-500/10 text-zinc-800 dark:text-zinc-100 text-xs font-medium transition-colors"
             >
-              <ShieldAlert className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <MedicalCrossIcon className="w-3.5 h-3.5 text-[#BE123C] dark:text-rose-400 shrink-0" />
               <span className="hidden sm:inline">Emergency</span>
             </button>
 
@@ -438,7 +439,7 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
 
           {currentTab === 'pet-listings' && (
             <div className="w-full p-4 sm:p-6">
-              <div className="max-w-7xl mx-auto pb-6">
+              <div className="w-full pb-6">
                 <Suspense fallback={<TabSpinner />}>
                   <PetListings
                     pets={pets}

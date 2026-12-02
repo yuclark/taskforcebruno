@@ -14,12 +14,11 @@ import {
   Package,
   PawPrint,
   PlusCircle,
-  ShieldAlert,
-  ShieldCheck,
   Siren,
   Stethoscope,
   X,
 } from 'lucide-react';
+import MedicalCrossIcon from './MedicalCrossIcon';
 import EmergencyProtocolModal from './EmergencyProtocolModal';
 import ProfileSettingsModal from './ProfileSettingsModal';
 import UserAvatar from './UserAvatar';
@@ -521,6 +520,7 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
                   <span className="flex items-center gap-3 min-w-0">
                     <Icon
                       aria-hidden="true"
+                      strokeWidth={1.65}
                       className={`w-4 h-4 shrink-0 ${
                         isActive ? 'text-[#DFBE6F]' : 'text-white/55 dark:text-zinc-500'
                       }`}
@@ -552,7 +552,7 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
                 }}
                 className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium text-rose-200 hover:text-white hover:bg-rose-500/15 transition-colors text-left"
               >
-                <ShieldAlert className="w-4 h-4 text-rose-300 shrink-0" aria-hidden="true" />
+                <MedicalCrossIcon className="w-3.5 h-3.5 text-rose-300 shrink-0" />
                 <span className="truncate">Bite Protocol (RA 9482)</span>
               </button>
             </div>
@@ -644,9 +644,9 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
               onClick={() => setIsEmergencyOpen(true)}
               aria-label="Bite Protocol (RA 9482)"
               title="Bite Protocol & Rabies Guidelines (RA 9482)"
-              className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 bg-rose-50/70 dark:bg-rose-500/10 hover:bg-rose-100/80 border border-rose-200 dark:border-rose-500/25 text-rose-700 dark:text-rose-300 rounded-lg text-xs font-medium transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 bg-white dark:bg-[#1B1B21] hover:border-rose-300 dark:hover:border-rose-500/40 hover:bg-rose-50/50 dark:hover:bg-rose-500/10 border border-[#E5E1D8] dark:border-[#2C2C36] text-zinc-800 dark:text-zinc-100 rounded-lg text-xs font-medium transition-colors"
             >
-              <ShieldAlert className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <MedicalCrossIcon className="w-3.5 h-3.5 text-[#BE123C] dark:text-rose-400 shrink-0" />
               <span>Bite Protocol</span>
             </button>
 
@@ -664,7 +664,6 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
                 size="sm"
                 roundedClass="rounded-md"
               />
-              <ShieldCheck className="hidden lg:inline w-3.5 h-3.5 text-emerald-600 shrink-0" aria-hidden="true" />
               <span className="hidden lg:inline max-w-[120px] truncate">{displayName}</span>
             </button>
           </div>
@@ -691,7 +690,7 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
           {showKpiStrip && summary && (
             <section
               aria-label="MDC operations summary"
-              className="max-w-7xl mx-auto bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl overflow-hidden animate-fade-in"
+              className="w-full bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl overflow-hidden animate-fade-in"
             >
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-x divide-y lg:divide-y-0 divide-[#E5E1D8] dark:divide-[#272730] text-left">
                 <div className="px-4 py-3">
@@ -853,7 +852,7 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
           {exportError && (
             <div
               role="alert"
-              className="max-w-7xl mx-auto p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center justify-between gap-2"
+              className="w-full p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center justify-between gap-2"
             >
               <span>{exportError}</span>
               <button

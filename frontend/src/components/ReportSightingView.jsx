@@ -2,8 +2,6 @@ import { useState, useEffect } from 'react';
 import {
   Siren,
   PhoneCall,
-  ShieldAlert,
-  AlertTriangle,
   Camera,
   Image as ImageIcon,
   X,
@@ -116,7 +114,7 @@ export default function ReportSightingView({ session, initialZone = '' }) {
   };
 
   return (
-    <div className="w-full max-w-6xl xl:max-w-7xl bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl overflow-hidden mx-auto animate-fade-in text-xs text-zinc-700 dark:text-zinc-300 font-sans">
+    <div className="w-full bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl overflow-hidden animate-fade-in text-xs text-zinc-700 dark:text-zinc-300 font-sans">
       <EmergencyProtocolModal
         isOpen={showProtocolModal}
         onClose={() => setShowProtocolModal(false)}
@@ -140,17 +138,18 @@ export default function ReportSightingView({ session, initialZone = '' }) {
         </div>
 
         <span
-          className={`inline-flex items-center gap-1.5 rounded-lg text-xs font-medium px-3 py-1.5 shrink-0 border ${
+          className={`inline-flex items-center gap-2 rounded-lg text-xs font-medium px-3 py-1.5 shrink-0 border ${
             isEmergency
               ? 'bg-rose-700 text-white border-rose-700'
               : 'bg-white dark:bg-[#1B1B21] text-zinc-700 dark:text-zinc-200 border-[#E5E1D8] dark:border-[#2C2C36]'
           }`}
         >
-          {isEmergency ? (
-            <ShieldAlert className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-          ) : (
-            <AlertTriangle className="w-3.5 h-3.5 text-[#6B0F1A] dark:text-[#DFBE6F] shrink-0" aria-hidden="true" />
-          )}
+          <span
+            className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+              isEmergency ? 'bg-white' : 'bg-[#6B0F1A] dark:bg-[#DFBE6F]'
+            }`}
+            aria-hidden="true"
+          />
           <span>{isEmergency ? 'Priority Alert' : 'Standard Report'}</span>
         </span>
       </div>

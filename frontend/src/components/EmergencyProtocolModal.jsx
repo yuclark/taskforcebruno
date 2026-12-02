@@ -1,21 +1,7 @@
 import { useState, useEffect } from 'react';
 import {
-  ShieldAlert,
-  HeartPulse,
-  PhoneCall,
-  Clock,
-  HelpCircle,
   AlertTriangle,
-  Ban,
-  Droplets,
-  Activity,
-  AlertOctagon,
-  Footprints,
   X,
-  Siren,
-  Stethoscope,
-  Building2,
-  CheckCircle2
 } from 'lucide-react';
 import { useDialogFocus } from '../lib/useDialogFocus';
 
@@ -35,10 +21,10 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
   if (!isOpen) return null;
 
   const tabs = [
-    { id: 'first_aid', label: 'First-Aid', Icon: HeartPulse, iconColor: 'text-rose-600' },
-    { id: 'contacts', label: 'Hotlines', Icon: PhoneCall, iconColor: 'text-emerald-600' },
-    { id: 'quarantine', label: '14-Day Protocol', Icon: Clock, iconColor: 'text-amber-600' },
-    { id: 'faqs', label: 'Exposure & FAQs', Icon: HelpCircle, iconColor: 'text-indigo-600' },
+    { id: 'first_aid', label: 'First-Aid' },
+    { id: 'contacts', label: 'Hotlines' },
+    { id: 'quarantine', label: '14-Day Protocol' },
+    { id: 'faqs', label: 'Exposure & FAQs' },
   ];
 
   return (
@@ -57,23 +43,16 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
       >
         {/* Maroon Institutional Header */}
         <div className="bg-[#580B15] dark:bg-[#141113] px-5 sm:px-6 py-4 border-b border-white/10 dark:border-[#24242C] flex items-center justify-between gap-3 text-white shrink-0">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-[#DFBE6F] shrink-0">
-              <ShieldAlert className="w-5 h-5" aria-hidden="true" />
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-[11px] font-medium text-[#E5C97B]">
+                CIT-U Medical &amp; Dental Clinic
+              </span>
+              <span className="text-[11px] font-mono text-white/60">RA 9482</span>
             </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-medium text-[#E5C97B]">
-                  CIT-U Animal Biosecurity &amp; Public Safety
-                </span>
-                <span className="bg-rose-500/25 text-rose-100 border border-rose-300/30 text-[11px] font-semibold px-2 py-0.5 rounded-md">
-                  RA 9482
-                </span>
-              </div>
-              <h2 id="emergency-protocol-title" className="text-base sm:text-lg font-bold tracking-tight text-white truncate">
-                Emergency Bite, Scratch &amp; Rescue Protocol
-              </h2>
-            </div>
+            <h2 id="emergency-protocol-title" className="text-base sm:text-lg font-bold tracking-tight text-white truncate">
+              Bite, Scratch &amp; Rescue Protocol
+            </h2>
           </div>
 
           <button
@@ -93,7 +72,6 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
           className="grid grid-cols-2 sm:grid-cols-4 border-b border-slate-200 bg-slate-50 px-3 sm:px-5 pt-2 gap-1 shrink-0 text-xs"
         >
           {tabs.map((tab) => {
-            const TabIcon = tab.Icon;
             const isActive = activeTab === tab.id;
             return (
               <button
@@ -102,13 +80,12 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveTab(tab.id)}
-                className={`py-2.5 px-2.5 font-semibold border-b-2 rounded-t-lg transition-colors flex items-center justify-center gap-1.5 text-xs ${
+                className={`py-2.5 px-2.5 font-semibold border-b-2 rounded-t-lg transition-colors flex items-center justify-center text-xs ${
                   isActive
                     ? 'border-[#6B0F1A] text-[#6B0F1A] bg-white'
                     : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-white/60'
                 }`}
               >
-                <TabIcon className={`w-3.5 h-3.5 shrink-0 ${isActive ? tab.iconColor : 'text-slate-400'}`} aria-hidden="true" />
                 <span className="truncate">{tab.label}</span>
               </button>
             );
@@ -121,10 +98,8 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
           {/* TAB 1: IMMEDIATE FIRST AID */}
           {activeTab === 'first_aid' && (
             <div className="space-y-4 animate-fade-in">
-              <div className="p-4 bg-rose-50/80 border border-rose-200 rounded-2xl flex items-start gap-3">
-                <div className="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
-                  <AlertTriangle className="w-5 h-5" />
-                </div>
+              <div className="p-4 bg-rose-50/80 border border-rose-200 rounded-xl flex items-start gap-3">
+                <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
                 <div>
                   <h3 className="text-sm font-bold text-rose-950">
                     The Critical 15-Minute Rule
@@ -136,39 +111,24 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-                <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <div className="w-8 h-8 rounded-xl bg-sky-50 border border-sky-200 text-sky-600 flex items-center justify-center">
-                      <Droplets className="w-4 h-4" />
-                    </div>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Step 1</span>
-                  </div>
+                <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
+                  <span className="text-[11px] font-mono font-semibold text-zinc-400 block">01</span>
                   <h4 className="font-bold text-slate-900 text-xs">Flush Immediately</h4>
                   <p className="text-[11px] text-slate-500 leading-relaxed">
                     Hold the bitten or scratched area under gentle running water. Lather thoroughly with antibacterial or laundry soap for a full 15 minutes.
                   </p>
                 </div>
 
-                <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <div className="w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center">
-                      <HeartPulse className="w-4 h-4" />
-                    </div>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Step 2</span>
-                  </div>
+                <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
+                  <span className="text-[11px] font-mono font-semibold text-zinc-400 block">02</span>
                   <h4 className="font-bold text-slate-900 text-xs">Apply Antiseptic</h4>
                   <p className="text-[11px] text-slate-500 leading-relaxed">
                     Disinfect with Povidone-Iodine (Betadine) or 70% ethyl/isopropyl alcohol. Leave the wound open to air or loosely covered with sterile gauze.
                   </p>
                 </div>
 
-                <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <div className="w-8 h-8 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center">
-                      <Stethoscope className="w-4 h-4" />
-                    </div>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Step 3</span>
-                  </div>
+                <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
+                  <span className="text-[11px] font-mono font-semibold text-zinc-400 block">03</span>
                   <h4 className="font-bold text-slate-900 text-xs">Report &amp; Proceed to Clinic</h4>
                   <p className="text-[11px] text-slate-500 leading-relaxed">
                     Proceed directly to the CIT-U Medical &amp; Dental Clinic (GLE Building) for tetanus toxoid evaluation and anti-rabies vaccine (ARV) referral.
@@ -177,15 +137,10 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
               </div>
 
               {/* Prohibited Actions */}
-              <div className="p-4 bg-amber-50/80 border border-amber-200 rounded-2xl space-y-3">
-                <div className="flex items-center gap-2">
-                  <div className="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-                    <Ban className="w-3.5 h-3.5" />
-                  </div>
-                  <h4 className="font-bold text-amber-950 text-xs">
-                    Strictly Prohibited Actions (Unsafe Folk Practices)
-                  </h4>
-                </div>
+              <div className="p-4 bg-amber-50/80 border border-amber-200 rounded-xl space-y-3">
+                <h4 className="font-bold text-amber-950 text-xs">
+                  Strictly Prohibited Actions (Unsafe Folk Practices)
+                </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-[11px] text-amber-900">
                   <div className="flex items-start gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-600 mt-1.5 shrink-0" />
@@ -216,16 +171,11 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div className="p-4 rounded-2xl border border-slate-200 bg-white shadow-sm flex flex-col justify-between">
+                <div className="p-4 rounded-xl border border-slate-200 bg-white flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center gap-2 mb-1.5">
-                      <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                        <Stethoscope className="w-4 h-4" />
-                      </div>
-                      <span className="text-[10px] text-[#5C0612] font-bold uppercase tracking-wider">
-                        Primary Campus Care
-                      </span>
-                    </div>
+                    <span className="text-[11px] text-[#5C0612] font-medium block mb-1">
+                      Primary Campus Care
+                    </span>
                     <h4 className="text-sm font-bold text-slate-900">CIT-U Medical &amp; Dental Clinic (MDC)</h4>
                     <p className="text-[11px] text-slate-500 mt-1">
                       GLE Building — MDC Office. Immediate wound triage, tetanus toxoid, and official hospital referral slips.
@@ -238,22 +188,17 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
                     >
                       (032) 261-7741 / loc. 144
                     </a>
-                    <span className="text-[10px] px-2 py-0.5 bg-emerald-50 text-emerald-700 font-semibold rounded-md border border-emerald-200">
-                      7:30 AM - 6:00 PM
+                    <span className="text-[11px] text-slate-500 font-medium">
+                      7:30 AM – 6:00 PM
                     </span>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-slate-200 bg-white shadow-sm flex flex-col justify-between">
+                <div className="p-4 rounded-xl border border-slate-200 bg-white flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center gap-2 mb-1.5">
-                      <div className="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
-                        <ShieldAlert className="w-4 h-4" />
-                      </div>
-                      <span className="text-[10px] text-[#5C0612] font-bold uppercase tracking-wider">
-                        24/7 Security &amp; Marshals
-                      </span>
-                    </div>
+                    <span className="text-[11px] text-rose-700 font-medium block mb-1">
+                      24/7 Security &amp; Marshals
+                    </span>
                     <h4 className="text-sm font-bold text-slate-900">CIT-U Security &amp; Safety Dispatch</h4>
                     <p className="text-[11px] text-slate-500 mt-1">
                       Main Gate 1 &amp; Campus Safety Office. Dispatches officers for immediate animal containment and student escort.
@@ -266,22 +211,18 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
                     >
                       (032) 261-7741
                     </a>
-                    <span className="text-[10px] px-2 py-0.5 bg-rose-50 text-rose-700 font-semibold rounded-md border border-rose-200">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] text-rose-700 font-medium">
+                      <span className="w-1.5 h-1.5 rounded-full bg-rose-500" aria-hidden="true" />
                       24/7 Active
                     </span>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-slate-200 bg-white shadow-sm flex flex-col justify-between">
+                <div className="p-4 rounded-xl border border-slate-200 bg-white flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center gap-2 mb-1.5">
-                      <div className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                        <Building2 className="w-4 h-4" />
-                      </div>
-                      <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">
-                        City Health Authority
-                      </span>
-                    </div>
+                    <span className="text-[11px] text-slate-500 font-medium block mb-1">
+                      City Health Authority
+                    </span>
                     <h4 className="text-sm font-bold text-slate-900">Cebu City Animal Bite Center</h4>
                     <p className="text-[11px] text-slate-500 mt-1">
                       Cebu City Health Department / CCMC. Provides anti-rabies post-exposure prophylaxis (PEP) vaccines.
@@ -294,22 +235,17 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
                     >
                       (032) 255-7140
                     </a>
-                    <span className="text-[10px] px-2 py-0.5 bg-slate-100 text-slate-600 font-semibold rounded-md">
+                    <span className="text-[11px] text-slate-500 font-medium">
                       Public ABTC
                     </span>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-slate-200 bg-white shadow-sm flex flex-col justify-between">
+                <div className="p-4 rounded-xl border border-slate-200 bg-white flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center gap-2 mb-1.5">
-                      <div className="w-7 h-7 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
-                        <HeartPulse className="w-4 h-4" />
-                      </div>
-                      <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">
-                        Veterinary Care &amp; Rescue
-                      </span>
-                    </div>
+                    <span className="text-[11px] text-slate-500 font-medium block mb-1">
+                      Veterinary Care &amp; Rescue
+                    </span>
                     <h4 className="text-sm font-bold text-slate-900">MDC Campus Animal Operations</h4>
                     <p className="text-[11px] text-slate-500 mt-1">
                       Task Force Bruno welfare caretakers coordinating isolation kennels, feeding logs, and partner clinics.
@@ -322,7 +258,7 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
                     >
                       taskforcebruno@cit.edu
                     </a>
-                    <span className="text-[10px] px-2 py-0.5 bg-purple-50 text-purple-700 font-semibold rounded-md border border-purple-200">
+                    <span className="text-[11px] text-slate-500 font-medium">
                       Welfare Lead
                     </span>
                   </div>
@@ -349,9 +285,9 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="p-3.5 bg-emerald-50/70 border border-emerald-200 rounded-2xl space-y-1">
-                  <div className="flex items-center gap-1.5 text-emerald-900">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <div className="p-3.5 bg-emerald-50/70 border border-emerald-200 rounded-xl space-y-1">
+                  <div className="flex items-center gap-2 text-emerald-900">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
                     <h5 className="font-bold text-xs">If Animal Remains Healthy after 14 Days</h5>
                   </div>
                   <p className="text-[11px] text-emerald-800">
@@ -359,9 +295,9 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
                   </p>
                 </div>
 
-                <div className="p-3.5 bg-rose-50/70 border border-rose-200 rounded-2xl space-y-1">
-                  <div className="flex items-center gap-1.5 text-rose-900">
-                    <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
+                <div className="p-3.5 bg-rose-50/70 border border-rose-200 rounded-xl space-y-1">
+                  <div className="flex items-center gap-2 text-rose-900">
+                    <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" aria-hidden="true" />
                     <h5 className="font-bold text-xs">If Animal Shows Symptoms or Dies</h5>
                   </div>
                   <p className="text-[11px] text-rose-800">
@@ -370,32 +306,20 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
                 </div>
               </div>
 
-              <div className="bg-white p-4 rounded-2xl border border-slate-200">
+              <div className="bg-white p-4 rounded-xl border border-slate-200">
                 <h5 className="font-bold text-slate-900 text-xs mb-3">Clinical Warning Signs During 14-Day Confinement</h5>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center font-medium text-[11px]">
-                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col items-center gap-1.5">
-                    <div className="w-8 h-8 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center">
-                      <Droplets className="w-4 h-4" />
-                    </div>
-                    <span className="text-slate-700 leading-tight">Hydrophobia / Refusing Water</span>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left font-medium text-[11px]">
+                  <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
+                    <span className="text-slate-700 leading-snug block">Hydrophobia / Refusing Water</span>
                   </div>
-                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col items-center gap-1.5">
-                    <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
-                      <Activity className="w-4 h-4" />
-                    </div>
-                    <span className="text-slate-700 leading-tight">Excessive Hypersalivation</span>
+                  <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
+                    <span className="text-slate-700 leading-snug block">Excessive Hypersalivation</span>
                   </div>
-                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col items-center gap-1.5">
-                    <div className="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center">
-                      <AlertOctagon className="w-4 h-4" />
-                    </div>
-                    <span className="text-slate-700 leading-tight">Unprovoked Erratic Aggression</span>
+                  <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
+                    <span className="text-slate-700 leading-snug block">Unprovoked Erratic Aggression</span>
                   </div>
-                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col items-center gap-1.5">
-                    <div className="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center">
-                      <Footprints className="w-4 h-4" />
-                    </div>
-                    <span className="text-slate-700 leading-tight">Hind Leg Paralysis / Stumbling</span>
+                  <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
+                    <span className="text-slate-700 leading-snug block">Hind Leg Paralysis / Stumbling</span>
                   </div>
                 </div>
               </div>
@@ -467,7 +391,6 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
                 }}
                 className="flex-1 sm:flex-initial px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-xs font-semibold tfb-press shadow-sm flex items-center justify-center gap-1.5"
               >
-                <Siren className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Log Urgent Incident Report</span>
               </button>
             )}
