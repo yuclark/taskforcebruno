@@ -381,17 +381,17 @@ test.describe('Task Force Bruno — Pre-Defense E2E Verification', () => {
     await expect(page).toHaveURL(/\/student\/dashboard$/);
     await page.getByRole('button', { name: /Close guide/i }).click();
 
-    // Open Edit Profile modal
+    // Open Profile Settings modal
     await page.getByRole('button', { name: /Edit Profile/i }).first().click();
-    const dialog = page.getByRole('dialog', { name: /Edit Profile & Photo/i });
+    const dialog = page.getByRole('dialog', { name: /Profile Settings/i });
     await expect(dialog).toBeVisible();
 
     // Important institutional fields must be disabled / read-only
-    await expect(dialog.getByLabel('Institutional Email (Locked)')).toBeDisabled();
-    await expect(dialog.getByLabel('Institutional Email (Locked)')).toHaveValue('juan.cruz@cit.edu');
-    await expect(dialog.getByLabel('Student or Employee ID (Locked)')).toBeDisabled();
-    await expect(dialog.getByLabel('Student or Employee ID (Locked)')).toHaveValue('22-1234-567');
-    await expect(dialog).toContainText('Read-Only');
+    await expect(dialog.getByLabel('Institutional Email')).toBeDisabled();
+    await expect(dialog.getByLabel('Institutional Email')).toHaveValue('juan.cruz@cit.edu');
+    await expect(dialog.getByLabel('Student or Employee ID')).toBeDisabled();
+    await expect(dialog.getByLabel('Student or Employee ID')).toHaveValue('22-1234-567');
+    await expect(dialog).toContainText('Institutional Account');
 
     // Update editable info & upload a valid PNG avatar
     await dialog.getByLabel('First Name *').fill('Juan Carlos');
@@ -504,11 +504,11 @@ test.describe('Task Force Bruno — Pre-Defense E2E Verification', () => {
     await expect(page).toHaveURL(/\/mdc\/dashboard$/);
     await page.getByRole('button', { name: /Edit Profile/i }).first().click();
 
-    const dialog = page.getByRole('dialog', { name: /Edit Profile & Photo/i });
+    const dialog = page.getByRole('dialog', { name: /Profile Settings/i });
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByLabel('Institutional Email (Locked)')).toBeDisabled();
-    await expect(dialog.getByLabel('Student or Employee ID (Locked)')).toBeDisabled();
-    await expect(dialog).toContainText('MDC Staff (Verified Personnel)');
+    await expect(dialog.getByLabel('Institutional Email')).toBeDisabled();
+    await expect(dialog.getByLabel('Student or Employee ID')).toBeDisabled();
+    await expect(dialog).toContainText('MDC Staff');
 
     await dialog.getByLabel('First Name *').fill('Nurse Maria');
     await dialog.getByLabel('Short Bio').fill('Lead TNR coordinator');

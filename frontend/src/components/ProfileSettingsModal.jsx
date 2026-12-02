@@ -1,18 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
 import {
   AlertCircle,
-  Building2,
-  Camera,
   CheckCircle2,
-  FileText,
-  IdCard,
-  Lock,
-  Mail,
-  Phone,
-  ShieldCheck,
   Trash2,
-  User,
-  UserCheck,
+  Upload,
   X,
 } from 'lucide-react';
 import UserAvatar from './UserAvatar';
@@ -110,7 +101,7 @@ function ProfileSettingsDialog({ onClose, session, onProfileUpdated }) {
   const liveInitials = getUserInitials(previewSession, isStaff ? 'MS' : 'CM');
   const lockedId = session?.custom_id || session?.student_id || 'Not assigned';
   const lockedEmail = session?.email || '';
-  const lockedRoleLabel = isStaff ? 'MDC Staff (Verified Personnel)' : 'Student / Community Member';
+  const lockedRoleLabel = isStaff ? 'MDC Staff' : 'Student / Community Member';
 
   const handleFieldChange = (e) => {
     const { name, value } = e.target;
@@ -233,21 +224,16 @@ function ProfileSettingsDialog({ onClose, session, onProfileUpdated }) {
       >
         {/* Maroon Institutional Header */}
         <div className="bg-[#580B15] dark:bg-[#141113] px-5 sm:px-6 py-4 border-b border-white/10 dark:border-[#24242C] flex items-center justify-between gap-3 text-white shrink-0">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-[#DFBE6F] shrink-0">
-              <User className="w-5 h-5" aria-hidden="true" />
-            </div>
-            <div className="min-w-0">
-              <span className="text-[11px] font-medium text-[#E5C97B] block">
-                {isStaff ? 'MDC Staff Account' : 'CIT-U Community Account'}
-              </span>
-              <h2
-                id="profile-settings-title"
-                className="text-base sm:text-lg font-bold tracking-tight text-white truncate"
-              >
-                Edit Profile &amp; Photo
-              </h2>
-            </div>
+          <div className="min-w-0">
+            <span className="text-[11px] font-medium text-[#E5C97B] block">
+              {isStaff ? 'MDC Staff Account' : 'CIT-U Community Account'}
+            </span>
+            <h2
+              id="profile-settings-title"
+              className="text-base sm:text-lg font-bold tracking-tight text-white truncate"
+            >
+              Profile Settings
+            </h2>
           </div>
 
           <button
@@ -285,31 +271,21 @@ function ProfileSettingsDialog({ onClose, session, onProfileUpdated }) {
             )}
 
             {/* Profile Picture Upload Card */}
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row items-center gap-4">
-              <div className="relative shrink-0">
+            <div className="p-4 rounded-xl bg-[#F7F6F3] dark:bg-[#121216] border border-[#E5E1D8] dark:border-[#272730] flex flex-col sm:flex-row items-center gap-4">
+              <div className="shrink-0">
                 <UserAvatar
                   src={activeAvatarSrc}
                   initials={liveInitials}
                   name={liveDisplayName}
                   size="xl"
-                  roundedClass="rounded-2xl"
-                  className="ring-2 ring-[#D4AF37]/70 shadow-md"
+                  roundedClass="rounded-xl"
                 />
-                <button
-                  type="button"
-                  disabled={saving}
-                  onClick={() => fileInputRef.current?.click()}
-                  aria-label="Choose profile picture"
-                  className="absolute -bottom-1.5 -right-1.5 w-8 h-8 rounded-xl bg-[#5C0612] hover:bg-[#42040B] text-white border-2 border-white shadow-md flex items-center justify-center transition-colors"
-                >
-                  <Camera className="w-4 h-4" />
-                </button>
               </div>
 
               <div className="flex-1 text-center sm:text-left min-w-0 space-y-2">
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900 truncate">{liveDisplayName}</h3>
-                  <p className="text-[11px] text-slate-500 mt-0.5">
+                  <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate">{liveDisplayName}</h3>
+                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
                     JPG, PNG, WebP, or GIF up to 5 MB. Shown in your portal header and community discussions.
                   </p>
                 </div>
@@ -328,9 +304,9 @@ function ProfileSettingsDialog({ onClose, session, onProfileUpdated }) {
                     type="button"
                     disabled={saving}
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 font-semibold text-xs shadow-xs transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white dark:bg-[#1B1B21] hover:bg-[#F1EFEA] dark:hover:bg-[#23232B] border border-[#E5E1D8] dark:border-[#2C2C36] text-zinc-800 dark:text-zinc-100 font-medium text-xs transition-colors"
                   >
-                    <Camera className="w-3.5 h-3.5 text-[#5C0612]" />
+                    <Upload className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" strokeWidth={1.75} aria-hidden="true" />
                     <span>{activeAvatarSrc ? 'Change Photo' : 'Upload Photo'}</span>
                   </button>
 
@@ -339,9 +315,9 @@ function ProfileSettingsDialog({ onClose, session, onProfileUpdated }) {
                       type="button"
                       disabled={saving}
                       onClick={handleRemovePhoto}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-semibold text-xs transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-medium text-xs transition-colors"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                       <span>Remove</span>
                     </button>
                   )}
@@ -349,14 +325,14 @@ function ProfileSettingsDialog({ onClose, session, onProfileUpdated }) {
               </div>
             </div>
 
-            {/* Editable Personal Information */}
+            {/* Personal Information */}
             <div className="space-y-3.5">
               <div className="flex items-center justify-between">
-                <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#5C0612]">
-                  Editable Personal Information
+                <h3 className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                  Personal Information
                 </h3>
                 {loadingProfile && (
-                  <span className="text-[10px] text-slate-400 font-medium">Syncing...</span>
+                  <span className="text-[11px] text-zinc-400 font-medium">Syncing…</span>
                 )}
               </div>
 
@@ -364,7 +340,7 @@ function ProfileSettingsDialog({ onClose, session, onProfileUpdated }) {
                 <div>
                   <label
                     htmlFor="profile-first-name"
-                    className="block text-[11px] font-semibold text-slate-700 mb-1"
+                    className="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1"
                   >
                     First Name *
                   </label>
@@ -378,14 +354,14 @@ function ProfileSettingsDialog({ onClose, session, onProfileUpdated }) {
                     value={form.first_name}
                     onChange={handleFieldChange}
                     placeholder="Juan"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5C0612]/25 focus:border-[#5C0612] text-base sm:text-xs text-slate-900"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5C0612]/25 focus:border-[#5C0612] text-base sm:text-xs text-slate-900"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="profile-last-name"
-                    className="block text-[11px] font-semibold text-slate-700 mb-1"
+                    className="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1"
                   >
                     Last Name *
                   </label>
@@ -399,7 +375,7 @@ function ProfileSettingsDialog({ onClose, session, onProfileUpdated }) {
                     value={form.last_name}
                     onChange={handleFieldChange}
                     placeholder="Dela Cruz"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5C0612]/25 focus:border-[#5C0612] text-base sm:text-xs text-slate-900"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5C0612]/25 focus:border-[#5C0612] text-base sm:text-xs text-slate-900"
                   />
                 </div>
               </div>
@@ -408,10 +384,9 @@ function ProfileSettingsDialog({ onClose, session, onProfileUpdated }) {
                 <div>
                   <label
                     htmlFor="profile-contact"
-                    className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 mb-1"
+                    className="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1"
                   >
-                    <Phone className="w-3 h-3 text-slate-400" />
-                    <span>Contact Number</span>
+                    Contact Number
                   </label>
                   <input
                     id="profile-contact"
@@ -422,17 +397,16 @@ function ProfileSettingsDialog({ onClose, session, onProfileUpdated }) {
                     value={form.contact_number}
                     onChange={handleFieldChange}
                     placeholder="09171234567"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5C0612]/25 focus:border-[#5C0612] font-mono text-base sm:text-xs text-slate-900"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5C0612]/25 focus:border-[#5C0612] font-mono text-base sm:text-xs text-slate-900"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="profile-department"
-                    className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 mb-1"
+                    className="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1"
                   >
-                    <Building2 className="w-3 h-3 text-slate-400" />
-                    <span>{isStaff ? 'Office / Clinic Unit' : 'Department / Program'}</span>
+                    {isStaff ? 'Office / Clinic Unit' : 'Department / Program'}
                   </label>
                   <input
                     id="profile-department"
@@ -443,7 +417,7 @@ function ProfileSettingsDialog({ onClose, session, onProfileUpdated }) {
                     value={form.department}
                     onChange={handleFieldChange}
                     placeholder={isStaff ? 'e.g. Medical-Dental Clinic' : 'e.g. BSIT / CCS'}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5C0612]/25 focus:border-[#5C0612] text-base sm:text-xs text-slate-900"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5C0612]/25 focus:border-[#5C0612] text-base sm:text-xs text-slate-900"
                   />
                 </div>
               </div>
@@ -452,12 +426,11 @@ function ProfileSettingsDialog({ onClose, session, onProfileUpdated }) {
                 <div className="flex items-center justify-between mb-1">
                   <label
                     htmlFor="profile-bio"
-                    className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-700"
+                    className="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300"
                   >
-                    <FileText className="w-3 h-3 text-slate-400" />
-                    <span>Short Bio</span>
+                    Short Bio
                   </label>
-                  <span className="text-[10px] font-mono text-slate-400">
+                  <span className="text-[11px] font-mono text-zinc-400 tabular-nums">
                     {form.bio.length} / 240
                   </span>
                 </div>
@@ -474,78 +447,58 @@ function ProfileSettingsDialog({ onClose, session, onProfileUpdated }) {
                       ? 'e.g. Campus clinic nurse assisting with TNR & vaccinations.'
                       : 'e.g. Campus animal supporter near GLE and Canteen.'
                   }
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5C0612]/25 focus:border-[#5C0612] text-base sm:text-xs text-slate-900 resize-none leading-relaxed"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5C0612]/25 focus:border-[#5C0612] text-base sm:text-xs text-slate-900 resize-none leading-relaxed"
                 />
               </div>
             </div>
 
-            {/* Locked / Protected Important Credentials */}
-            <div className="p-4 rounded-2xl bg-amber-50/60 dark:bg-[#111113] border border-amber-200/80 dark:border-[#26262A] space-y-3">
-              <div className="flex items-start gap-2">
-                <Lock className="w-4 h-4 text-amber-700 dark:text-[#DFBE6F] shrink-0 mt-0.5" />
-                <div>
-                  <h3 className="text-[11px] font-bold uppercase tracking-wider text-amber-900 dark:text-zinc-200">
-                    Protected Institutional Credentials (Locked)
-                  </h3>
-                  <p className="text-[11px] text-amber-800 dark:text-zinc-400 mt-0.5 leading-snug">
-                    Important account records verified by CIT-U cannot be edited here. Contact the MDC administrator if a correction is needed.
-                  </p>
-                </div>
+            {/* Institutional Account Details */}
+            <div className="p-4 rounded-xl bg-[#F7F6F3] dark:bg-[#121216] border border-[#E5E1D8] dark:border-[#272730] space-y-3">
+              <div>
+                <h3 className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                  Institutional Account
+                </h3>
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 leading-snug">
+                  Managed by CIT-U. Contact the MDC office to request updates.
+                </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div className="p-2.5 rounded-xl bg-white/80 border border-slate-200/80">
-                  <span className="text-[10px] font-semibold text-slate-500 flex items-center gap-1">
-                    <Mail className="w-3 h-3 text-slate-400" />
+                <div className="p-3 rounded-lg bg-white/80 dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730]">
+                  <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 block">
                     Institutional Email
-                    <Lock className="w-2.5 h-2.5 ml-auto text-slate-400" />
                   </span>
                   <input
                     type="email"
                     readOnly
                     disabled
-                    aria-label="Institutional Email (Locked)"
+                    aria-label="Institutional Email"
                     value={lockedEmail}
-                    className="w-full bg-transparent text-xs font-semibold text-slate-700 mt-1 cursor-not-allowed focus:outline-none truncate"
+                    className="w-full bg-transparent text-xs font-semibold text-zinc-800 dark:text-zinc-200 mt-1 cursor-not-allowed focus:outline-none truncate"
                   />
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-white/80 border border-slate-200/80">
-                  <span className="text-[10px] font-semibold text-slate-500 flex items-center gap-1">
-                    <IdCard className="w-3 h-3 text-slate-400" />
+                <div className="p-3 rounded-lg bg-white/80 dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730]">
+                  <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 block">
                     {isStaff ? 'Employee ID' : 'Student / Employee ID'}
-                    <Lock className="w-2.5 h-2.5 ml-auto text-slate-400" />
                   </span>
                   <input
                     type="text"
                     readOnly
                     disabled
-                    aria-label="Student or Employee ID (Locked)"
+                    aria-label="Student or Employee ID"
                     value={lockedId}
-                    className="w-full bg-transparent font-mono text-xs font-bold text-slate-700 mt-1 cursor-not-allowed focus:outline-none"
+                    className="w-full bg-transparent font-mono text-xs font-semibold text-zinc-800 dark:text-zinc-200 mt-1 cursor-not-allowed focus:outline-none"
                   />
                 </div>
               </div>
 
-              <div className="p-2.5 rounded-xl bg-white/80 border border-slate-200/80 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 min-w-0">
-                  {isStaff ? (
-                    <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                  ) : (
-                    <UserCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                  )}
-                  <div className="min-w-0">
-                    <span className="text-[10px] font-semibold text-slate-500 block">
-                      Account Clearance &amp; Role
-                    </span>
-                    <span className="text-xs font-bold text-slate-800 block truncate">
-                      {lockedRoleLabel}
-                    </span>
-                  </div>
-                </div>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-100 border border-slate-200 text-[10px] font-semibold text-slate-500 shrink-0">
-                  <Lock className="w-2.5 h-2.5" />
-                  Read-Only
+              <div className="p-3 rounded-lg bg-white/80 dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730]">
+                <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 block">
+                  Role
+                </span>
+                <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 block mt-1 truncate">
+                  {lockedRoleLabel}
                 </span>
               </div>
             </div>
