@@ -232,7 +232,7 @@ export default function AddNewPet({ onRefresh }) {
   };
 
   return (
-    <div className="w-full max-w-7xl mx-auto space-y-5 text-xs text-slate-700 pb-8">
+    <div className="w-full space-y-5 text-xs text-slate-700 pb-8">
       <div className="bg-white border border-slate-200 shadow-xs rounded-2xl p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-left">
         <div>
           <h2 className="text-base md:text-lg font-bold text-slate-900 tracking-tight">

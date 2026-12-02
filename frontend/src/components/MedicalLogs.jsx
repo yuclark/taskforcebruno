@@ -670,7 +670,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
   const activePetImg = safeImageUrl(activePet?.primary_image);
 
   return (
-    <div className="w-full max-w-7xl mx-auto space-y-5 sm:space-y-6 animate-fade-in text-xs text-slate-700 pb-8">
+    <div className="w-full space-y-5 sm:space-y-6 animate-fade-in text-xs text-slate-700 pb-8">
       {/* Top View Switcher */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-sm">
         <div className="flex items-center gap-3">

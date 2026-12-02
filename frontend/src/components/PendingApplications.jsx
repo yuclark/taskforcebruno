@@ -201,7 +201,7 @@ export default function PendingApplications({ onRefresh }) {
   });
 
   return (
-    <div className="w-full max-w-7xl mx-auto space-y-5 text-xs text-slate-700 pb-8 text-left">
+    <div className="w-full space-y-5 text-xs text-slate-700 pb-8 text-left">
       {toastMessage.text && (
         <div
           role="status"

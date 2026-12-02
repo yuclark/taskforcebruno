@@ -279,7 +279,7 @@ export default function SupportAndVolunteers({ session }) {
   };
 
   return (
-    <div className="w-full max-w-7xl mx-auto space-y-6 sm:space-y-8 font-sans text-xs text-slate-700 pb-10 animate-fade-in text-left">
+    <div className="w-full space-y-6 sm:space-y-8 font-sans text-xs text-slate-700 pb-10 animate-fade-in text-left">
       {/* Header Banner */}
       <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 md:p-8 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-5">
         <div>

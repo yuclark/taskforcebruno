@@ -288,7 +288,7 @@ export default function AdoptionGallery({ session }) {
   const progressPercent = filteredPets.length > 0 ? ((safeIndex + 1) / filteredPets.length) * 100 : 0;
 
   return (
-    <div className="w-full max-w-6xl xl:max-w-7xl flex flex-col gap-5 text-xs text-zinc-700 dark:text-zinc-300 mx-auto pb-8">
+    <div className="w-full flex flex-col gap-5 text-xs text-zinc-700 dark:text-zinc-300 pb-8">
       {/* Compact Status Strip (no duplicate page title banner) */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-zinc-600 dark:text-zinc-400">

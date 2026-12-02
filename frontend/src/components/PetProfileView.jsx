@@ -77,7 +77,7 @@ export default function PetProfileView({ petId, onBackToScanner }) {
 
   if (loading) {
     return (
-      <div className="w-full max-w-4xl mx-auto py-16 px-4 text-center">
+      <div className="w-full py-16 px-4 text-center">
         <div className="bg-white rounded-2xl p-10 border border-slate-200 shadow-xs max-w-md mx-auto space-y-3">
           <div className="w-9 h-9 border-3 border-slate-200 border-t-[#5C0612] rounded-full animate-spin mx-auto" />
           <h4 className="text-sm font-bold text-slate-900">Loading Animal Profile</h4>
@@ -89,7 +89,7 @@ export default function PetProfileView({ petId, onBackToScanner }) {
 
   if (error || !petData) {
     return (
-      <div className="w-full max-w-4xl mx-auto py-12 px-4 text-center">
+      <div className="w-full py-12 px-4 text-center">
         <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-xs max-w-md mx-auto space-y-4">
           <div className="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center mx-auto">
             <AlertTriangle className="w-6 h-6" />
@@ -150,7 +150,7 @@ export default function PetProfileView({ petId, onBackToScanner }) {
   const hasValidExpiry = !Number.isNaN(expiryMs);
 
   return (
-    <div className="w-full max-w-4xl mx-auto pb-8 animate-fade-in text-slate-800 space-y-5 text-left">
+    <div className="w-full pb-8 animate-fade-in text-slate-800 space-y-5 text-left">
       {/* Top Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
         <button

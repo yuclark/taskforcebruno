@@ -443,7 +443,7 @@ export default function QRScannerView({ onProfileIdentified }) {
   );
 
   return (
-    <div className="w-full max-w-6xl xl:max-w-7xl mx-auto flex flex-col gap-5 pb-8 text-zinc-900 dark:text-zinc-100">
+    <div className="w-full flex flex-col gap-5 pb-8 text-zinc-900 dark:text-zinc-100">
       <p className="text-sm text-zinc-600 dark:text-zinc-400">
         Scan a companion&apos;s collar QR tag, upload a photo, or describe an untagged animal&apos;s appearance to locate its campus record.
       </p>

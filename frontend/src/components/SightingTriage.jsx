@@ -98,7 +98,7 @@ export default function SightingTriage({ session, onAdmitStray, onSummaryRefresh
 
   if (loading) {
     return (
-      <div className="w-full max-w-7xl mx-auto text-center p-16 font-mono text-xs text-slate-400 flex flex-col items-center gap-3">
+      <div className="w-full text-center p-16 font-mono text-xs text-slate-400 flex flex-col items-center gap-3">
         <div className="w-7 h-7 border-2 border-slate-200 border-t-[#5C0612] rounded-full animate-spin" />
         <span>Loading campus sighting reports...</span>
       </div>
@@ -129,7 +129,7 @@ export default function SightingTriage({ session, onAdmitStray, onSummaryRefresh
   const archivedCount = reports.filter((r) => r.status === 'Resolved').length;
 
   return (
-    <div className="w-full max-w-7xl mx-auto space-y-5 sm:space-y-6 text-xs text-slate-700 font-sans pb-8">
+    <div className="w-full space-y-5 sm:space-y-6 text-xs text-slate-700 font-sans pb-8">
       {/* Header Banner */}
       <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-left">
         <div>

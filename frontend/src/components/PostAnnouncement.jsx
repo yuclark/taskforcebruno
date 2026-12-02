@@ -89,7 +89,7 @@ export default function PostAnnouncement({ session }) {
   };
 
   return (
-    <div className="w-full max-w-7xl mx-auto space-y-5 sm:space-y-6 animate-fade-in font-sans text-xs text-slate-700 pb-8">
+    <div className="w-full space-y-5 sm:space-y-6 animate-fade-in font-sans text-xs text-slate-700 pb-8">
       {/* Header Banner */}
       <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-left">
         <div>

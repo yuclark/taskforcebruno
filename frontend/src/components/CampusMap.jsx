@@ -148,7 +148,7 @@ export default function CampusMap({
   const isCompact = mode === 'picker';
 
   return (
-    <div className={isCompact ? 'space-y-3' : 'w-full max-w-7xl mx-auto space-y-5 pb-8 animate-fade-in'}>
+    <div className={isCompact ? 'space-y-3' : 'w-full space-y-5 pb-8 animate-fade-in'}>
       {/* Compact Explorer Summary Bar (no duplicate banner card) */}
       {!isCompact && (
         <div className="flex flex-wrap items-center justify-between gap-3">
