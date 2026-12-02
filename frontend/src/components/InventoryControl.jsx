@@ -1,10 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import {
-  Package,
   AlertTriangle,
-  Utensils,
-  Stethoscope,
   RefreshCw,
   Trash2,
   MinusCircle,
@@ -494,65 +491,53 @@ export default function InventoryControl({
   );
 
   return (
-    <div className="w-full max-w-7xl mx-auto space-y-5 sm:space-y-6 text-xs text-slate-700 animate-fade-in pb-8 text-left font-sans">
-      {/* Stats Row */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 select-none">
-        <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm text-left">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-slate-500">Total Items</span>
-            <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700">
-              <Package className="w-4 h-4" />
-            </span>
-          </div>
-          <div className="text-xl sm:text-2xl font-bold text-slate-900 mt-2 tabular-nums">
+    <div className="w-full space-y-5 sm:space-y-6 text-xs text-slate-700 animate-fade-in pb-8 text-left font-sans">
+      {/* Architectural Stats Strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-[#E5E1D8] dark:divide-[#272730] bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl overflow-hidden select-none">
+        <div className="p-4 sm:p-5 text-left">
+          <span className="text-xs text-zinc-500 dark:text-zinc-400 block">Total Items</span>
+          <div className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100 mt-1 tabular-nums">
             {totalItemsCount}
           </div>
-          <p className="text-[11px] text-slate-400 mt-0.5">Tracked supplies</p>
+          <p className="text-[11px] text-zinc-500 mt-0.5">Tracked supplies</p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm text-left">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-slate-500">Low Stock</span>
+        <div className="p-4 sm:p-5 text-left">
+          <span className="text-xs text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
             <span
-              className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center ${
-                lowStockItems.length > 0
-                  ? 'bg-rose-50 text-rose-600 border border-rose-200'
-                  : 'bg-emerald-50 text-emerald-600 border border-emerald-200'
+              className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                lowStockItems.length > 0 ? 'bg-rose-500' : 'bg-emerald-500'
               }`}
-            >
-              <AlertTriangle className="w-4 h-4" />
-            </span>
-          </div>
-          <div className="text-xl sm:text-2xl font-bold text-slate-900 mt-2 tabular-nums">
+              aria-hidden="true"
+            />
+            Low Stock
+          </span>
+          <div
+            className={`text-2xl font-semibold mt-1 tabular-nums ${
+              lowStockItems.length > 0
+                ? 'text-rose-600 dark:text-rose-400'
+                : 'text-zinc-900 dark:text-zinc-100'
+            }`}
+          >
             {lowStockItems.length}
           </div>
-          <p className="text-[11px] text-slate-400 mt-0.5">At or below alert limit</p>
+          <p className="text-[11px] text-zinc-500 mt-0.5">At or below alert limit</p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm text-left">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-slate-500">Food &amp; Rations</span>
-            <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amber-50 text-amber-600 border border-amber-200/70 flex items-center justify-center">
-              <Utensils className="w-4 h-4" />
-            </span>
-          </div>
-          <div className="text-xl sm:text-2xl font-bold text-slate-900 mt-2 tabular-nums">
+        <div className="p-4 sm:p-5 text-left">
+          <span className="text-xs text-zinc-500 dark:text-zinc-400 block">Food &amp; Rations</span>
+          <div className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100 mt-1 tabular-nums">
             {totalFoodItems.length}
           </div>
-          <p className="text-[11px] text-slate-400 mt-0.5">Feeding stock</p>
+          <p className="text-[11px] text-zinc-500 mt-0.5">Feeding stock</p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm text-left">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-slate-500">Medical Supplies</span>
-            <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-50 text-blue-600 border border-blue-200/70 flex items-center justify-center">
-              <Stethoscope className="w-4 h-4" />
-            </span>
-          </div>
-          <div className="text-xl sm:text-2xl font-bold text-slate-900 mt-2 tabular-nums">
+        <div className="p-4 sm:p-5 text-left">
+          <span className="text-xs text-zinc-500 dark:text-zinc-400 block">Medical Supplies</span>
+          <div className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100 mt-1 tabular-nums">
             {totalMedicalItems.length}
           </div>
-          <p className="text-[11px] text-slate-400 mt-0.5">Vaccines &amp; first aid</p>
+          <p className="text-[11px] text-zinc-500 mt-0.5">Vaccines &amp; first aid</p>
         </div>
       </div>
 
@@ -682,23 +667,20 @@ export default function InventoryControl({
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <div className="font-bold text-slate-900 text-sm">{item.item_name}</div>
-                          <div className="flex items-center gap-2 mt-1 flex-wrap">
-                            <span className="text-[10px] font-mono text-slate-400">SKU #{item.item_id}</span>
-                            <span
-                              className={`px-2 py-0.5 rounded-md text-[10px] font-bold font-mono border ${
-                                item.category === 'Food'
-                                  ? 'bg-amber-50 text-amber-800 border-amber-200'
-                                  : item.category === 'Medical'
-                                  ? 'bg-blue-50 text-blue-800 border-blue-200'
-                                  : 'bg-slate-100 text-slate-700 border-slate-200'
-                              }`}
-                            >
+                          <div className="flex items-center gap-2 mt-1 flex-wrap text-xs">
+                            <span className="text-[11px] font-mono text-zinc-500">SKU #{item.item_id}</span>
+                            <span className="text-zinc-300 dark:text-zinc-700" aria-hidden="true">&middot;</span>
+                            <span className="font-medium text-zinc-600 dark:text-zinc-400">
                               {item.category}
                             </span>
                             {isLow && (
-                              <span className="px-1.5 py-0.5 rounded text-[9px] font-bold font-mono bg-rose-50 text-rose-700 border border-rose-200">
-                                LOW STOCK (&le;{item.min_threshold ?? 10})
-                              </span>
+                              <>
+                                <span className="text-zinc-300 dark:text-zinc-700" aria-hidden="true">&middot;</span>
+                                <span className="inline-flex items-center gap-1.5 text-rose-600 dark:text-rose-400 font-medium">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" aria-hidden="true" />
+                                  Low Stock (&le;{item.min_threshold ?? 10})
+                                </span>
+                              </>
                             )}
                           </div>
                         </div>
@@ -752,13 +734,13 @@ export default function InventoryControl({
               <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-slate-50 text-slate-500 border-b border-slate-200 uppercase tracking-wider font-semibold text-[10px]">
-                      <th className="px-3.5 py-3">Item</th>
-                      <th className="px-3 py-3">Category</th>
-                      <th className="px-3 py-3">Stock Level</th>
-                      <th className="px-3 py-3 hidden xl:table-cell">Supplier / Donor</th>
-                      <th className="px-3 py-3">Expiration</th>
-                      <th className="px-3.5 py-3 text-right">Actions</th>
+                    <tr className="bg-[#FAF9F6] dark:bg-[#121216] text-zinc-500 dark:text-zinc-400 border-b border-[#E5E1D8] dark:border-[#272730] font-medium text-xs">
+                      <th className="px-4 py-3 font-medium">Item</th>
+                      <th className="px-3 py-3 font-medium">Category</th>
+                      <th className="px-3 py-3 font-medium">Stock Level</th>
+                      <th className="px-3 py-3 font-medium hidden xl:table-cell">Supplier / Donor</th>
+                      <th className="px-3 py-3 font-medium">Expiration</th>
+                      <th className="px-4 py-3 font-medium text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 text-slate-700">
@@ -767,41 +749,32 @@ export default function InventoryControl({
                       return (
                         <React.Fragment key={item.item_id}>
                           <tr className="hover:bg-slate-50/50 font-medium text-xs transition-colors">
-                            <td className="px-3.5 py-3 max-w-[240px]">
-                              <div className="font-bold text-slate-900 text-xs sm:text-sm leading-snug break-words">
+                            <td className="px-4 py-3 max-w-[280px]">
+                              <div className="font-semibold text-zinc-900 dark:text-zinc-100 text-xs sm:text-sm leading-snug break-words">
                                 {item.item_name}
                               </div>
-                              <div className="flex flex-wrap items-center gap-x-2 text-[10px] font-mono text-slate-400 mt-0.5">
+                              <div className="flex flex-wrap items-center gap-x-2 text-[11px] font-mono text-zinc-500 mt-0.5">
                                 <span>SKU #{item.item_id}</span>
                                 <span className="xl:hidden font-sans truncate max-w-[160px]">
                                   &bull; {item.supplier_donor || 'Campus General Fund'}
                                 </span>
                               </div>
                             </td>
-                            <td className="px-3 py-3 whitespace-nowrap">
-                              <span
-                                className={`px-2 py-0.5 rounded-lg text-[10px] font-bold font-mono border ${
-                                  item.category === 'Food'
-                                    ? 'bg-amber-50 text-amber-800 border-amber-200'
-                                    : item.category === 'Medical'
-                                    ? 'bg-blue-50 text-blue-800 border-blue-200'
-                                    : 'bg-slate-100 text-slate-700 border-slate-200'
-                                }`}
-                              >
-                                {item.category}
-                              </span>
+                            <td className="px-3 py-3 whitespace-nowrap text-zinc-600 dark:text-zinc-400 font-medium">
+                              {item.category}
                             </td>
                             <td className="px-3 py-3 whitespace-nowrap">
-                              <div className="flex flex-wrap items-center gap-1.5">
-                                <span className="font-mono font-bold text-slate-900 text-sm">{item.quantity}</span>
-                                <span className="text-[11px] text-slate-400 font-sans">{item.unit}</span>
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-mono font-semibold text-zinc-900 dark:text-zinc-100 text-sm tabular-nums">{item.quantity}</span>
+                                <span className="text-xs text-zinc-500 font-sans">{item.unit}</span>
                                 {isLow && (
-                                  <span className="px-1.5 py-0.5 rounded text-[9px] font-bold font-mono bg-rose-50 text-rose-700 border border-rose-200">
-                                    LOW
+                                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" aria-hidden="true" />
+                                    Low Stock
                                   </span>
                                 )}
                               </div>
-                              <span className="text-[10px] font-mono text-slate-400 block mt-0.5">
+                              <span className="text-[11px] font-mono text-zinc-500 block mt-0.5 tabular-nums">
                                 Min: &le;{item.min_threshold ?? 10} {item.unit}
                               </span>
                             </td>

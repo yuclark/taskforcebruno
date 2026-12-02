@@ -341,37 +341,48 @@ export default function PetListings({
     ? sortedLocationsData
     : sortedLocationsData.slice(0, 4);
 
-  const renderClassificationBadge = (pet) => (
-    <span
-      className={`px-2 py-0.5 rounded-md font-medium text-[11px] border ${
-        pet.adoption_status === 'Adopted'
-          ? 'bg-zinc-100 text-zinc-700 border-zinc-200'
-          : isStrayPet(pet)
-          ? 'bg-stone-100 text-stone-700 border-stone-200'
-          : isCampusPet(pet.pet_type) || isCampusPet(pet.adoption_status)
-          ? 'bg-[#6B0F1A]/8 text-[#6B0F1A] border-[#6B0F1A]/20'
-          : 'bg-amber-50 text-amber-800 border-amber-200'
-      }`}
-    >
-      {pet.adoption_status === 'Adopted' ? 'Adopted' : getCanonicalClassification(pet)}
-    </span>
-  );
+  const renderClassificationBadge = (pet) => {
+    const label = pet.adoption_status === 'Adopted' ? 'Adopted' : getCanonicalClassification(pet);
+    const toneClass =
+      pet.adoption_status === 'Adopted'
+        ? 'text-zinc-500 dark:text-zinc-400'
+        : isStrayPet(pet)
+        ? 'text-zinc-600 dark:text-zinc-400'
+        : isCampusPet(pet.pet_type) || isCampusPet(pet.adoption_status)
+        ? 'text-[#6B0F1A] dark:text-[#DFBE6F]'
+        : 'text-zinc-800 dark:text-zinc-200';
 
-  const renderStatusBadge = (pet) =>
-    isPetQuarantined(pet) ? (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-300">
-        <span className="w-1.5 h-1.5 rounded-full bg-rose-600" />
-        Quarantine (RA 9482)
-      </span>
-    ) : (
-      <span
-        className={`inline-block px-2.5 py-0.5 rounded-md text-[10px] font-semibold border ${getVaccinationBadgeStyles(
-          pet.vaccination_status
-        )}`}
-      >
-        {pet.vaccination_status || 'Not Vaccinated'}
+    return <span className={`text-xs font-medium ${toneClass}`}>{label}</span>;
+  };
+
+  const renderStatusBadge = (pet) => {
+    if (isPetQuarantined(pet)) {
+      return (
+        <span className="inline-flex items-center gap-2 text-xs font-medium text-rose-700 dark:text-rose-400">
+          <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" aria-hidden="true" />
+          Quarantine (RA 9482)
+        </span>
+      );
+    }
+
+    const label = pet.vaccination_status || 'Not Vaccinated';
+    const lower = label.toLowerCase();
+    const isFull = lower.includes('fully');
+    const isPartial = lower.includes('core') || lower.includes('partial');
+    const dotClass = isFull ? 'bg-emerald-500' : isPartial ? 'bg-amber-500' : 'bg-rose-500';
+    const textClass = isFull
+      ? 'text-zinc-700 dark:text-zinc-200'
+      : isPartial
+      ? 'text-amber-700 dark:text-amber-300'
+      : 'text-rose-600 dark:text-rose-400';
+
+    return (
+      <span className={`inline-flex items-center gap-2 text-xs font-medium ${textClass}`}>
+        <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dotClass}`} aria-hidden="true" />
+        {label}
       </span>
     );
+  };
 
   const renderExpandedDetails = (pet) => {
     const detail = expandedPetData?.pet_id === pet.pet_id ? expandedPetData : pet;
@@ -801,8 +812,9 @@ export default function PetListings({
                           {pet.species} &bull; {pet.breed || 'Mix'} &bull;{' '}
                           {normalizeCampusLocation(pet.found_near, pet.pet_id)}
                         </p>
-                        <div className="flex flex-wrap gap-1.5 pt-0.5">
+                        <div className="flex flex-wrap items-center gap-2 pt-0.5">
                           {renderClassificationBadge(pet)}
+                          <span className="text-zinc-300 dark:text-zinc-700" aria-hidden="true">&middot;</span>
                           {renderStatusBadge(pet)}
                         </div>
                       </div>
@@ -826,44 +838,44 @@ export default function PetListings({
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50/70 text-slate-500 border-b border-slate-200 uppercase tracking-wider font-semibold text-[10px] select-none">
+                <tr className="bg-[#FAF9F6] dark:bg-[#121216] text-zinc-500 dark:text-zinc-400 border-b border-[#E5E1D8] dark:border-[#272730] font-medium text-xs select-none">
                   <th
-                    className="px-3 py-3 cursor-pointer hover:bg-slate-100 whitespace-nowrap"
+                    className="px-4 py-3 font-medium cursor-pointer hover:bg-slate-100 whitespace-nowrap"
                     onClick={() => requestSortAction('pet_id')}
                   >
                     Pet ID {renderSortArrow('pet_id')}
                   </th>
                   <th
-                    className="px-3 py-3 cursor-pointer hover:bg-slate-100 whitespace-nowrap"
+                    className="px-4 py-3 font-medium cursor-pointer hover:bg-slate-100 whitespace-nowrap"
                     onClick={() => requestSortAction('name')}
                   >
                     Name {renderSortArrow('name')}
                   </th>
                   <th
-                    className="px-3 py-3 cursor-pointer hover:bg-slate-100 whitespace-nowrap"
+                    className="px-4 py-3 font-medium cursor-pointer hover:bg-slate-100 whitespace-nowrap"
                     onClick={() => requestSortAction('pet_type')}
                   >
                     Classification {renderSortArrow('pet_type')}
                   </th>
                   <th
-                    className="px-3 py-3 cursor-pointer hover:bg-slate-100 whitespace-nowrap"
+                    className="px-4 py-3 font-medium cursor-pointer hover:bg-slate-100 whitespace-nowrap"
                     onClick={() => requestSortAction('species')}
                   >
                     Species / Breed {renderSortArrow('species')}
                   </th>
                   <th
-                    className="px-3 py-3 cursor-pointer hover:bg-slate-100 whitespace-nowrap"
+                    className="px-4 py-3 font-medium cursor-pointer hover:bg-slate-100 whitespace-nowrap"
                     onClick={() => requestSortAction('weight')}
                   >
                     Weight {renderSortArrow('weight')}
                   </th>
                   <th
-                    className="px-3 py-3 cursor-pointer hover:bg-slate-100 whitespace-nowrap"
+                    className="px-4 py-3 font-medium cursor-pointer hover:bg-slate-100 whitespace-nowrap"
                     onClick={() => requestSortAction('found_near')}
                   >
                     Campus Zone {renderSortArrow('found_near')}
                   </th>
-                  <th className="px-3 py-3 text-center whitespace-nowrap">Health Status</th>
+                  <th className="px-4 py-3 font-medium whitespace-nowrap">Health Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -875,7 +887,7 @@ export default function PetListings({
                         expandedPetId === pet.pet_id ? 'bg-slate-50' : 'hover:bg-slate-50/70'
                       }`}
                     >
-                      <td className="px-3 py-3 font-mono font-bold text-[#5C0612] whitespace-nowrap">
+                      <td className="px-4 py-3 font-mono font-semibold text-[#5C0612] whitespace-nowrap">
                         <span className="inline-flex items-center gap-1.5">
                           <ChevronRight
                             className={`w-3.5 h-3.5 text-slate-400 transition-transform ${
@@ -885,16 +897,16 @@ export default function PetListings({
                           {pet.pet_id}
                         </span>
                       </td>
-                      <td className="px-3 py-3 font-semibold text-slate-900 text-sm whitespace-nowrap">{pet.name}</td>
-                      <td className="px-3 py-3 whitespace-nowrap">{renderClassificationBadge(pet)}</td>
-                      <td className="px-3 py-3 text-slate-600">
+                      <td className="px-4 py-3 font-semibold text-slate-900 text-sm whitespace-nowrap">{pet.name}</td>
+                      <td className="px-4 py-3 whitespace-nowrap">{renderClassificationBadge(pet)}</td>
+                      <td className="px-4 py-3 text-slate-600">
                         {pet.species} &bull; {pet.breed || 'Mix'}
                       </td>
-                      <td className="px-3 py-3 font-mono text-slate-600 whitespace-nowrap">{pet.weight || 'N/A'}</td>
-                      <td className="px-3 py-3 text-slate-600 truncate max-w-[140px]">
+                      <td className="px-4 py-3 font-mono text-slate-600 whitespace-nowrap tabular-nums">{pet.weight || 'N/A'}</td>
+                      <td className="px-4 py-3 text-slate-600 truncate max-w-[260px]">
                         {normalizeCampusLocation(pet.found_near, pet.pet_id)}
                       </td>
-                      <td className="px-3 py-3 text-center whitespace-nowrap">{renderStatusBadge(pet)}</td>
+                      <td className="px-4 py-3 whitespace-nowrap">{renderStatusBadge(pet)}</td>
                     </tr>
 
                     {expandedPetId === pet.pet_id && (

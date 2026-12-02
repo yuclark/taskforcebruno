@@ -10,7 +10,6 @@ import {
   MoreVertical,
   RotateCw,
   Search,
-  ShieldCheck,
   Siren,
   X,
 } from 'lucide-react';
@@ -283,7 +282,7 @@ export default function NewsfeedView({ session }) {
 
   if (loading) {
     return (
-      <div className="w-full max-w-6xl mx-auto space-y-4">
+      <div className="w-full space-y-4">
         {[1, 2, 3].map((idx) => (
           <div
             key={idx}
@@ -370,7 +369,7 @@ export default function NewsfeedView({ session }) {
   ];
 
   return (
-    <div className="w-full max-w-6xl xl:max-w-7xl mx-auto font-sans antialiased flex flex-col gap-4 pb-8">
+    <div className="w-full font-sans antialiased flex flex-col gap-4 pb-8">
       {loadError && (
         <div className="p-4 bg-rose-50 border border-rose-200 text-rose-900 rounded-2xl flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 font-medium">
@@ -405,9 +404,9 @@ export default function NewsfeedView({ session }) {
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px] gap-6 items-start">
         {/* Main Feed Stream */}
-        <div className="lg:col-span-8 w-full flex flex-col gap-4">
+        <div className="w-full min-w-0 flex flex-col gap-4">
           {/* Unified Filter & Search Bar */}
           <div className="bg-white dark:bg-[#16161B] rounded-xl border border-[#E5E1D8] dark:border-[#272730] p-3.5 space-y-3">
             <div className="flex items-center justify-between gap-2">
@@ -648,27 +647,40 @@ export default function NewsfeedView({ session }) {
                           </div>
 
                           {/* Calm Tag + Location Sub-row */}
-                          <div className="flex items-center gap-1.5 mt-1 flex-wrap">
-                            <span
-                              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide border shrink-0 ${
-                                isUrgent
-                                  ? 'bg-rose-600 text-white border-rose-700'
-                                  : isAnnouncement
-                                  ? 'bg-amber-50 text-amber-900 border-amber-200'
-                                  : 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                              }`}
-                            >
-                              {isUrgent && <Siren className="w-2.5 h-2.5 shrink-0" />}
-                              <span>{(item.badge_text || '').replace('🚨', '').trim()}</span>
-                            </span>
+                          <div className="flex items-center gap-2 mt-1 flex-wrap text-xs">
+                            {isUrgent ? (
+                              <span className="inline-flex items-center gap-1.5 text-rose-700 dark:text-rose-400 font-semibold shrink-0">
+                                <span className="w-1.5 h-1.5 rounded-full bg-rose-600 shrink-0" aria-hidden="true" />
+                                <span>{(item.badge_text || '').replace('🚨', '').trim()}</span>
+                              </span>
+                            ) : (
+                              <span
+                                className={`inline-flex items-center gap-1.5 font-medium shrink-0 ${
+                                  isAnnouncement
+                                    ? 'text-amber-800 dark:text-[#DFBE6F]'
+                                    : 'text-emerald-700 dark:text-emerald-400'
+                                }`}
+                              >
+                                <span
+                                  className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                                    isAnnouncement ? 'bg-amber-500' : 'bg-emerald-500'
+                                  }`}
+                                  aria-hidden="true"
+                                />
+                                <span>{(item.badge_text || '').replace('🚨', '').trim()}</span>
+                              </span>
+                            )}
 
                             {item.meta_details && (
-                              <span className="inline-flex items-center gap-1 text-[11px] text-slate-500 bg-slate-50 px-2 py-0.5 rounded-full border border-slate-200/70 max-w-full">
-                                <MapPin className="w-3 h-3 text-[#5C0612] shrink-0" />
-                                <span className="truncate max-w-[180px] sm:max-w-[260px]">
-                                  {item.meta_details}
+                              <>
+                                <span className="text-zinc-300 dark:text-zinc-700" aria-hidden="true">&middot;</span>
+                                <span className="inline-flex items-center gap-1 text-zinc-500 dark:text-zinc-400 max-w-full">
+                                  <MapPin className="w-3 h-3 text-zinc-400 dark:text-zinc-500 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                                  <span className="truncate max-w-[200px] sm:max-w-[320px]">
+                                    {item.meta_details}
+                                  </span>
                                 </span>
-                              </span>
+                              </>
                             )}
                           </div>
                         </div>
@@ -796,7 +808,7 @@ export default function NewsfeedView({ session }) {
                           <img
                             src={imgSrc}
                             alt={item.title || 'Campus update'}
-                            className="w-full max-h-[340px] sm:max-h-[440px] h-auto object-cover sm:object-contain tfb-img-frame transition-transform duration-200 group-hover:scale-[1.01]"
+                            className="w-full max-h-[460px] object-cover tfb-img-frame transition-transform duration-200 group-hover:scale-[1.01]"
                             loading="lazy"
                           />
                           <span className="absolute bottom-2.5 right-2.5 bg-black/65 backdrop-blur-sm text-white text-[11px] px-2.5 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity">
@@ -1039,7 +1051,7 @@ export default function NewsfeedView({ session }) {
         </div>
 
         {/* Clean Right Sidebar (Desktop Only) */}
-        <aside className="hidden lg:block lg:col-span-4 space-y-4 w-full text-left lg:sticky lg:top-4">
+        <aside className="hidden lg:block space-y-4 w-full text-left lg:sticky lg:top-4">
           <div className="bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl overflow-hidden">
             <div className="px-4 py-3.5 border-b border-[#E5E1D8] dark:border-[#272730]">
               <h4 className="font-semibold text-zinc-900 dark:text-zinc-100 text-sm">
@@ -1073,12 +1085,9 @@ export default function NewsfeedView({ session }) {
           </div>
 
           <div className="bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl p-4 text-xs space-y-3">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#6B0F1A] dark:text-[#DFBE6F] shrink-0" aria-hidden="true" />
-              <h5 className="font-semibold text-zinc-900 dark:text-zinc-100 text-sm">
-                Community Standards
-              </h5>
-            </div>
+            <h5 className="font-semibold text-zinc-900 dark:text-zinc-100 text-sm">
+              Community Standards
+            </h5>
 
             <ul className="space-y-2.5 text-zinc-600 dark:text-zinc-400 border-t border-[#E5E1D8] dark:border-[#272730] pt-3 leading-relaxed">
               <li>

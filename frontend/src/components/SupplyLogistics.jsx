@@ -1,16 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import {
-  Package,
-  AlertTriangle,
-  Clock,
-  LayoutGrid,
   RefreshCw,
-  Cat,
-  Dog,
-  CheckCircle2,
   AlertCircle,
-  BarChart3,
-  PieChart,
 } from 'lucide-react';
 import { apiGet } from '../lib/api';
 
@@ -145,14 +136,14 @@ export default function SupplyLogistics() {
   }
 
   return (
-    <div className="w-full max-w-6xl xl:max-w-7xl bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl p-4 sm:p-6 space-y-6 animate-fade-in mx-auto text-zinc-700 dark:text-zinc-300">
+    <div className="w-full bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl p-4 sm:p-6 space-y-6 animate-fade-in text-zinc-700 dark:text-zinc-300">
       {/* Clean Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-[#ECE8E1] dark:border-[#24242C] pb-4 gap-3">
         <div>
           <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
             Campus Supplies &amp; Rations
           </h2>
-          <p className="text-xs sm:text-sm text-zinc-500 mt-0.5 max-w-2xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-zinc-500 mt-0.5 leading-relaxed">
             Current inventory balances, low-stock alerts, and food reserves supporting CIT-U campus animal care.
           </p>
         </div>
@@ -162,13 +153,13 @@ export default function SupplyLogistics() {
           onClick={() => fetchLiveLogistics()}
           className="inline-flex items-center gap-1.5 h-9 px-3.5 border border-[#E5E1D8] dark:border-[#2C2C36] text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:bg-[#F1EFEA] dark:hover:bg-[#1E1E25] bg-white dark:bg-[#1B1B21] rounded-lg transition-colors shrink-0 whitespace-nowrap"
         >
-          <RefreshCw className="w-3.5 h-3.5 text-zinc-500" aria-hidden="true" />
+          <RefreshCw className="w-3.5 h-3.5 text-zinc-500" strokeWidth={1.75} aria-hidden="true" />
           <span>Refresh Stock</span>
         </button>
       </div>
 
       {loadError && (
-        <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-2xl flex items-center justify-between gap-3 text-xs text-rose-800">
+        <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-xl flex items-center justify-between gap-3 text-xs text-rose-800">
           <div className="flex items-center gap-2 font-medium">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{loadError}</span>
@@ -176,128 +167,110 @@ export default function SupplyLogistics() {
           <button
             type="button"
             onClick={() => fetchLiveLogistics()}
-            className="px-3 py-1 bg-white border border-rose-200 rounded-lg font-bold hover:bg-rose-100 shrink-0"
+            className="px-3 py-1 bg-white border border-rose-200 rounded-lg font-semibold hover:bg-rose-100 shrink-0"
           >
             Retry
           </button>
         </div>
       )}
 
-      {/* KPI Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between gap-2">
-          <div>
-            <span className="text-[11px] font-semibold text-slate-500">Total Items</span>
-            <p className="text-xl sm:text-2xl font-bold text-slate-900 mt-1 tabular-nums">{inventory.length}</p>
-          </div>
-          <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
-            <Package className="w-5 h-5" />
-          </div>
+      {/* Architectural KPI Summary Strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-[#E5E1D8] dark:divide-[#272730] bg-[#FAF9F6] dark:bg-[#121216] border border-[#E5E1D8] dark:border-[#272730] rounded-xl overflow-hidden">
+        <div className="p-4 text-left">
+          <span className="text-xs text-zinc-500 dark:text-zinc-400 block">Total Items</span>
+          <p className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100 mt-1 tabular-nums">
+            {inventory.length}
+          </p>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between gap-2">
-          <div>
-            <span className="text-[11px] font-semibold text-slate-500">Low Stock</span>
-            <p
-              className={`text-xl sm:text-2xl font-bold mt-1 tabular-nums ${
-                lowStockAlertsCount > 0 ? 'text-rose-600' : 'text-slate-900'
+        <div className="p-4 text-left">
+          <span className="text-xs text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+            <span
+              className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                lowStockAlertsCount > 0 ? 'bg-rose-500' : 'bg-emerald-500'
               }`}
-            >
-              {lowStockAlertsCount}
-            </p>
-          </div>
-          <div
-            className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+              aria-hidden="true"
+            />
+            Low Stock
+          </span>
+          <p
+            className={`text-2xl font-semibold mt-1 tabular-nums ${
               lowStockAlertsCount > 0
-                ? 'bg-rose-50 text-rose-600 border border-rose-200'
-                : 'bg-emerald-50 text-emerald-600 border border-emerald-200'
+                ? 'text-rose-600 dark:text-rose-400'
+                : 'text-zinc-900 dark:text-zinc-100'
             }`}
           >
-            <AlertTriangle className="w-5 h-5" />
-          </div>
+            {lowStockAlertsCount}
+          </p>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between gap-2">
-          <div>
-            <span className="text-[11px] font-semibold text-slate-500">Expiring (&le;90d)</span>
-            <p
-              className={`text-xl sm:text-2xl font-bold mt-1 tabular-nums ${
-                expiringSoonCount > 0 ? 'text-amber-600' : 'text-slate-900'
+        <div className="p-4 text-left">
+          <span className="text-xs text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+            <span
+              className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                expiringSoonCount > 0 ? 'bg-amber-500' : 'bg-zinc-400 dark:bg-zinc-600'
               }`}
-            >
-              {expiringSoonCount}
-            </p>
-          </div>
-          <div
-            className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+              aria-hidden="true"
+            />
+            Expiring (&le;90d)
+          </span>
+          <p
+            className={`text-2xl font-semibold mt-1 tabular-nums ${
               expiringSoonCount > 0
-                ? 'bg-amber-50 text-amber-600 border border-amber-200'
-                : 'bg-slate-100 text-slate-500'
+                ? 'text-amber-600 dark:text-amber-400'
+                : 'text-zinc-900 dark:text-zinc-100'
             }`}
           >
-            <Clock className="w-5 h-5" />
-          </div>
+            {expiringSoonCount}
+          </p>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between gap-2">
-          <div>
-            <span className="text-[11px] font-semibold text-slate-500">Categories</span>
-            <p className="text-xl sm:text-2xl font-bold text-slate-900 mt-1 tabular-nums">{activeCategoryCount}</p>
-          </div>
-          <div className="w-10 h-10 rounded-xl bg-[#5C0612]/10 text-[#5C0612] border border-[#5C0612]/15 flex items-center justify-center shrink-0">
-            <LayoutGrid className="w-5 h-5" />
-          </div>
+        <div className="p-4 text-left">
+          <span className="text-xs text-zinc-500 dark:text-zinc-400 block">Categories</span>
+          <p className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100 mt-1 tabular-nums">
+            {activeCategoryCount}
+          </p>
         </div>
       </div>
 
       {/* Food Reserves */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-slate-50/70 p-4 rounded-2xl border border-slate-200/80 space-y-2.5">
+        <div className="bg-[#FAF9F6] dark:bg-[#121216] p-4 rounded-xl border border-[#E5E1D8] dark:border-[#272730] space-y-2.5">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-[#5C0612]/10 text-[#5C0612] flex items-center justify-center">
-                <Cat className="w-4 h-4" />
-              </div>
-              <span className="text-xs font-bold text-slate-900">Cat Food Reserves</span>
-            </div>
-            <span className="text-[11px] text-slate-400 font-medium">In Stock</span>
+            <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Cat Food Reserves</span>
+            <span className="text-xs text-zinc-500">In Stock</span>
           </div>
           <div className="flex flex-wrap gap-2 pt-0.5">
             {Object.keys(foodBreakdown.cat).length === 0 ? (
-              <p className="text-slate-400 text-xs">No active cat food stock logged.</p>
+              <p className="text-zinc-500 text-xs">No active cat food stock logged.</p>
             ) : (
               Object.entries(foodBreakdown.cat).map(([unit, qty]) => (
                 <div
                   key={unit}
-                  className="bg-white border border-slate-200 rounded-xl px-3.5 py-2 shadow-sm text-slate-900 font-bold text-sm tabular-nums"
+                  className="bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-lg px-3.5 py-2 text-zinc-900 dark:text-zinc-100 font-semibold text-sm tabular-nums"
                 >
-                  {qty} <span className="text-xs text-slate-500 font-normal">{unit}</span>
+                  {qty} <span className="text-xs text-zinc-500 font-normal">{unit}</span>
                 </div>
               ))
             )}
           </div>
         </div>
 
-        <div className="bg-slate-50/70 p-4 rounded-2xl border border-slate-200/80 space-y-2.5">
+        <div className="bg-[#FAF9F6] dark:bg-[#121216] p-4 rounded-xl border border-[#E5E1D8] dark:border-[#272730] space-y-2.5">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
-                <Dog className="w-4 h-4" />
-              </div>
-              <span className="text-xs font-bold text-slate-900">Dog Food Reserves</span>
-            </div>
-            <span className="text-[11px] text-slate-400 font-medium">In Stock</span>
+            <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Dog Food Reserves</span>
+            <span className="text-xs text-zinc-500">In Stock</span>
           </div>
           <div className="flex flex-wrap gap-2 pt-0.5">
             {Object.keys(foodBreakdown.dog).length === 0 ? (
-              <p className="text-slate-400 text-xs">No active dog food stock logged.</p>
+              <p className="text-zinc-500 text-xs">No active dog food stock logged.</p>
             ) : (
               Object.entries(foodBreakdown.dog).map(([unit, qty]) => (
                 <div
                   key={unit}
-                  className="bg-white border border-slate-200 rounded-xl px-3.5 py-2 shadow-sm text-slate-900 font-bold text-sm tabular-nums"
+                  className="bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-lg px-3.5 py-2 text-zinc-900 dark:text-zinc-100 font-semibold text-sm tabular-nums"
                 >
-                  {qty} <span className="text-xs text-slate-500 font-normal">{unit}</span>
+                  {qty} <span className="text-xs text-zinc-500 font-normal">{unit}</span>
                 </div>
               ))
             )}
@@ -307,21 +280,16 @@ export default function SupplyLogistics() {
 
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-1">
-        <div className="lg:col-span-7 border border-slate-200/80 rounded-2xl p-5 bg-white shadow-sm flex flex-col justify-between">
-          <div className="flex items-center gap-2.5 mb-4 border-b border-slate-100 pb-3">
-            <div className="w-8 h-8 rounded-xl bg-[#5C0612]/10 text-[#5C0612] flex items-center justify-center">
-              <BarChart3 className="w-4 h-4" />
-            </div>
-            <div>
-              <h3 className="text-sm font-bold text-slate-900">Stock Levels vs. Alert Limits</h3>
-              <p className="text-[11px] text-slate-400">
-                Current quantities compared with minimum restock thresholds.
-              </p>
-            </div>
+        <div className="lg:col-span-7 border border-[#E5E1D8] dark:border-[#272730] rounded-xl p-5 bg-white dark:bg-[#16161B] flex flex-col justify-between">
+          <div className="mb-4 border-b border-[#ECE8E1] dark:border-[#24242C] pb-3">
+            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Stock Levels vs. Alert Limits</h3>
+            <p className="text-xs text-zinc-500 mt-0.5">
+              Current quantities compared with minimum restock thresholds.
+            </p>
           </div>
 
           {inventory.length === 0 ? (
-            <div className="text-center text-slate-400 text-xs my-auto py-12">
+            <div className="text-center text-zinc-500 text-xs my-auto py-12">
               No inventory entries logged yet.
             </div>
           ) : (
@@ -335,24 +303,21 @@ export default function SupplyLogistics() {
                 return (
                   <div key={item.item_id} className="space-y-1">
                     <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="font-medium text-slate-800 truncate" title={item.item_name}>
+                      <span className="font-medium text-zinc-800 dark:text-zinc-200 truncate" title={item.item_name}>
                         {item.item_name}
                       </span>
                       <div className="flex items-center gap-2 shrink-0 tabular-nums">
-                        <span className={`font-bold ${isDeficit ? 'text-rose-600' : 'text-slate-900'}`}>
+                        <span className={`font-semibold ${isDeficit ? 'text-rose-600 dark:text-rose-400' : 'text-zinc-900 dark:text-zinc-100'}`}>
                           {qty} {item.unit || 'units'}
                         </span>
-                        <span className="text-[10px] text-slate-400">(Min: {threshold})</span>
-                        {isDeficit && (
-                          <AlertCircle className="w-3.5 h-3.5 text-rose-600 shrink-0" aria-label="Low stock" />
-                        )}
+                        <span className="text-[11px] text-zinc-500">Min {threshold}</span>
                       </div>
                     </div>
-                    <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                    <div className="w-full bg-[#F1EFEA] dark:bg-[#24242C] h-1.5 rounded-full overflow-hidden">
                       <div
                         style={{ width: `${widthPct}%` }}
                         className={`h-full rounded-full transition-colors duration-500 ${
-                          isDeficit ? 'bg-rose-500' : 'bg-[#5C0612]'
+                          isDeficit ? 'bg-rose-500' : 'bg-[#6B0F1A] dark:bg-[#DFBE6F]'
                         }`}
                       />
                     </div>
@@ -363,15 +328,10 @@ export default function SupplyLogistics() {
           )}
         </div>
 
-        <div className="lg:col-span-5 border border-slate-200/80 rounded-2xl p-5 bg-white shadow-sm flex flex-col justify-between">
-          <div className="flex items-center gap-2.5 border-b border-slate-100 pb-3">
-            <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-700 border border-amber-200/60 flex items-center justify-center">
-              <PieChart className="w-4 h-4" />
-            </div>
-            <div>
-              <h3 className="text-sm font-bold text-slate-900">Category Distribution</h3>
-              <p className="text-[11px] text-slate-400">Active catalog share and unit totals.</p>
-            </div>
+        <div className="lg:col-span-5 border border-[#E5E1D8] dark:border-[#272730] rounded-xl p-5 bg-white dark:bg-[#16161B] flex flex-col justify-between">
+          <div className="border-b border-[#ECE8E1] dark:border-[#24242C] pb-3">
+            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Category Distribution</h3>
+            <p className="text-xs text-zinc-500 mt-0.5">Active catalog share and unit totals.</p>
           </div>
 
           <div className="space-y-4 my-auto py-4">
@@ -379,28 +339,28 @@ export default function SupplyLogistics() {
               {
                 name: 'Cat Food Rations',
                 key: 'Cat Food',
-                color: 'bg-[#5C0612]',
+                color: 'bg-[#6B0F1A] dark:bg-[#991B2E]',
                 summary: categoryMetrics['Cat Food'].summary,
                 skus: categoryMetrics['Cat Food'].skus,
               },
               {
                 name: 'Dog Food Rations',
                 key: 'Dog Food',
-                color: 'bg-amber-600',
+                color: 'bg-[#B48723] dark:bg-[#DFBE6F]',
                 summary: categoryMetrics['Dog Food'].summary,
                 skus: categoryMetrics['Dog Food'].skus,
               },
               {
                 name: 'Medical & Clinical',
                 key: 'Medical',
-                color: 'bg-blue-600',
+                color: 'bg-sky-600',
                 summary: categoryMetrics.Medical.summary,
                 skus: categoryMetrics.Medical.skus,
               },
               {
                 name: 'General Supplies',
                 key: 'Supplies',
-                color: 'bg-slate-700',
+                color: 'bg-zinc-600 dark:bg-zinc-400',
                 summary: categoryMetrics.Supplies.summary,
                 skus: categoryMetrics.Supplies.skus,
               },
@@ -409,12 +369,12 @@ export default function SupplyLogistics() {
               return (
                 <div key={cat.key} className="space-y-1.5">
                   <div className="flex justify-between text-xs">
-                    <span className="font-medium text-slate-700">
+                    <span className="font-medium text-zinc-700 dark:text-zinc-300">
                       {cat.name} ({cat.skus})
                     </span>
-                    <span className="font-bold text-slate-900 tabular-nums">{cat.summary}</span>
+                    <span className="font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">{cat.summary}</span>
                   </div>
-                  <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                  <div className="w-full bg-[#F1EFEA] dark:bg-[#24242C] h-1.5 rounded-full overflow-hidden">
                     <div
                       style={{ width: `${skuPercent}%` }}
                       className={`h-full rounded-full transition-colors duration-500 ${cat.color}`}
@@ -425,71 +385,64 @@ export default function SupplyLogistics() {
             })}
           </div>
 
-          <div className="bg-slate-50 border border-slate-200/70 p-3 rounded-xl text-[11px] text-slate-500">
+          <div className="border-t border-[#ECE8E1] dark:border-[#24242C] pt-3 text-xs text-zinc-500">
             Low-stock warnings update automatically from the campus clinic ledger.
           </div>
         </div>
       </div>
 
       {/* Complete Supply Catalog (Mobile Cards + Desktop Table) */}
-      <div className="border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
-        <div className="p-4 bg-slate-50/80 border-b border-slate-200 flex justify-between items-center gap-2">
+      <div className="border border-[#E5E1D8] dark:border-[#272730] rounded-xl overflow-hidden">
+        <div className="p-4 bg-[#FAF9F6] dark:bg-[#121216] border-b border-[#E5E1D8] dark:border-[#272730] flex justify-between items-center gap-2">
           <div>
-            <h3 className="text-sm font-bold text-slate-900">Complete Supply Catalog</h3>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Complete Supply Catalog</h3>
+            <p className="text-xs text-zinc-500 mt-0.5">
               Current balances for food stock, medical supplies, and equipment.
             </p>
           </div>
-          <span className="text-xs font-semibold text-slate-600 bg-white border border-slate-200 px-3 py-1 rounded-lg shrink-0">
-            {inventory.length} Items
+          <span className="text-xs font-mono font-medium text-zinc-600 dark:text-zinc-300 bg-white dark:bg-[#1E1E25] border border-[#E5E1D8] dark:border-[#2C2C36] px-2.5 py-1 rounded-md shrink-0 tabular-nums">
+            {inventory.length} items
           </span>
         </div>
 
         {inventory.length === 0 ? (
-          <div className="text-center py-10 text-slate-400 text-xs">No inventory records found.</div>
+          <div className="text-center py-10 text-zinc-500 text-xs">No inventory records found.</div>
         ) : (
           <>
             {/* Mobile Cards */}
-            <div className="md:hidden divide-y divide-slate-100">
+            <div className="md:hidden divide-y divide-[#ECE8E1] dark:divide-[#24242C]">
               {inventory.map((item) => {
                 const isLow = (item.quantity ?? 0) <= (item.min_threshold ?? 10);
                 return (
                   <div key={item.item_id} className="p-4 space-y-2">
                     <div className="flex items-start justify-between gap-2">
-                      <span className="font-bold text-slate-900 text-xs">{item.item_name}</span>
+                      <span className="font-semibold text-zinc-900 dark:text-zinc-100 text-xs">{item.item_name}</span>
                       <span
-                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold shrink-0 ${
+                        className={`inline-flex items-center gap-1.5 text-xs font-medium shrink-0 ${
                           isLow
-                            ? 'bg-rose-50 text-rose-700 border border-rose-200'
-                            : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                            ? 'text-rose-600 dark:text-rose-400'
+                            : 'text-zinc-700 dark:text-zinc-300'
                         }`}
                       >
-                        {isLow ? (
-                          <AlertCircle className="w-3 h-3 text-rose-600" />
-                        ) : (
-                          <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                        )}
-                        {isLow ? 'Low Stock' : 'Sufficient'}
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                            isLow ? 'bg-rose-500' : 'bg-emerald-500'
+                          }`}
+                          aria-hidden="true"
+                        />
+                        {isLow ? 'Low Stock' : 'In Stock'}
                       </span>
                     </div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-                      <span
-                        className={`px-2 py-0.5 rounded-md text-[10px] font-semibold border ${
-                          item.category === 'Food'
-                            ? 'bg-amber-50 text-amber-800 border-amber-200'
-                            : item.category === 'Medical'
-                            ? 'bg-blue-50 text-blue-800 border-blue-200'
-                            : 'bg-slate-100 text-slate-700 border-slate-200'
-                        }`}
-                      >
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500">
+                      <span className="font-medium text-zinc-600 dark:text-zinc-400">
                         {item.category}
                       </span>
-                      <span className="font-bold text-slate-900 tabular-nums">
+                      <span className="font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
                         {item.quantity} {item.unit || 'units'}{' '}
-                        <span className="font-normal text-slate-400">(Min {item.min_threshold})</span>
+                        <span className="font-normal text-zinc-500">(Min {item.min_threshold})</span>
                       </span>
                     </div>
-                    <div className="text-[10px] text-slate-400">
+                    <div className="text-[11px] text-zinc-500 tabular-nums">
                       Exp:{' '}
                       {item.expiration_date
                         ? new Date(item.expiration_date).toLocaleDateString()
@@ -502,62 +455,53 @@ export default function SupplyLogistics() {
 
             {/* Desktop Table */}
             <div className="hidden md:block overflow-x-auto">
-              <table className="w-full text-left text-xs text-slate-600">
-                <thead className="bg-slate-50 border-b border-slate-200 text-[11px] text-slate-500 uppercase tracking-wider font-semibold">
+              <table className="w-full text-left text-xs text-zinc-600 dark:text-zinc-300">
+                <thead className="bg-[#FAF9F6] dark:bg-[#121216] border-b border-[#E5E1D8] dark:border-[#272730] text-xs text-zinc-500 dark:text-zinc-400 font-medium">
                   <tr>
-                    <th className="p-3.5 pl-5">Item Name</th>
-                    <th className="p-3.5">Category</th>
-                    <th className="p-3.5">Stock Quantity</th>
-                    <th className="p-3.5">Min Threshold</th>
-                    <th className="p-3.5">Status</th>
-                    <th className="p-3.5 pr-5">Expiration Date</th>
+                    <th className="py-3 px-4 pl-5 font-medium">Item Name</th>
+                    <th className="py-3 px-4 font-medium">Category</th>
+                    <th className="py-3 px-4 font-medium">Stock Quantity</th>
+                    <th className="py-3 px-4 font-medium">Min Threshold</th>
+                    <th className="py-3 px-4 font-medium">Status</th>
+                    <th className="py-3 px-4 pr-5 font-medium">Expiration Date</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 font-medium">
+                <tbody className="divide-y divide-[#ECE8E1] dark:divide-[#24242C]">
                   {inventory.map((item) => {
                     const isLow = (item.quantity ?? 0) <= (item.min_threshold ?? 10);
                     return (
-                      <tr key={item.item_id} className="hover:bg-slate-50/80 transition-colors">
-                        <td className="p-3.5 pl-5 font-semibold text-slate-900">{item.item_name}</td>
-                        <td className="p-3.5">
-                          <span
-                            className={`px-2.5 py-0.5 rounded-md text-[11px] font-semibold border ${
-                              item.category === 'Food'
-                                ? 'bg-amber-50 text-amber-800 border-amber-200'
-                                : item.category === 'Medical'
-                                ? 'bg-blue-50 text-blue-800 border-blue-200'
-                                : 'bg-slate-100 text-slate-700 border-slate-200'
-                            }`}
-                          >
-                            {item.category}
-                          </span>
+                      <tr key={item.item_id} className="hover:bg-[#FAF9F6] dark:hover:bg-[#1B1B22] transition-colors">
+                        <td className="py-3.5 px-4 pl-5 font-medium text-zinc-900 dark:text-zinc-100">{item.item_name}</td>
+                        <td className="py-3.5 px-4 text-zinc-600 dark:text-zinc-400 font-medium">
+                          {item.category}
                         </td>
-                        <td className="p-3.5 font-bold text-slate-900 tabular-nums">
+                        <td className="py-3.5 px-4 font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
                           {item.quantity}{' '}
-                          <span className="font-normal text-slate-500 text-[11px]">
+                          <span className="font-normal text-zinc-500 text-xs">
                             {item.unit || 'units'}
                           </span>
                         </td>
-                        <td className="p-3.5 text-slate-500 tabular-nums">
+                        <td className="py-3.5 px-4 text-zinc-500 tabular-nums">
                           {item.min_threshold} {item.unit || 'units'}
                         </td>
-                        <td className="p-3.5">
+                        <td className="py-3.5 px-4">
                           <span
-                            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
+                            className={`inline-flex items-center gap-2 text-xs font-medium ${
                               isLow
-                                ? 'bg-rose-50 text-rose-700 border border-rose-200'
-                                : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                ? 'text-rose-600 dark:text-rose-400'
+                                : 'text-zinc-700 dark:text-zinc-200'
                             }`}
                           >
-                            {isLow ? (
-                              <AlertCircle className="w-3 h-3 text-rose-600" />
-                            ) : (
-                              <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                            )}
-                            <span>{isLow ? 'Low Stock' : 'Sufficient'}</span>
+                            <span
+                              className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                                isLow ? 'bg-rose-500' : 'bg-emerald-500'
+                              }`}
+                              aria-hidden="true"
+                            />
+                            <span>{isLow ? 'Low Stock' : 'In Stock'}</span>
                           </span>
                         </td>
-                        <td className="p-3.5 pr-5 text-[11px] text-slate-500 tabular-nums">
+                        <td className="py-3.5 px-4 pr-5 text-xs text-zinc-500 tabular-nums">
                           {item.expiration_date
                             ? new Date(item.expiration_date).toLocaleDateString()
                             : 'Non-perishable'}
