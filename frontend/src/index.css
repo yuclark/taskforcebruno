@@ -38,8 +38,17 @@ html.dark {
   html {
     -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+    scroll-padding-bottom: 5rem;
     color-scheme: light;
     text-rendering: optimizeLegibility;
+  }
+
+  html.tfb-theme-switching,
+  html.tfb-theme-switching *,
+  html.tfb-theme-switching *::before,
+  html.tfb-theme-switching *::after {
+    transition: none !important;
   }
 
   html.dark {
@@ -70,6 +79,10 @@ html.dark {
     text-wrap: balance;
   }
 
+  p {
+    text-wrap: pretty;
+  }
+
   button,
   a[href] {
     touch-action: manipulation;
@@ -80,11 +93,18 @@ html.dark {
     cursor: pointer;
   }
 
+  button:not(:disabled):active {
+    transition-property: transform, background-color, border-color, color, opacity;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+  }
+
   button:focus-visible,
   a:focus-visible,
   input:focus-visible,
   select:focus-visible,
-  textarea:focus-visible {
+  textarea:focus-visible,
+  [role="dialog"]:focus-visible {
     outline: 2px solid var(--tfb-brand);
     outline-offset: 2px;
   }
@@ -93,7 +113,8 @@ html.dark {
   html.dark a:focus-visible,
   html.dark input:focus-visible,
   html.dark select:focus-visible,
-  html.dark textarea:focus-visible {
+  html.dark textarea:focus-visible,
+  html.dark [role="dialog"]:focus-visible {
     outline-color: var(--tfb-brass);
   }
 
@@ -140,6 +161,25 @@ html.dark {
 @layer utilities {
   .font-editorial {
     font-family: var(--font-serif);
+  }
+
+  /* Crisp neutral inset hairline for content photography (prevents tinted fringe) */
+  .tfb-img-frame {
+    outline: 1px solid oklch(0 0 0 / 0.1);
+    outline-offset: -1px;
+  }
+
+  .dark .tfb-img-frame {
+    outline-color: oklch(1 0 0 / 0.1);
+  }
+
+  /* Restrained tactile press feedback (excludes disabled controls) */
+  .tfb-press {
+    transition: transform 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+  }
+
+  .tfb-press:not(:disabled):active {
+    transform: scale(0.96);
   }
 
   /* Primary elevated surfaces */
@@ -639,8 +679,9 @@ html.dark {
   html {
     scroll-behavior: auto !important;
   }
-  .animate-fade-in,
-  .animate-scale-up,
+  .animate-scale-up {
+    animation: tfbFadeIn 0.15s ease-out both !important;
+  }
   .animate-scanline,
   .animate-pulse,
   .animate-ping,

@@ -2,10 +2,11 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import jsQR from 'jsqr';
 import { Camera, Image as ImageIcon, QrCode, Search, X } from 'lucide-react';
 import { extractPetIdFromQr } from '../lib/qr';
+import { useDialogFocus } from '../lib/useDialogFocus';
 
 export default function CollarQRScanner({ onScanSuccess, onClose }) {
   const [isProcessing, setIsProcessing] = useState(false);
-  const [statusMessage, setStatusMessage] = useState('Starting camera...');
+  const [statusMessage, setStatusMessage] = useState('Starting camera…');
   const [errorMessage, setErrorMessage] = useState('');
   const [manualTagId, setManualTagId] = useState('');
 
@@ -211,6 +212,13 @@ export default function CollarQRScanner({ onScanSuccess, onClose }) {
     reader.readAsDataURL(file);
   };
 
+  const dialogRef = useDialogFocus(true, {
+    onEscape: () => {
+      stopCamera();
+      if (onClose) onClose();
+    },
+  });
+
   const handleManualLookup = (e) => {
     e.preventDefault();
     if (!manualTagId.trim()) return;
@@ -229,17 +237,19 @@ export default function CollarQRScanner({ onScanSuccess, onClose }) {
       className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-fade-in"
     >
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="bg-white rounded-2xl sm:rounded-3xl max-w-md w-full max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl border border-slate-200 animate-scale-up"
+        className="bg-white rounded-2xl max-w-md w-full max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl border border-slate-200 animate-scale-up focus:outline-none"
       >
         {/* Header */}
-        <div className="bg-[#5C0612] dark:bg-[#1B1416] text-white px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between border-b-4 border-[#D4AF37] dark:border-b dark:border-zinc-800 shrink-0">
+        <div className="bg-[#580B15] dark:bg-[#141113] text-white px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between border-b border-white/10 dark:border-[#24242C] shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-white/10 border border-[#D4AF37]/50 flex items-center justify-center text-[#D4AF37] shrink-0">
-              <QrCode className="w-4 h-4" />
+            <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-[#DFBE6F] shrink-0">
+              <QrCode className="w-4 h-4" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-semibold text-[#D4AF37] uppercase tracking-wider block">
+              <span className="text-[11px] font-medium text-[#E5C97B] block">
                 Public Passport Lookup
               </span>
               <h3 id="collar-scanner-title" className="text-sm font-bold truncate">
@@ -255,15 +265,15 @@ export default function CollarQRScanner({ onScanSuccess, onClose }) {
                 onClose();
               }}
               aria-label="Close scanner"
-              className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors"
+              className="w-9 h-9 inline-flex items-center justify-center rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"
             >
-              <X className="w-4 h-4" />
+              <X className="w-4 h-4" aria-hidden="true" />
             </button>
           )}
         </div>
 
         {/* Body */}
-        <div className="p-4 sm:p-5 space-y-4 overflow-y-auto">
+        <div className="p-4 sm:p-5 space-y-4 overflow-y-auto overscroll-contain">
           <div className="relative aspect-square max-w-[260px] mx-auto rounded-2xl overflow-hidden bg-slate-900 border-2 border-slate-800 shadow-inner flex items-center justify-center">
             <video ref={videoRef} className="w-full h-full object-cover" />
             <div className="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-[#D4AF37] rounded-tl pointer-events-none" />

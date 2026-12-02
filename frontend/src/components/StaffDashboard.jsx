@@ -502,7 +502,7 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
             </button>
           </div>
 
-          <nav className="p-3 space-y-0.5 overflow-y-auto flex-1">
+          <nav className="p-3 space-y-0.5 overflow-y-auto overscroll-contain flex-1">
             {STAFF_NAV_ITEMS.map(({ key, label, Icon }) => {
               const isActive = activeMenu === key;
               const badge = getBadgeForMenu(key);
@@ -686,7 +686,7 @@ export default function StaffDashboard({ session, onLogout, onProfileUpdated }) 
           }}
         />
 
-        <div className="flex-1 relative min-h-0 bg-[#F7F6F3] dark:bg-[#0E0E11] overflow-y-auto p-4 sm:p-6 space-y-5">
+        <div className="flex-1 relative min-h-0 bg-[#F7F6F3] dark:bg-[#0E0E11] overflow-y-auto scroll-pt-4 scroll-pb-20 p-4 sm:p-6 space-y-5">
           {/* Unified Architectural MDC Operations KPI & CSV Export Bar */}
           {showKpiStrip && summary && (
             <section

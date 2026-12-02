@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { AlertTriangle, Heart, HeartHandshake, QrCode, X } from 'lucide-react';
+import { useDialogFocus } from '../lib/useDialogFocus';
 
 const GUIDE_STEPS = [
   {
@@ -51,20 +52,16 @@ const GUIDE_STEPS = [
 
 export default function UserGuideModal({ isOpen, onClose }) {
   const [activeStep, setActiveStep] = useState(0);
+  const dialogRef = useDialogFocus(isOpen, { onEscape: onClose });
 
   useEffect(() => {
     if (!isOpen) return undefined;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -80,19 +77,21 @@ export default function UserGuideModal({ isOpen, onClose }) {
       className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 z-50 animate-fade-in text-left"
     >
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="bg-white rounded-2xl sm:rounded-3xl max-w-lg w-full max-h-[90dvh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-scale-up text-xs text-slate-700"
+        className="bg-white rounded-2xl max-w-lg w-full max-h-[90dvh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-scale-up text-xs text-slate-700 focus:outline-none"
       >
         {/* Header */}
-        <div className="bg-[#5C0612] dark:bg-[#1B1416] text-white p-4 sm:p-5 flex items-center justify-between border-b-4 border-[#D4AF37] dark:border-b dark:border-zinc-800 shrink-0">
+        <div className="bg-[#580B15] dark:bg-[#141113] text-white p-4 sm:p-5 flex items-center justify-between border-b border-white/10 dark:border-[#24242C] shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <img
               src="/logo.png"
               alt="Wildcat Welfare Portal Logo"
-              className="w-9 h-9 object-contain drop-shadow-md shrink-0 select-none"
+              className="w-9 h-9 object-contain shrink-0 select-none"
             />
             <div className="min-w-0">
-              <span className="text-[10px] uppercase tracking-widest text-[#D4AF37] block font-semibold">
+              <span className="text-[11px] text-[#E5C97B] block font-medium">
                 CIT-U Task Force Bruno
               </span>
               <h3 id="user-guide-title" className="text-sm sm:text-base font-bold tracking-tight truncate">
@@ -105,9 +104,9 @@ export default function UserGuideModal({ isOpen, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close guide"
-            className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white/85 hover:text-white transition-colors shrink-0"
+            className="w-9 h-9 inline-flex items-center justify-center rounded-lg bg-white/10 hover:bg-white/20 text-white/85 hover:text-white transition-colors shrink-0"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
@@ -120,14 +119,14 @@ export default function UserGuideModal({ isOpen, onClose }) {
               aria-label={`Go to step ${i + 1}: ${item.title}`}
               onClick={() => setActiveStep(i)}
               className={`flex-1 h-1.5 rounded-full transition-colors ${
-                activeStep === i ? 'bg-[#5C0612]' : activeStep > i ? 'bg-[#D4AF37]' : 'bg-slate-200'
+                activeStep === i ? 'bg-[#6B0F1A]' : activeStep > i ? 'bg-[#D4AF37]' : 'bg-slate-200'
               }`}
             />
           ))}
         </div>
 
         {/* Content */}
-        <div className="p-5 sm:p-6 space-y-4 overflow-y-auto flex-1">
+        <div className="p-5 sm:p-6 space-y-4 overflow-y-auto overscroll-contain flex-1">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#5C0612] bg-[#5C0612]/10 px-2.5 py-1 rounded-full">
               {step.badge}
@@ -169,7 +168,7 @@ export default function UserGuideModal({ isOpen, onClose }) {
             <button
               type="button"
               onClick={() => setActiveStep((prev) => Math.min(GUIDE_STEPS.length - 1, prev + 1))}
-              className="px-5 py-2 bg-[#5C0612] hover:bg-[#42040B] text-white rounded-xl font-semibold border-b-2 border-[#D4AF37] shadow-sm transition-colors text-xs"
+              className="px-5 py-2 bg-[#6B0F1A] hover:bg-[#520B13] text-white rounded-lg font-semibold shadow-sm tfb-press text-xs"
             >
               Next
             </button>
@@ -177,7 +176,7 @@ export default function UserGuideModal({ isOpen, onClose }) {
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-semibold shadow-sm transition-colors text-xs"
+              className="px-5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg font-semibold shadow-sm tfb-press text-xs"
             >
               Get Started
             </button>

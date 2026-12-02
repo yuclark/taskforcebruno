@@ -277,7 +277,7 @@ export default function AdoptionGallery({ session }) {
 
   if (loading) {
     return (
-      <div className="w-full max-w-sm bg-white border border-slate-200 rounded-3xl p-12 text-center shadow-xs mx-auto flex flex-col items-center justify-center">
+      <div className="w-full max-w-sm bg-white border border-slate-200 rounded-2xl p-12 text-center shadow-xs mx-auto flex flex-col items-center justify-center">
         <div className="w-8 h-8 border-3 border-slate-200 dark:border-zinc-800 border-t-[#5C0612] dark:border-t-[#DFBE6F] rounded-full animate-spin mb-3" />
         <p className="text-xs text-slate-500 font-medium">Loading adoptable companions...</p>
       </div>
@@ -427,7 +427,7 @@ export default function AdoptionGallery({ session }) {
                   <img
                     src={safeImageUrl(currentPet.primary_image, DEFAULT_PET_IMAGE)}
                     alt={currentPet.name}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover tfb-img-frame"
                   />
                   <div className="absolute top-3 left-3 flex gap-1.5 font-mono text-[11px] font-medium">
                     <span className="px-2 py-0.5 bg-black/70 text-white rounded-md">
@@ -476,7 +476,7 @@ export default function AdoptionGallery({ session }) {
                       </span>
                     </div>
 
-                    <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-h-24 overflow-y-auto">
+                    <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-h-24 overflow-y-auto overscroll-contain">
                       {currentPet.about_text ||
                         'Campus companion currently under MDC care and ready for a loving home.'}
                     </p>
@@ -521,7 +521,7 @@ export default function AdoptionGallery({ session }) {
                     type="button"
                     onClick={handleNextCard}
                     aria-label="Next companion"
-                    className="w-10 h-10 bg-[#5C0612] hover:bg-[#42040B] text-white rounded-full flex items-center justify-center shadow-sm border-b-2 border-[#D4AF37] transition-colors"
+                    className="w-10 h-10 bg-[#5C0612] hover:bg-[#42040B] text-white rounded-full flex items-center justify-center shadow-sm transition-colors"
                   >
                     <ChevronRight className="w-5 h-5" />
                   </button>
@@ -569,7 +569,7 @@ export default function AdoptionGallery({ session }) {
                 </p>
               </div>
             ) : (
-              <div className="space-y-3 max-h-[520px] overflow-y-auto pr-1">
+              <div className="space-y-3 max-h-[520px] overflow-y-auto overscroll-contain pr-1">
                 {myApplications.map((app) => {
                   const isPending = app.application_status === 'Pending';
                   const isApproved = app.application_status === 'Approved';
@@ -658,7 +658,7 @@ export default function AdoptionGallery({ session }) {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl sm:rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 flex flex-col max-h-[90dvh] overflow-hidden animate-scale-up"
+            className="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 flex flex-col max-h-[90dvh] overflow-hidden animate-scale-up"
           >
             <div className="px-5 py-4 border-b border-slate-100 flex justify-between items-start gap-2 shrink-0">
               <div>
@@ -679,7 +679,7 @@ export default function AdoptionGallery({ session }) {
               </button>
             </div>
 
-            <div className="p-5 overflow-y-auto space-y-4">
+            <div className="p-5 overflow-y-auto overscroll-contain space-y-4">
               {successMessage && (
                 <div className="p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl text-center font-semibold text-xs">
                   {successMessage}
@@ -926,7 +926,7 @@ export default function AdoptionGallery({ session }) {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="flex-1 py-2.5 bg-[#5C0612] hover:bg-[#42040B] disabled:opacity-50 text-white font-semibold border-b-2 border-[#D4AF37] rounded-xl shadow-sm text-xs"
+                      className="flex-1 py-2.5 bg-[#5C0612] hover:bg-[#42040B] disabled:opacity-50 text-white font-semibold rounded-xl shadow-sm text-xs"
                     >
                       {isSubmitting ? 'Submitting...' : 'Submit Application'}
                     </button>

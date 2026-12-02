@@ -752,7 +752,7 @@ export default function NewsfeedView({ session }) {
                               type="text"
                               value={editTitle}
                               onChange={(e) => setEditTitle(e.target.value)}
-                              className="w-full px-3 py-2 border border-slate-200 bg-white rounded-lg font-semibold text-slate-900 text-sm sm:text-xs focus:outline-none focus:border-[#5C0612]"
+                              className="w-full px-3 py-2 border border-slate-200 bg-white rounded-lg font-semibold text-slate-900 text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]/15 focus:border-[#5C0612]"
                             />
                           </div>
                           <div>
@@ -763,7 +763,7 @@ export default function NewsfeedView({ session }) {
                               rows="3"
                               value={editBody}
                               onChange={(e) => setEditBody(e.target.value)}
-                              className="w-full p-3 border border-slate-200 bg-white rounded-lg text-slate-800 text-sm sm:text-xs focus:outline-none focus:border-[#5C0612] leading-relaxed"
+                              className="w-full p-3 border border-slate-200 bg-white rounded-lg text-slate-800 text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]/15 focus:border-[#5C0612] leading-relaxed"
                             />
                           </div>
                           <div className="flex gap-2 justify-end">
@@ -796,7 +796,7 @@ export default function NewsfeedView({ session }) {
                           <img
                             src={imgSrc}
                             alt={item.title || 'Campus update'}
-                            className="w-full max-h-[340px] sm:max-h-[440px] h-auto object-cover sm:object-contain transition-transform duration-200 group-hover:scale-[1.01]"
+                            className="w-full max-h-[340px] sm:max-h-[440px] h-auto object-cover sm:object-contain tfb-img-frame transition-transform duration-200 group-hover:scale-[1.01]"
                             loading="lazy"
                           />
                           <span className="absolute bottom-2.5 right-2.5 bg-black/65 backdrop-blur-sm text-white text-[11px] px-2.5 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity">
@@ -843,7 +843,7 @@ export default function NewsfeedView({ session }) {
                     {/* Comments Drawer */}
                     {isCommentsOpen && (
                       <div className="bg-slate-50/90 p-3.5 sm:p-4 border-t border-slate-100 space-y-3">
-                        <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
+                        <div className="space-y-2 max-h-60 overflow-y-auto overscroll-contain pr-1">
                           {(item.comments || []).length === 0 ? (
                             <p className="text-slate-400 text-xs text-center py-2">
                               No comments yet. Be the first to reply.
@@ -938,7 +938,7 @@ export default function NewsfeedView({ session }) {
                                             setEditCommentText('');
                                           }
                                         }}
-                                        className="flex-1 min-w-[160px] px-2.5 py-1.5 border border-slate-200 rounded-lg text-sm sm:text-xs text-slate-800 focus:outline-none focus:border-[#5C0612]"
+                                        className="flex-1 min-w-[160px] px-2.5 py-1.5 border border-slate-200 rounded-lg text-base sm:text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]/15 focus:border-[#5C0612]"
                                       />
                                       <button
                                         type="submit"

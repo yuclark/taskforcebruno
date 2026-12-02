@@ -672,7 +672,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
   return (
     <div className="w-full max-w-7xl mx-auto space-y-5 sm:space-y-6 animate-fade-in text-xs text-slate-700 pb-8">
       {/* Top View Switcher */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-3.5 sm:p-4 rounded-2xl sm:rounded-3xl border border-slate-200 shadow-sm">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-sm">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-[#5C0612]/10 border border-[#5C0612]/20 flex items-center justify-center text-[#5C0612] shrink-0">
             <ShieldCheck className="w-5 h-5" />
@@ -691,7 +691,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
           <button
             type="button"
             onClick={() => setWorkspaceView('patient')}
-            className={`flex-1 sm:flex-initial px-3.5 py-2 rounded-lg font-bold transition-all flex items-center justify-center gap-1.5 ${
+            className={`flex-1 sm:flex-initial px-3.5 py-2 rounded-lg font-bold transition-colors flex items-center justify-center gap-1.5 ${
               workspaceView === 'patient'
                 ? 'bg-white text-slate-900 shadow-sm border border-slate-200'
                 : 'text-slate-500 hover:text-slate-900'
@@ -706,7 +706,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
               setWorkspaceView('matrix');
               fetchAllVaccinations();
             }}
-            className={`flex-1 sm:flex-initial px-3.5 py-2 rounded-lg font-bold transition-all flex items-center justify-center gap-1.5 ${
+            className={`flex-1 sm:flex-initial px-3.5 py-2 rounded-lg font-bold transition-colors flex items-center justify-center gap-1.5 ${
               workspaceView === 'matrix'
                 ? 'bg-[#5C0612] text-white shadow-sm border border-[#5C0612]'
                 : 'text-slate-500 hover:text-slate-900'
@@ -727,7 +727,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
       {workspaceView === 'patient' && (
         <>
           {/* Patient Summary Banner */}
-          <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm">
+          <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="flex items-start sm:items-center gap-3.5">
                 {activePetImg ? (
@@ -851,7 +851,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
             {/* Left Column (7 cols): Clinical Log Form & History */}
             <div className="lg:col-span-7 space-y-5">
-              <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm text-left">
+              <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm text-left">
                 <div className="border-b border-slate-100 pb-4 mb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                   <div>
                     <h3 className="text-sm font-black text-slate-900 tracking-tight flex items-center gap-2">
@@ -867,7 +867,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                     <button
                       type="button"
                       onClick={() => handleTypeChange('Check-up')}
-                      className={`px-2.5 py-1.5 rounded-lg transition-all ${
+                      className={`px-2.5 py-1.5 rounded-lg transition-colors ${
                         medType === 'Check-up' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-900'
                       }`}
                     >
@@ -876,7 +876,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                     <button
                       type="button"
                       onClick={() => handleTypeChange('Clinical Treatment')}
-                      className={`px-2.5 py-1.5 rounded-lg transition-all ${
+                      className={`px-2.5 py-1.5 rounded-lg transition-colors ${
                         medType === 'Clinical Treatment' ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-500 hover:text-slate-900'
                       }`}
                     >
@@ -885,7 +885,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                     <button
                       type="button"
                       onClick={() => handleTypeChange('Spay / Neuter')}
-                      className={`px-2.5 py-1.5 rounded-lg transition-all ${
+                      className={`px-2.5 py-1.5 rounded-lg transition-colors ${
                         medType === 'Spay / Neuter' ? 'bg-purple-700 text-white shadow-sm' : 'text-slate-500 hover:text-purple-700'
                       }`}
                     >
@@ -894,7 +894,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                     <button
                       type="button"
                       onClick={() => handleTypeChange('Bite Incident')}
-                      className={`px-2.5 py-1.5 rounded-lg transition-all ${
+                      className={`px-2.5 py-1.5 rounded-lg transition-colors ${
                         medType === 'Bite Incident' || medType.includes('Bite')
                           ? 'bg-rose-600 text-white shadow-sm'
                           : 'text-slate-500 hover:text-rose-600'
@@ -905,7 +905,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                     <button
                       type="button"
                       onClick={() => handleTypeChange('Scratch Incident')}
-                      className={`px-2.5 py-1.5 rounded-lg transition-all ${
+                      className={`px-2.5 py-1.5 rounded-lg transition-colors ${
                         medType === 'Scratch Incident' ? 'bg-amber-500 text-white shadow-sm' : 'text-slate-500 hover:text-amber-700'
                       }`}
                     >
@@ -937,7 +937,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                         required
                         value={medDate}
                         onChange={(e) => handleMedDateChange(e.target.value)}
-                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none font-mono text-base sm:text-xs text-slate-800"
+                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 font-mono text-base sm:text-xs text-slate-800"
                       />
                     </div>
 
@@ -953,7 +953,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                         placeholder="e.g. 4.25"
                         value={medWeight}
                         onChange={(e) => setMedWeight(e.target.value)}
-                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none font-mono text-base sm:text-xs text-slate-800"
+                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 font-mono text-base sm:text-xs text-slate-800"
                       />
                     </div>
 
@@ -967,7 +967,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                         placeholder="Dr. Santos / Clinician"
                         value={medVet}
                         onChange={(e) => setMedVet(e.target.value)}
-                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none text-base sm:text-xs text-slate-800"
+                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 text-base sm:text-xs text-slate-800"
                       />
                     </div>
                   </div>
@@ -1171,7 +1171,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                           ? 'Document anesthesia, incision closure, suture type, and recovery...'
                           : 'Document wound care, flushing, and referral to the animal bite center...'
                       }
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none text-base sm:text-xs text-slate-800 leading-relaxed resize-none"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 text-base sm:text-xs text-slate-800 leading-relaxed resize-none"
                     />
                   </div>
 
@@ -1185,7 +1185,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                         value={medPrescription}
                         onChange={(e) => setMedPrescription(e.target.value)}
                         placeholder="e.g. Amoxicillin 250mg BID for 7 days"
-                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none text-base sm:text-xs text-slate-800"
+                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 text-base sm:text-xs text-slate-800"
                       />
                     </div>
 
@@ -1199,7 +1199,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                         type="date"
                         value={medFollowup}
                         onChange={(e) => setMedFollowup(e.target.value)}
-                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none font-mono text-base sm:text-xs text-slate-800"
+                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 font-mono text-base sm:text-xs text-slate-800"
                       />
                     </div>
                   </div>
@@ -1208,7 +1208,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                     <button
                       type="submit"
                       disabled={submittingMed || !effectivePetId}
-                      className="w-full sm:w-auto px-6 py-2.5 bg-[#5C0612] hover:bg-[#42040B] disabled:opacity-50 text-white font-bold rounded-xl border-b-2 border-[#D4AF37] shadow-sm transition-all text-xs uppercase tracking-wider flex items-center justify-center gap-2"
+                      className="w-full sm:w-auto px-6 py-2.5 bg-[#5C0612] hover:bg-[#42040B] disabled:opacity-50 text-white font-bold rounded-xl shadow-sm transition-colors text-xs uppercase tracking-wider flex items-center justify-center gap-2"
                     >
                       <Check className="w-4 h-4 text-[#D4AF37]" />
                       {submittingMed ? 'Saving Record...' : 'Save Clinical Record'}
@@ -1218,7 +1218,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
               </div>
 
               {/* Clinical Records History */}
-              <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm text-left">
+              <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm text-left">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-100 pb-3 mb-4">
                   <div>
                     <h3 className="text-sm font-black text-slate-900 tracking-tight">Clinical Medical History</h3>
@@ -1231,7 +1231,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                     <button
                       type="button"
                       onClick={() => setLogFilter('all')}
-                      className={`px-3 py-1 rounded-lg transition-all ${
+                      className={`px-3 py-1 rounded-lg transition-colors ${
                         logFilter === 'all' ? 'bg-white text-slate-900 shadow-sm font-bold' : 'text-slate-500 hover:text-slate-800'
                       }`}
                     >
@@ -1240,7 +1240,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                     <button
                       type="button"
                       onClick={() => setLogFilter('clinical')}
-                      className={`px-3 py-1 rounded-lg transition-all ${
+                      className={`px-3 py-1 rounded-lg transition-colors ${
                         logFilter === 'clinical' ? 'bg-white text-slate-900 shadow-sm font-bold' : 'text-slate-500 hover:text-slate-800'
                       }`}
                     >
@@ -1249,7 +1249,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                     <button
                       type="button"
                       onClick={() => setLogFilter('quarantine')}
-                      className={`px-3 py-1 rounded-lg transition-all ${
+                      className={`px-3 py-1 rounded-lg transition-colors ${
                         logFilter === 'quarantine' ? 'bg-white text-rose-700 shadow-sm font-bold' : 'text-slate-500 hover:text-slate-800'
                       }`}
                     >
@@ -1282,7 +1282,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                       return (
                         <div
                           key={log.record_id}
-                          className={`p-4 rounded-2xl border transition-all ${
+                          className={`p-4 rounded-2xl border transition-colors ${
                             log.record_type === 'Bite Incident'
                               ? 'bg-rose-50/40 border-rose-200 border-l-4 border-l-rose-600'
                               : log.record_type === 'Scratch Incident'
@@ -1392,7 +1392,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
 
             {/* Right Column (5 cols): Vaccinations */}
             <div className="lg:col-span-5 space-y-5">
-              <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm text-left space-y-4">
+              <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm text-left space-y-4">
                 <div className="border-b border-slate-100 pb-3">
                   <h3 className="text-sm font-black text-slate-900 tracking-tight flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-[#5C0612]" />
@@ -1444,7 +1444,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                       value={vacName}
                       onChange={(e) => setVacName(e.target.value)}
                       placeholder="e.g. Anti-Rabies Inactivated, DHPP 5-in-1"
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none text-base sm:text-xs text-slate-800 font-semibold"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 text-base sm:text-xs text-slate-800 font-semibold"
                     />
                   </div>
 
@@ -1458,7 +1458,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                         required
                         value={vacDate}
                         onChange={(e) => setVacDate(e.target.value)}
-                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none font-mono text-base sm:text-xs text-slate-800"
+                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 font-mono text-base sm:text-xs text-slate-800"
                       />
                     </div>
 
@@ -1470,7 +1470,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                         type="date"
                         value={vacNextDue}
                         onChange={(e) => setVacNextDue(e.target.value)}
-                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none font-mono text-base sm:text-xs text-slate-800"
+                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 font-mono text-base sm:text-xs text-slate-800"
                       />
                     </div>
                   </div>
@@ -1485,7 +1485,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                         value={vacLot}
                         onChange={(e) => setVacLot(e.target.value)}
                         placeholder="e.g. LOT-2026-882"
-                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none font-mono text-base sm:text-xs text-slate-800"
+                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 font-mono text-base sm:text-xs text-slate-800"
                       />
                     </div>
 
@@ -1500,7 +1500,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                         value={vacWeight}
                         onChange={(e) => setVacWeight(e.target.value)}
                         placeholder="e.g. 4.2"
-                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none font-mono text-base sm:text-xs text-slate-800"
+                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 font-mono text-base sm:text-xs text-slate-800"
                       />
                     </div>
                   </div>
@@ -1514,14 +1514,14 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                       value={vacAdminBy}
                       onChange={(e) => setVacAdminBy(e.target.value)}
                       placeholder="e.g. MDC Veterinarian / Clinician"
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none text-base sm:text-xs text-slate-800"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 text-base sm:text-xs text-slate-800"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={submittingVac || !effectivePetId}
-                    className="w-full py-2.5 bg-slate-900 hover:bg-black disabled:opacity-50 text-white font-bold rounded-xl shadow-sm transition-all text-xs uppercase tracking-wider flex items-center justify-center gap-2"
+                    className="w-full py-2.5 bg-slate-900 hover:bg-black disabled:opacity-50 text-white font-bold rounded-xl shadow-sm transition-colors text-xs uppercase tracking-wider flex items-center justify-center gap-2"
                   >
                     <Plus className="w-4 h-4 text-[#D4AF37]" />
                     {submittingVac ? 'Saving Dose...' : 'Register Vaccination Dose'}
@@ -1529,7 +1529,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                 </form>
               </div>
 
-              <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm text-left">
+              <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm text-left">
                 <div className="border-b border-slate-100 pb-3 mb-4">
                   <h3 className="text-sm font-black text-slate-900 tracking-tight">Vaccination History</h3>
                   <p className="text-[11px] text-slate-400 mt-0.5">
@@ -1547,11 +1547,11 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                     No vaccinations recorded for this patient yet.
                   </div>
                 ) : (
-                  <div className="space-y-3 max-h-[500px] overflow-y-auto pr-1">
+                  <div className="space-y-3 max-h-[500px] overflow-y-auto overscroll-contain pr-1">
                     {vaccineLogs.map((vac, idx) => (
                       <div
                         key={vac.log_id || vac.vaccine_id || vac.id || idx}
-                        className="p-3.5 bg-slate-50/70 border border-slate-200/80 rounded-2xl hover:bg-white transition-all space-y-2 shadow-sm"
+                        className="p-3.5 bg-slate-50/70 border border-slate-200/80 rounded-2xl hover:bg-white transition-colors space-y-2 shadow-sm"
                       >
                         <div className="flex flex-wrap justify-between items-start gap-2">
                           <div>
@@ -1631,7 +1631,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
 
           {/* Metrics Row */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            <div className="bg-rose-50/70 border border-rose-200 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-sm text-left">
+            <div className="bg-rose-50/70 border border-rose-200 rounded-2xl p-4 sm:p-5 shadow-sm text-left">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-rose-800">
                   Overdue
@@ -1647,7 +1647,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
               <p className="text-[11px] text-rose-700/80 mt-1">Priority booster needed (RA 9482)</p>
             </div>
 
-            <div className="bg-amber-50/70 border border-amber-200 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-sm text-left">
+            <div className="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 sm:p-5 shadow-sm text-left">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-800">
                   Due Soon
@@ -1663,7 +1663,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
               <p className="text-[11px] text-amber-700/80 mt-1">Upcoming booster renewal</p>
             </div>
 
-            <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-sm text-left">
+            <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 sm:p-5 shadow-sm text-left">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-800">
                   Up to Date
@@ -1679,7 +1679,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
               <p className="text-[11px] text-emerald-700/80 mt-1">Active rabies &amp; core coverage</p>
             </div>
 
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-sm text-left">
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm text-left">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
                   Total Tracked
@@ -1697,7 +1697,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
           </div>
 
           {/* Search & Filter Toolbar */}
-          <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 shadow-sm text-left flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+          <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm text-left flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
             <div className="relative flex-1 max-w-md">
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
@@ -1731,7 +1731,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                     key={opt.key}
                     type="button"
                     onClick={() => setMatrixFilter(opt.key)}
-                    className={`px-3 py-1.5 rounded-lg transition-all whitespace-nowrap ${
+                    className={`px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                       matrixFilter === opt.key
                         ? opt.key === 'urgent'
                           ? 'bg-rose-600 text-white shadow-sm'
@@ -1759,7 +1759,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
           </div>
 
           {/* Booster Matrix Card (Mobile Cards + Desktop Table) */}
-          <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl shadow-sm overflow-hidden text-left">
+          <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden text-left">
             <div className="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50/50">
               <div>
                 <h3 className="text-sm font-black text-slate-900 tracking-tight flex items-center gap-2">
@@ -1872,7 +1872,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                           <button
                             type="button"
                             onClick={() => jumpToInoculatePet(pet, 'rabies')}
-                            className={`px-3 py-1.5 rounded-xl font-bold text-[11px] transition-all flex items-center gap-1 ${
+                            className={`px-3 py-1.5 rounded-xl font-bold text-[11px] transition-colors flex items-center gap-1 ${
                               analysis.status === 'overdue'
                                 ? 'bg-rose-600 hover:bg-rose-700 text-white'
                                 : analysis.status === 'duesoon'
@@ -2029,7 +2029,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                               <button
                                 type="button"
                                 onClick={() => jumpToInoculatePet(pet, 'rabies')}
-                                className={`px-3 py-1.5 rounded-xl font-bold font-mono text-[10px] transition-all inline-flex items-center gap-1.5 uppercase tracking-wider ${
+                                className={`px-3 py-1.5 rounded-xl font-bold font-mono text-[10px] transition-colors inline-flex items-center gap-1.5 uppercase tracking-wider ${
                                   analysis.status === 'overdue'
                                     ? 'bg-rose-600 hover:bg-rose-700 text-white shadow-sm'
                                     : analysis.status === 'duesoon'
@@ -2116,7 +2116,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                   type="date"
                   value={editingMedLog.log_date}
                   onChange={(e) => setEditingMedLog((p) => ({ ...p, log_date: e.target.value }))}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-slate-50 focus:bg-white"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-base sm:text-xs bg-slate-50 focus:bg-white"
                 />
               </div>
               <div>
@@ -2125,7 +2125,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                   type="date"
                   value={editingMedLog.next_followup_date}
                   onChange={(e) => setEditingMedLog((p) => ({ ...p, next_followup_date: e.target.value }))}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-slate-50 focus:bg-white"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-base sm:text-xs bg-slate-50 focus:bg-white"
                 />
               </div>
             </div>
@@ -2137,7 +2137,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                   type="text"
                   value={editingMedLog.weight_at_log}
                   onChange={(e) => setEditingMedLog((p) => ({ ...p, weight_at_log: e.target.value }))}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-slate-50 focus:bg-white"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-base sm:text-xs bg-slate-50 focus:bg-white"
                 />
               </div>
               <div>
@@ -2146,7 +2146,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                   type="text"
                   value={editingMedLog.veterinarian}
                   onChange={(e) => setEditingMedLog((p) => ({ ...p, veterinarian: e.target.value }))}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-slate-50 focus:bg-white"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-base sm:text-xs bg-slate-50 focus:bg-white"
                 />
               </div>
             </div>
@@ -2157,7 +2157,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                 type="text"
                 value={editingMedLog.medication_prescribed}
                 onChange={(e) => setEditingMedLog((p) => ({ ...p, medication_prescribed: e.target.value }))}
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-slate-50 focus:bg-white"
+                className="w-full px-3 py-2 border border-slate-200 rounded-xl text-base sm:text-xs bg-slate-50 focus:bg-white"
               />
             </div>
 
@@ -2168,7 +2168,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                 required
                 value={editingMedLog.notes}
                 onChange={(e) => setEditingMedLog((p) => ({ ...p, notes: e.target.value }))}
-                className="w-full p-3 border border-slate-200 rounded-xl text-xs bg-slate-50 focus:bg-white resize-none"
+                className="w-full p-3 border border-slate-200 rounded-xl text-base sm:text-xs bg-slate-50 focus:bg-white resize-none"
               />
             </div>
 
@@ -2257,7 +2257,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                 required
                 value={editingVacLog.vaccine_name}
                 onChange={(e) => setEditingVacLog((p) => ({ ...p, vaccine_name: e.target.value }))}
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-slate-50 focus:bg-white"
+                className="w-full px-3 py-2 border border-slate-200 rounded-xl text-base sm:text-xs bg-slate-50 focus:bg-white"
               />
             </div>
 
@@ -2268,7 +2268,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                   type="date"
                   value={editingVacLog.administered_date}
                   onChange={(e) => setEditingVacLog((p) => ({ ...p, administered_date: e.target.value }))}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-slate-50 focus:bg-white"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-base sm:text-xs bg-slate-50 focus:bg-white"
                 />
               </div>
               <div>
@@ -2277,7 +2277,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                   type="date"
                   value={editingVacLog.next_due_date}
                   onChange={(e) => setEditingVacLog((p) => ({ ...p, next_due_date: e.target.value }))}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-slate-50 focus:bg-white"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-base sm:text-xs bg-slate-50 focus:bg-white"
                 />
               </div>
             </div>
@@ -2289,7 +2289,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                   type="text"
                   value={editingVacLog.batch_lot_number}
                   onChange={(e) => setEditingVacLog((p) => ({ ...p, batch_lot_number: e.target.value }))}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-slate-50 focus:bg-white"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-base sm:text-xs bg-slate-50 focus:bg-white"
                 />
               </div>
               <div>
@@ -2298,7 +2298,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                   type="text"
                   value={editingVacLog.administered_by}
                   onChange={(e) => setEditingVacLog((p) => ({ ...p, administered_by: e.target.value }))}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-slate-50 focus:bg-white"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-base sm:text-xs bg-slate-50 focus:bg-white"
                 />
               </div>
             </div>

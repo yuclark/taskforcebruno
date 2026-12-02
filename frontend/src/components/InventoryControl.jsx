@@ -393,7 +393,7 @@ export default function InventoryControl({
             <select
               value={actionForm.transaction_type}
               onChange={(e) => setActionForm({ ...actionForm, transaction_type: e.target.value })}
-              className="w-full p-2 border border-slate-200 rounded-xl bg-slate-50 text-base sm:text-xs font-semibold text-slate-800 focus:bg-white focus:outline-none"
+              className="w-full p-2 border border-slate-200 rounded-xl bg-slate-50 text-base sm:text-xs font-semibold text-slate-800 focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15"
             >
               <option value="IN">Stock In (+ Inflow)</option>
               <option value="OUT">Log Disbursement (OUTFLOW)</option>
@@ -411,7 +411,7 @@ export default function InventoryControl({
               placeholder="Amount"
               value={actionForm.quantity_changed}
               onChange={(e) => setActionForm({ ...actionForm, quantity_changed: e.target.value })}
-              className="w-full p-2 border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none text-base sm:text-xs font-mono text-slate-800"
+              className="w-full p-2 border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 text-base sm:text-xs font-mono text-slate-800"
             />
           </div>
 
@@ -423,7 +423,7 @@ export default function InventoryControl({
               placeholder="e.g. Feeding station refill"
               value={actionForm.reason}
               onChange={(e) => setActionForm({ ...actionForm, reason: e.target.value })}
-              className="w-full p-2 border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none text-base sm:text-xs text-slate-800"
+              className="w-full p-2 border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 text-base sm:text-xs text-slate-800"
             />
           </div>
 
@@ -434,7 +434,7 @@ export default function InventoryControl({
               placeholder="Optional notes"
               value={actionForm.supplier_donor}
               onChange={(e) => setActionForm({ ...actionForm, supplier_donor: e.target.value })}
-              className="w-full p-2 border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none text-base sm:text-xs text-slate-800"
+              className="w-full p-2 border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 text-base sm:text-xs text-slate-800"
             />
           </div>
 
@@ -442,7 +442,7 @@ export default function InventoryControl({
             <button
               type="submit"
               disabled={submittingTx}
-              className={`w-full py-2.5 sm:py-2 text-white font-bold rounded-xl text-xs uppercase tracking-wide border-b-2 shadow-sm transition-all disabled:opacity-50 ${
+              className={`w-full py-2.5 sm:py-2 text-white font-bold rounded-xl text-xs uppercase tracking-wide border-b-2 shadow-sm transition-colors disabled:opacity-50 ${
                 actionForm.transaction_type === 'OUT'
                   ? 'bg-rose-700 hover:bg-rose-800 border-rose-900'
                   : 'bg-[#5C0612] hover:bg-[#42040B] border-[#D4AF37]'
@@ -475,7 +475,7 @@ export default function InventoryControl({
               aria-label={`Minimum alert threshold for ${item.item_name}`}
               value={thresholdDraft}
               onChange={(e) => setThresholdDraft(e.target.value)}
-              className="w-20 p-2 bg-transparent focus:outline-none text-base sm:text-xs font-mono font-bold text-slate-900"
+              className="w-20 p-2 bg-transparent focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 text-base sm:text-xs font-mono font-bold text-slate-900"
             />
             <span className="px-2.5 py-2 bg-slate-100 border-l border-slate-200 text-[10px] font-mono text-slate-500 select-none">
               {item.unit}
@@ -484,7 +484,7 @@ export default function InventoryControl({
           <button
             type="submit"
             disabled={savingThreshold}
-            className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-[11px] uppercase tracking-wide shadow-sm transition-all disabled:opacity-50 whitespace-nowrap"
+            className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-[11px] uppercase tracking-wide shadow-sm transition-colors disabled:opacity-50 whitespace-nowrap"
           >
             {savingThreshold ? 'Saving...' : 'Update Threshold'}
           </button>
@@ -497,7 +497,7 @@ export default function InventoryControl({
     <div className="w-full max-w-7xl mx-auto space-y-5 sm:space-y-6 text-xs text-slate-700 animate-fade-in pb-8 text-left font-sans">
       {/* Stats Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 select-none">
-        <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-sm text-left">
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm text-left">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold text-slate-500">Total Items</span>
             <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700">
@@ -510,7 +510,7 @@ export default function InventoryControl({
           <p className="text-[11px] text-slate-400 mt-0.5">Tracked supplies</p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-sm text-left">
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm text-left">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold text-slate-500">Low Stock</span>
             <span
@@ -529,7 +529,7 @@ export default function InventoryControl({
           <p className="text-[11px] text-slate-400 mt-0.5">At or below alert limit</p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-sm text-left">
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm text-left">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold text-slate-500">Food &amp; Rations</span>
             <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amber-50 text-amber-600 border border-amber-200/70 flex items-center justify-center">
@@ -542,7 +542,7 @@ export default function InventoryControl({
           <p className="text-[11px] text-slate-400 mt-0.5">Feeding stock</p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-sm text-left">
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm text-left">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold text-slate-500">Medical Supplies</span>
             <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-50 text-blue-600 border border-blue-200/70 flex items-center justify-center">
@@ -557,12 +557,12 @@ export default function InventoryControl({
       </div>
 
       {/* Subtab & Filter Header */}
-      <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 shadow-sm flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-3 text-left">
+      <div className="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-sm flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-3 text-left">
         <div className="flex bg-slate-100 p-1 rounded-xl font-mono text-[10px] font-bold uppercase select-none overflow-x-auto">
           <button
             type="button"
             onClick={() => setInventorySubTab('stock-list')}
-            className={`px-3.5 py-2 rounded-lg transition-all whitespace-nowrap ${
+            className={`px-3.5 py-2 rounded-lg transition-colors whitespace-nowrap ${
               inventorySubTab === 'stock-list'
                 ? 'bg-white text-[#5C0612] shadow-sm'
                 : 'text-slate-500 hover:text-slate-900'
@@ -573,7 +573,7 @@ export default function InventoryControl({
           <button
             type="button"
             onClick={() => setInventorySubTab('add-item')}
-            className={`px-3.5 py-2 rounded-lg transition-all whitespace-nowrap ${
+            className={`px-3.5 py-2 rounded-lg transition-colors whitespace-nowrap ${
               inventorySubTab === 'add-item'
                 ? 'bg-white text-[#5C0612] shadow-sm'
                 : 'text-slate-500 hover:text-slate-900'
@@ -584,7 +584,7 @@ export default function InventoryControl({
           <button
             type="button"
             onClick={() => setInventorySubTab('history')}
-            className={`px-3.5 py-2 rounded-lg transition-all whitespace-nowrap ${
+            className={`px-3.5 py-2 rounded-lg transition-colors whitespace-nowrap ${
               inventorySubTab === 'history'
                 ? 'bg-white text-[#5C0612] shadow-sm'
                 : 'text-slate-500 hover:text-slate-900'
@@ -603,7 +603,7 @@ export default function InventoryControl({
                 placeholder="Search catalog..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-8 pr-7 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none text-base sm:text-xs text-slate-800"
+                className="w-full pl-8 pr-7 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 text-base sm:text-xs text-slate-800"
               />
               {searchQuery && (
                 <button
@@ -620,7 +620,7 @@ export default function InventoryControl({
               <select
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
-                className="flex-1 sm:flex-initial px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-base sm:text-xs font-semibold text-slate-700 focus:outline-none"
+                className="flex-1 sm:flex-initial px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-base sm:text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15"
               >
                 <option value="All">All Categories</option>
                 <option value="Food">Food / Rations</option>
@@ -643,7 +643,7 @@ export default function InventoryControl({
 
       {/* PANEL 1: Stock List (Mobile Cards + Desktop Table) */}
       {inventorySubTab === 'stock-list' && (
-        <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl shadow-sm overflow-hidden text-left">
+        <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden text-left">
           {loadingInventory ? (
             <div className="p-14 text-center text-slate-500 font-mono text-xs flex flex-col items-center gap-2">
               <div className="w-6 h-6 border-2 border-slate-200 dark:border-zinc-800 border-t-[#5C0612] dark:border-t-[#DFBE6F] rounded-full animate-spin" />
@@ -861,7 +861,7 @@ export default function InventoryControl({
 
       {/* PANEL 2: Add Item Form */}
       {inventorySubTab === 'add-item' && (
-        <div className="w-full bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-sm animate-fade-in text-left">
+        <div className="w-full bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm animate-fade-in text-left">
           <div className="border-b border-slate-100 pb-3 mb-5">
             <h3 className="text-base font-black text-slate-900 tracking-tight">Add New Inventory Item</h3>
             <p className="text-[11px] text-slate-400 mt-0.5">
@@ -894,7 +894,7 @@ export default function InventoryControl({
                 }
                 value={newInventoryForm.item_name}
                 onChange={(e) => setNewInventoryForm({ ...newInventoryForm, item_name: e.target.value })}
-                className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none font-medium text-slate-900 text-base sm:text-xs"
+                className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 font-medium text-slate-900 text-base sm:text-xs"
               />
             </div>
 
@@ -904,7 +904,7 @@ export default function InventoryControl({
                 <select
                   value={newInventoryForm.category}
                   onChange={handleCategoryChange}
-                  className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none font-medium text-base sm:text-xs text-slate-800"
+                  className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 font-medium text-base sm:text-xs text-slate-800"
                 >
                   <option value="Food">Food / Rations</option>
                   <option value="Medical">Medical Supplies</option>
@@ -918,7 +918,7 @@ export default function InventoryControl({
                   <select
                     value={newInventoryForm.food_type}
                     onChange={(e) => setNewInventoryForm({ ...newInventoryForm, food_type: e.target.value })}
-                    className="w-full p-2.5 bg-slate-50 border border-slate-200 text-slate-800 font-medium rounded-xl focus:bg-white focus:outline-none text-base sm:text-xs"
+                    className="w-full p-2.5 bg-slate-50 border border-slate-200 text-slate-800 font-medium rounded-xl focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 text-base sm:text-xs"
                   >
                     <option value="Cat Food">Cat Food</option>
                     <option value="Dog Food">Dog Food</option>
@@ -935,7 +935,7 @@ export default function InventoryControl({
                   placeholder="0"
                   value={newInventoryForm.quantity}
                   onChange={(e) => setNewInventoryForm({ ...newInventoryForm, quantity: e.target.value })}
-                  className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono focus:bg-white focus:outline-none text-base sm:text-xs"
+                  className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 text-base sm:text-xs"
                 />
               </div>
 
@@ -944,7 +944,7 @@ export default function InventoryControl({
                 <select
                   value={newInventoryForm.unit}
                   onChange={(e) => setNewInventoryForm({ ...newInventoryForm, unit: e.target.value })}
-                  className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none font-medium text-base sm:text-xs text-slate-800"
+                  className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 font-medium text-base sm:text-xs text-slate-800"
                 >
                   {(CATEGORY_UNITS[newInventoryForm.category] || CATEGORY_UNITS.Food).map((u) => (
                     <option key={u.value} value={u.value}>
@@ -967,7 +967,7 @@ export default function InventoryControl({
                   placeholder="10"
                   value={newInventoryForm.min_threshold}
                   onChange={(e) => setNewInventoryForm({ ...newInventoryForm, min_threshold: e.target.value })}
-                  className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono focus:bg-white focus:outline-none text-base sm:text-xs"
+                  className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 text-base sm:text-xs"
                 />
               </div>
               <div>
@@ -978,7 +978,7 @@ export default function InventoryControl({
                   type="date"
                   value={newInventoryForm.expiration_date}
                   onChange={(e) => setNewInventoryForm({ ...newInventoryForm, expiration_date: e.target.value })}
-                  className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono focus:bg-white focus:outline-none text-base sm:text-xs"
+                  className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 text-base sm:text-xs"
                 />
               </div>
             </div>
@@ -992,14 +992,14 @@ export default function InventoryControl({
                 placeholder="e.g. CIT-U Alumni Association, Wildcat Pet Care Fund"
                 value={newInventoryForm.supplier_donor}
                 onChange={(e) => setNewInventoryForm({ ...newInventoryForm, supplier_donor: e.target.value })}
-                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none font-medium text-slate-900 text-base sm:text-xs"
+                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 font-medium text-slate-900 text-base sm:text-xs"
               />
             </div>
 
             <button
               type="submit"
               disabled={submittingCreate}
-              className="w-full py-3 bg-[#5C0612] text-white border-b-4 border-[#D4AF37] rounded-xl font-bold tracking-wider hover:bg-[#42040B] disabled:opacity-50 transition-all uppercase shadow-md text-xs"
+              className="w-full py-3 bg-[#5C0612] text-white rounded-xl font-bold tracking-wider hover:bg-[#42040B] disabled:opacity-50 transition-colors uppercase shadow-md text-xs"
             >
               {submittingCreate ? 'Saving Item...' : 'Add Item to Inventory'}
             </button>
@@ -1009,7 +1009,7 @@ export default function InventoryControl({
 
       {/* PANEL 3: Stock History Log (Mobile Cards + Desktop Table) */}
       {inventorySubTab === 'history' && (
-        <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl shadow-sm overflow-hidden text-left animate-fade-in">
+        <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden text-left animate-fade-in">
           <div className="p-4 border-b border-slate-100">
             <h4 className="font-bold text-slate-900 text-sm">Stock Movement History</h4>
             <p className="text-[11px] text-slate-400 mt-0.5">
@@ -1126,7 +1126,7 @@ export default function InventoryControl({
             aria-modal="true"
             className="fixed inset-0 bg-slate-950/40 backdrop-blur-sm flex items-center justify-center p-4 z-[90] animate-fade-in"
           >
-          <div className="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl border border-slate-100 text-center space-y-4 animate-scale-up">
+          <div className="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl border border-slate-100 text-center space-y-4 animate-scale-up">
             <div className="w-12 h-12 bg-rose-50 rounded-2xl flex items-center justify-center mx-auto border border-rose-200 text-rose-600">
               <MinusCircle className="w-6 h-6" />
             </div>
@@ -1182,7 +1182,7 @@ export default function InventoryControl({
                 type="button"
                 disabled={deductionModal.submitting}
                 onClick={handleConfirmDeduction}
-                className="flex-1 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs uppercase tracking-wide shadow-md transition-all disabled:opacity-50"
+                className="flex-1 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs uppercase tracking-wide shadow-md transition-colors disabled:opacity-50"
               >
                 {deductionModal.submitting ? 'Deducting...' : 'Confirm Deduction'}
               </button>
@@ -1200,7 +1200,7 @@ export default function InventoryControl({
             aria-modal="true"
             className="fixed inset-0 bg-slate-950/40 backdrop-blur-sm flex items-center justify-center p-4 z-[90] animate-fade-in"
           >
-          <div className="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl border border-slate-100 text-center space-y-4 animate-scale-up">
+          <div className="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl border border-slate-100 text-center space-y-4 animate-scale-up">
             <div className="w-12 h-12 bg-rose-50 rounded-2xl flex items-center justify-center mx-auto border border-rose-200 text-rose-600">
               <Trash2 className="w-6 h-6" />
             </div>
@@ -1225,7 +1225,7 @@ export default function InventoryControl({
                 type="button"
                 disabled={deleteModal.submitting}
                 onClick={executeDeleteItem}
-                className="flex-1 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs uppercase tracking-wide shadow-md transition-all disabled:opacity-50"
+                className="flex-1 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs uppercase tracking-wide shadow-md transition-colors disabled:opacity-50"
               >
                 {deleteModal.submitting ? 'Removing...' : 'Delete Item'}
               </button>
@@ -1262,7 +1262,7 @@ export default function InventoryControl({
           aria-modal="true"
           className="fixed inset-0 bg-slate-950/50 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in"
         >
-          <div className="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl border border-rose-200 text-center space-y-4 animate-scale-up">
+          <div className="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl border border-rose-200 text-center space-y-4 animate-scale-up">
             <div className="w-12 h-12 bg-rose-100 rounded-2xl flex items-center justify-center mx-auto border border-rose-300 text-rose-700">
               <AlertTriangle className="w-6 h-6" />
             </div>

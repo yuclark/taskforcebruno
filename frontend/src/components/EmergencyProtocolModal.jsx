@@ -17,23 +17,20 @@ import {
   Building2,
   CheckCircle2
 } from 'lucide-react';
+import { useDialogFocus } from '../lib/useDialogFocus';
 
 export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToReport }) {
   const [activeTab, setActiveTab] = useState('first_aid');
+  const dialogRef = useDialogFocus(isOpen, { onEscape: onClose });
 
   useEffect(() => {
     if (!isOpen) return undefined;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -53,21 +50,23 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/65 backdrop-blur-sm animate-fade-in"
     >
       <div
-        className="bg-white w-full max-w-3xl rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90dvh] text-left animate-scale-up"
+        ref={dialogRef}
+        tabIndex={-1}
+        className="bg-white w-full max-w-3xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90dvh] text-left animate-scale-up focus:outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Maroon Institutional Header */}
-        <div className="bg-[#5C0612] dark:bg-[#1B1416] px-5 sm:px-6 py-4 border-b-2 border-[#D4AF37] dark:border-b dark:border-zinc-800 flex items-center justify-between gap-3 text-white shrink-0">
+        <div className="bg-[#580B15] dark:bg-[#141113] px-5 sm:px-6 py-4 border-b border-white/10 dark:border-[#24242C] flex items-center justify-between gap-3 text-white shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-white/10 border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] shrink-0">
-              <ShieldAlert className="w-5 h-5" />
+            <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-[#DFBE6F] shrink-0">
+              <ShieldAlert className="w-5 h-5" aria-hidden="true" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-[#D4AF37]">
+                <span className="text-[11px] font-medium text-[#E5C97B]">
                   CIT-U Animal Biosecurity &amp; Public Safety
                 </span>
-                <span className="bg-rose-500/25 text-rose-100 border border-rose-300/30 text-[9px] font-semibold px-2 py-0.5 rounded-md">
+                <span className="bg-rose-500/25 text-rose-100 border border-rose-300/30 text-[11px] font-semibold px-2 py-0.5 rounded-md">
                   RA 9482
                 </span>
               </div>
@@ -81,14 +80,18 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
             type="button"
             onClick={onClose}
             aria-label="Close Protocol Guide"
-            className="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-stone-200 hover:text-white transition-colors shrink-0"
+            className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-stone-200 hover:text-white transition-colors shrink-0"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
         {/* Clean 4-Column Tab Navigation (No Horizontal Scrollbar) */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-slate-200 bg-slate-50 px-3 sm:px-5 pt-2 gap-1 select-none shrink-0 text-xs">
+        <div
+          role="tablist"
+          aria-label="Emergency protocol sections"
+          className="grid grid-cols-2 sm:grid-cols-4 border-b border-slate-200 bg-slate-50 px-3 sm:px-5 pt-2 gap-1 shrink-0 text-xs"
+        >
           {tabs.map((tab) => {
             const TabIcon = tab.Icon;
             const isActive = activeTab === tab.id;
@@ -96,14 +99,16 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
               <button
                 key={tab.id}
                 type="button"
+                role="tab"
+                aria-selected={isActive}
                 onClick={() => setActiveTab(tab.id)}
-                className={`py-2.5 px-2.5 font-semibold border-b-2 rounded-t-xl transition-all flex items-center justify-center gap-1.5 text-[11px] sm:text-xs ${
+                className={`py-2.5 px-2.5 font-semibold border-b-2 rounded-t-lg transition-colors flex items-center justify-center gap-1.5 text-xs ${
                   isActive
-                    ? 'border-[#5C0612] text-[#5C0612] bg-white shadow-sm'
+                    ? 'border-[#6B0F1A] text-[#6B0F1A] bg-white'
                     : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-white/60'
                 }`}
               >
-                <TabIcon className={`w-3.5 h-3.5 shrink-0 ${isActive ? tab.iconColor : 'text-slate-400'}`} />
+                <TabIcon className={`w-3.5 h-3.5 shrink-0 ${isActive ? tab.iconColor : 'text-slate-400'}`} aria-hidden="true" />
                 <span className="truncate">{tab.label}</span>
               </button>
             );
@@ -111,7 +116,7 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
         </div>
 
         {/* Modal Scrollable Content Area */}
-        <div className="p-5 sm:p-6 overflow-y-auto space-y-5 text-slate-700 text-xs leading-relaxed">
+        <div className="p-5 sm:p-6 overflow-y-auto overscroll-contain space-y-5 text-slate-700 text-xs leading-relaxed">
 
           {/* TAB 1: IMMEDIATE FIRST AID */}
           {activeTab === 'first_aid' && (
@@ -460,9 +465,9 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
                   onClose();
                   onNavigateToReport();
                 }}
-                className="flex-1 sm:flex-initial px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-semibold transition-all shadow-sm flex items-center justify-center gap-1.5"
+                className="flex-1 sm:flex-initial px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-xs font-semibold tfb-press shadow-sm flex items-center justify-center gap-1.5"
               >
-                <Siren className="w-4 h-4 shrink-0" />
+                <Siren className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Log Urgent Incident Report</span>
               </button>
             )}
@@ -470,7 +475,7 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl text-xs font-semibold transition-all shadow-sm"
+              className="px-4 py-2.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-lg text-xs font-semibold tfb-press"
             >
               Close
             </button>

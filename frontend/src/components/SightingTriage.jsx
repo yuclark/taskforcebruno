@@ -131,7 +131,7 @@ export default function SightingTriage({ session, onAdmitStray, onSummaryRefresh
   return (
     <div className="w-full max-w-7xl mx-auto space-y-5 sm:space-y-6 text-xs text-slate-700 font-sans pb-8">
       {/* Header Banner */}
-      <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-left">
+      <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-left">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
             <h2 className="text-base md:text-lg font-black text-slate-900 tracking-tight">
@@ -190,7 +190,7 @@ export default function SightingTriage({ session, onAdmitStray, onSummaryRefresh
             key={tab.key}
             type="button"
             onClick={() => setFilter(tab.key)}
-            className={`px-3.5 py-2 rounded-xl border transition-all whitespace-nowrap ${
+            className={`px-3.5 py-2 rounded-xl border transition-colors whitespace-nowrap ${
               filter === tab.key
                 ? 'bg-[#5C0612] text-white border-[#5C0612] shadow-sm'
                 : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
@@ -203,7 +203,7 @@ export default function SightingTriage({ session, onAdmitStray, onSummaryRefresh
 
       {/* Sighting Cards */}
       {displayedReports.length === 0 ? (
-        <div className="border-2 border-dashed border-slate-200 rounded-3xl p-14 text-center text-slate-400 bg-white shadow-sm">
+        <div className="border-2 border-dashed border-slate-200 rounded-xl p-14 text-center text-slate-400 bg-white shadow-sm">
           <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto mb-3 text-emerald-700">
             <CheckCircle2 className="w-6 h-6" />
           </div>
@@ -222,7 +222,7 @@ export default function SightingTriage({ session, onAdmitStray, onSummaryRefresh
             return (
               <div
                 key={report.sighting_id}
-                className={`bg-white border rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col justify-between text-left transition-all hover:shadow-md space-y-4 ${
+                className={`bg-white border rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col justify-between text-left transition-colors hover:shadow-md space-y-4 ${
                   isUrgent && !isResolved
                     ? 'border-rose-400 border-l-8 border-l-rose-600 shadow-rose-100'
                     : isResolved
@@ -360,7 +360,7 @@ export default function SightingTriage({ session, onAdmitStray, onSummaryRefresh
                       <button
                         type="button"
                         onClick={() => openConfirmModal(report.sighting_id, 'Resolved')}
-                        className="px-4 py-2 bg-[#5C0612] hover:bg-[#42040B] border-b-2 border-[#D4AF37] text-white font-bold rounded-xl tracking-wide text-[10px] uppercase shadow-sm transition-colors flex items-center gap-1.5"
+                        className="px-4 py-2 bg-[#5C0612] hover:bg-[#42040B] text-white font-bold rounded-xl tracking-wide text-[10px] uppercase shadow-sm transition-colors flex items-center gap-1.5"
                       >
                         <Check className="w-3.5 h-3.5 text-[#D4AF37]" />
                         Resolve
@@ -382,7 +382,7 @@ export default function SightingTriage({ session, onAdmitStray, onSummaryRefresh
             aria-modal="true"
             className="fixed inset-0 bg-slate-950/40 backdrop-blur-sm flex items-center justify-center p-4 z-[90] animate-fade-in"
           >
-            <div className="bg-white rounded-3xl p-6 max-w-sm w-full border border-slate-100 text-center space-y-4 shadow-2xl animate-scale-up">
+            <div className="bg-white rounded-2xl p-6 max-w-sm w-full border border-slate-100 text-center space-y-4 shadow-2xl animate-scale-up">
               <h3 className="text-sm font-black text-slate-900 tracking-tight">Confirm Status Update</h3>
               <p className="text-xs text-slate-500 leading-relaxed">
                 Update Sighting Report <strong>#{triageModal.reportId}</strong> to{' '}
@@ -406,7 +406,7 @@ export default function SightingTriage({ session, onAdmitStray, onSummaryRefresh
                   type="button"
                   onClick={handleStatusMutation}
                   disabled={submittingStatus}
-                  className="flex-1 py-2.5 bg-[#5C0612] hover:bg-[#42040B] disabled:opacity-50 text-white rounded-xl text-[11px] uppercase shadow-md border-b-2 border-[#D4AF37] transition-all"
+                  className="flex-1 py-2.5 bg-[#5C0612] hover:bg-[#42040B] disabled:opacity-50 text-white rounded-xl text-[11px] uppercase shadow-md transition-colors"
                 >
                   {submittingStatus ? 'Updating...' : 'Confirm'}
                 </button>

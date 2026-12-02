@@ -29,7 +29,7 @@ export default function UserAvatar({
         src={safeSrc}
         alt={`${name} profile`}
         onError={() => setFailedSrc(safeSrc)}
-        className={`${sizeClass} ${roundedClass} object-cover shrink-0 select-none ${className}`}
+        className={`${sizeClass} ${roundedClass} object-cover shrink-0 select-none tfb-img-frame ${className}`}
       />
     );
   }

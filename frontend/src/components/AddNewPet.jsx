@@ -280,7 +280,7 @@ export default function AddNewPet({ onRefresh }) {
                     name="pet_type"
                     value={newPetForm.pet_type}
                     onChange={handleCreateChange}
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-sm sm:text-xs font-medium"
+                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-base sm:text-xs font-medium"
                   >
                     <option value="Campus Pet">Campus Pet (PET-###)</option>
                     <option value="Pet for Adoption">Pet for Adoption (ADOPT-###)</option>
@@ -297,7 +297,7 @@ export default function AddNewPet({ onRefresh }) {
                     readOnly
                     disabled
                     value={nextAutoPetId}
-                    className="w-full px-3 py-2.5 bg-slate-100 border border-slate-200 rounded-xl font-mono font-bold text-sm sm:text-xs text-[#5C0612] cursor-not-allowed"
+                    className="w-full px-3 py-2.5 bg-slate-100 border border-slate-200 rounded-xl font-mono font-bold text-base sm:text-xs text-[#5C0612] cursor-not-allowed"
                   />
                 </div>
 
@@ -309,7 +309,7 @@ export default function AddNewPet({ onRefresh }) {
                     name="species"
                     value={newPetForm.species}
                     onChange={handleCreateChange}
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-sm sm:text-xs font-medium"
+                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-base sm:text-xs font-medium"
                   >
                     <option value="Cat">Cat</option>
                     <option value="Dog">Dog</option>
@@ -329,7 +329,7 @@ export default function AddNewPet({ onRefresh }) {
                     value={newPetForm.name}
                     onChange={handleCreateChange}
                     placeholder={isStrayClassification ? 'Auto-named if left blank' : 'e.g. Bruno'}
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-sm sm:text-xs"
+                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-base sm:text-xs"
                   />
                 </div>
 
@@ -341,7 +341,7 @@ export default function AddNewPet({ onRefresh }) {
                     value={newPetForm.breed}
                     onChange={handleCreateChange}
                     placeholder="e.g. Puspin, Aspin"
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-sm sm:text-xs"
+                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-base sm:text-xs"
                   />
                 </div>
 
@@ -353,7 +353,7 @@ export default function AddNewPet({ onRefresh }) {
                     name="gender"
                     value={newPetForm.gender}
                     onChange={handleCreateChange}
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-sm sm:text-xs font-medium"
+                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-base sm:text-xs font-medium"
                   >
                     <option value="Male">Male</option>
                     <option value="Female">Female</option>
@@ -378,7 +378,7 @@ export default function AddNewPet({ onRefresh }) {
                     value={newPetForm.age}
                     onChange={handleCreateChange}
                     placeholder="e.g. 2 years, 6 months"
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-sm sm:text-xs"
+                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-base sm:text-xs"
                   />
                 </div>
 
@@ -395,7 +395,7 @@ export default function AddNewPet({ onRefresh }) {
                     value={newPetForm.weight}
                     onChange={handleCreateChange}
                     placeholder="e.g. 4.5"
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white font-mono text-sm sm:text-xs"
+                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white font-mono text-base sm:text-xs"
                   />
                 </div>
 
@@ -407,7 +407,7 @@ export default function AddNewPet({ onRefresh }) {
                     name="size"
                     value={newPetForm.size}
                     disabled
-                    className="w-full px-3 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-sm sm:text-xs text-slate-600 cursor-not-allowed"
+                    className="w-full px-3 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-base sm:text-xs text-slate-600 cursor-not-allowed"
                   >
                     <option value="Small">Small (&lt; 10 kg)</option>
                     <option value="Medium">Medium (10 - 25 kg)</option>
@@ -440,7 +440,7 @@ export default function AddNewPet({ onRefresh }) {
                     name="found_near"
                     value={newPetForm.found_near}
                     onChange={handleCreateChange}
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-sm sm:text-xs"
+                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-base sm:text-xs"
                   >
                     {CAMPUS_LOCATIONS.map((loc) => (
                       <option key={loc} value={loc}>
@@ -459,7 +459,7 @@ export default function AddNewPet({ onRefresh }) {
                     name="rescue_date"
                     value={newPetForm.rescue_date}
                     onChange={handleCreateChange}
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white font-mono text-sm sm:text-xs"
+                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white font-mono text-base sm:text-xs"
                   />
                 </div>
               </div>
@@ -481,7 +481,7 @@ export default function AddNewPet({ onRefresh }) {
                     value={newPetForm.current_conditions}
                     onChange={handleCreateChange}
                     placeholder="e.g. None, mild skin rash, limping paw"
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-sm sm:text-xs"
+                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-base sm:text-xs"
                   />
                   <span className="text-[11px] text-slate-400 block mt-1">
                     Any condition other than None is automatically logged in Medical Logs.
@@ -496,7 +496,7 @@ export default function AddNewPet({ onRefresh }) {
                     name="behavior_notes"
                     value={newPetForm.behavior_notes}
                     onChange={handleCreateChange}
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-sm sm:text-xs font-medium"
+                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-base sm:text-xs font-medium"
                   >
                     <option value="Friendly">Friendly</option>
                     <option value="Not Friendly">Not Friendly</option>
@@ -516,7 +516,7 @@ export default function AddNewPet({ onRefresh }) {
                     value={newPetForm.about_text}
                     onChange={handleCreateChange}
                     placeholder="Friendly intro shown on the community feed and adoption portal..."
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-sm sm:text-xs leading-relaxed resize-none"
+                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-base sm:text-xs leading-relaxed resize-none"
                   />
                 </div>
 
@@ -531,7 +531,7 @@ export default function AddNewPet({ onRefresh }) {
                     value={newPetForm.description}
                     onChange={handleCreateChange}
                     placeholder="e.g. orange tabby with white paws, notched left ear, blue collar..."
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-sm sm:text-xs leading-relaxed resize-none"
+                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-base sm:text-xs leading-relaxed resize-none"
                   />
                 </div>
               </div>
@@ -553,7 +553,7 @@ export default function AddNewPet({ onRefresh }) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full sm:w-auto px-7 py-3 bg-[#5C0612] hover:bg-[#42040B] text-white font-semibold rounded-xl border-b-2 border-[#D4AF37] shadow-sm transition-colors text-xs inline-flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full sm:w-auto px-7 py-3 bg-[#5C0612] hover:bg-[#42040B] text-white font-semibold rounded-xl shadow-sm transition-colors text-xs inline-flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 <Plus className="w-4 h-4 text-[#D4AF37]" />
                 <span>{submitting ? 'Registering...' : 'Register Animal'}</span>

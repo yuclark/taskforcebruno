@@ -182,7 +182,7 @@ export default function ReportSightingView({ session, initialZone = '' }) {
                   setIsEmergency((prev) => !prev);
                 }
               }}
-              className={`p-4 rounded-2xl border transition-all cursor-pointer ${
+              className={`p-4 rounded-2xl border transition-colors cursor-pointer ${
                 isEmergency
                   ? 'bg-rose-50 border-rose-300 shadow-sm'
                   : 'bg-slate-50/80 border-slate-200 hover:bg-slate-100/60'
@@ -275,7 +275,7 @@ export default function ReportSightingView({ session, initialZone = '' }) {
                 id="sighting-campus-zone"
                 value={campusZone}
                 onChange={(e) => setCampusZone(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white dark:bg-[#121216] border border-[#D8D3C9] dark:border-[#2C2C36] rounded-lg focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] font-medium text-zinc-900 dark:text-zinc-100 transition-colors text-base sm:text-sm"
+                className="w-full px-3.5 py-2.5 bg-white dark:bg-[#121216] border border-[#D8D3C9] dark:border-[#2C2C36] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]/15 focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] font-medium text-zinc-900 dark:text-zinc-100 transition-colors text-base sm:text-sm"
               >
                 {SIGHTING_CAMPUS_ZONES.map((zone) => (
                   <option key={zone} value={zone}>
@@ -304,7 +304,7 @@ export default function ReportSightingView({ session, initialZone = '' }) {
                 value={locationDetails}
                 onChange={(e) => setLocationDetails(e.target.value)}
                 placeholder="e.g. Ground floor stairs near Room 108, or behind the canteen…"
-                className="w-full px-3.5 py-2.5 bg-white dark:bg-[#121216] border border-[#D8D3C9] dark:border-[#2C2C36] rounded-lg focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] text-zinc-900 dark:text-zinc-100 transition-colors placeholder-zinc-400 text-base sm:text-sm"
+                className="w-full px-3.5 py-2.5 bg-white dark:bg-[#121216] border border-[#D8D3C9] dark:border-[#2C2C36] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]/15 focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] text-zinc-900 dark:text-zinc-100 transition-colors placeholder-zinc-400 text-base sm:text-sm"
               />
             </div>
 
@@ -319,7 +319,7 @@ export default function ReportSightingView({ session, initialZone = '' }) {
                 value={distinctFeatures}
                 onChange={(e) => setDistinctFeatures(e.target.value)}
                 placeholder="Describe coat colors, ear notch, visible injuries, collar, or behavior…"
-                className="w-full p-3 bg-white dark:bg-[#121216] border border-[#D8D3C9] dark:border-[#2C2C36] rounded-lg focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] leading-relaxed text-zinc-900 dark:text-zinc-100 transition-colors resize-none placeholder-zinc-400 text-base sm:text-sm"
+                className="w-full p-3 bg-white dark:bg-[#121216] border border-[#D8D3C9] dark:border-[#2C2C36] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]/15 focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] leading-relaxed text-zinc-900 dark:text-zinc-100 transition-colors resize-none placeholder-zinc-400 text-base sm:text-sm"
               />
             </div>
           </div>

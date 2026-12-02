@@ -91,7 +91,7 @@ export default function PostAnnouncement({ session }) {
   return (
     <div className="w-full max-w-7xl mx-auto space-y-5 sm:space-y-6 animate-fade-in font-sans text-xs text-slate-700 pb-8">
       {/* Header Banner */}
-      <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-left">
+      <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-left">
         <div>
           <h2 className="text-base md:text-lg font-black text-slate-900 tracking-tight flex items-center gap-2">
             <Megaphone className="w-4 h-4 text-[#5C0612]" />
@@ -120,7 +120,7 @@ export default function PostAnnouncement({ session }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
         {/* Left Column: Composer */}
-        <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm text-left">
+        <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm text-left">
           <form onSubmit={handlePublish} className="space-y-4">
             <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
               <div className="w-10 h-10 rounded-2xl bg-[#5C0612] text-[#D4AF37] flex items-center justify-center font-bold text-xs shadow-sm shrink-0 border border-[#D4AF37]/30">
@@ -144,7 +144,7 @@ export default function PostAnnouncement({ session }) {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Annual Campus Rabies Vaccination Drive Schedule"
-                className="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5C0612]/15 font-bold text-slate-900 text-base sm:text-xs placeholder-slate-400 transition-all"
+                className="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5C0612]/15 font-bold text-slate-900 text-base sm:text-xs placeholder-slate-400 transition-colors"
               />
             </div>
 
@@ -158,7 +158,7 @@ export default function PostAnnouncement({ session }) {
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 placeholder="Share dates, locations, guidelines, or reminders for students and faculty..."
-                className="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5C0612]/15 text-slate-800 text-base sm:text-xs leading-relaxed placeholder-slate-400 resize-none transition-all"
+                className="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5C0612]/15 text-slate-800 text-base sm:text-xs leading-relaxed placeholder-slate-400 resize-none transition-colors"
               />
             </div>
 
@@ -191,7 +191,7 @@ export default function PostAnnouncement({ session }) {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 bg-[#5C0612] hover:bg-[#42040B] text-white font-bold tracking-wider rounded-xl border-b-4 border-[#D4AF37] active:scale-[0.99] uppercase transition-all shadow-md text-xs disabled:opacity-50 flex items-center justify-center gap-2"
+                className="w-full py-3.5 bg-[#5C0612] hover:bg-[#42040B] text-white font-bold tracking-wider rounded-xl tfb-press uppercase transition-colors shadow-md text-xs disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 <Send className="w-4 h-4 text-[#D4AF37]" />
                 {loading ? 'Publishing...' : 'Publish to Community Feed'}
@@ -206,7 +206,7 @@ export default function PostAnnouncement({ session }) {
             Live Newsfeed Preview
           </span>
 
-          <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-5 shadow-sm space-y-4">
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-full bg-[#5C0612] text-[#D4AF37] flex items-center justify-center font-bold text-xs shrink-0 border border-[#D4AF37]/30">

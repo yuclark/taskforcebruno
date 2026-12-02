@@ -262,7 +262,7 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
             </button>
           </div>
 
-          <nav className="p-3 space-y-0.5 overflow-y-auto flex-1">
+          <nav className="p-3 space-y-0.5 overflow-y-auto overscroll-contain flex-1">
             {NAV_ITEMS.map(({ key, label, Icon }) => {
               const isActive = currentTab === key;
               return (
@@ -411,7 +411,7 @@ export default function DashboardContainer({ session, onLogout, onProfileUpdated
         </header>
 
         {/* Active View Surface */}
-        <div className="flex-1 relative min-h-0 bg-[#F7F6F3] dark:bg-[#0E0E11] overflow-y-auto">
+        <div className="flex-1 relative min-h-0 bg-[#F7F6F3] dark:bg-[#0E0E11] overflow-y-auto scroll-pt-4 scroll-pb-20">
           {currentTab === 'newsfeed' && (
             <div className="w-full p-4 sm:p-6">
               <NewsfeedView session={session} />

@@ -18,6 +18,7 @@ import {
 import UserAvatar from './UserAvatar';
 import { apiGet, apiPut } from '../lib/api';
 import { compressImageFile } from '../lib/imageCompression';
+import { useDialogFocus } from '../lib/useDialogFocus';
 import {
   PHONE_PATTERN,
   getUserDisplayName,
@@ -58,6 +59,11 @@ function ProfileSettingsDialog({ onClose, session, onProfileUpdated }) {
   const fileInputRef = useRef(null);
   const savingRef = useRef(false);
   const isStaff = isStaffSession(session);
+  const dialogRef = useDialogFocus(true, {
+    onEscape: () => {
+      if (!savingRef.current) onClose();
+    },
+  });
 
   useEffect(() => {
     savingRef.current = saving;
@@ -80,17 +86,12 @@ function ProfileSettingsDialog({ onClose, session, onProfileUpdated }) {
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape' && !savingRef.current) onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
 
     return () => {
       controller.abort();
       document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
     };
-  }, [onClose]);
+  }, []);
 
   // Revoke local object URL when replaced or unmounted
   useEffect(() => {
@@ -225,17 +226,19 @@ function ProfileSettingsDialog({ onClose, session, onProfileUpdated }) {
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/65 backdrop-blur-sm animate-fade-in"
     >
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="bg-white w-full max-w-xl rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92dvh] text-left animate-scale-up"
+        className="bg-white w-full max-w-xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92dvh] text-left animate-scale-up focus:outline-none"
       >
         {/* Maroon Institutional Header */}
-        <div className="bg-[#5C0612] dark:bg-[#1B1416] px-5 sm:px-6 py-4 border-b-2 border-[#D4AF37] dark:border-b dark:border-zinc-800 flex items-center justify-between gap-3 text-white shrink-0">
+        <div className="bg-[#580B15] dark:bg-[#141113] px-5 sm:px-6 py-4 border-b border-white/10 dark:border-[#24242C] flex items-center justify-between gap-3 text-white shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-white/10 border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] shrink-0">
-              <User className="w-5 h-5" />
+            <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-[#DFBE6F] shrink-0">
+              <User className="w-5 h-5" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#D4AF37] block">
+              <span className="text-[11px] font-medium text-[#E5C97B] block">
                 {isStaff ? 'MDC Staff Account' : 'CIT-U Community Account'}
               </span>
               <h2
@@ -252,15 +255,15 @@ function ProfileSettingsDialog({ onClose, session, onProfileUpdated }) {
             disabled={saving}
             onClick={onClose}
             aria-label="Close profile settings"
-            className="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-50 flex items-center justify-center text-stone-200 hover:text-white transition-colors shrink-0"
+            className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-50 flex items-center justify-center text-stone-200 hover:text-white transition-colors shrink-0"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
         {/* Scrollable Body */}
         <form onSubmit={handleSubmit} className="flex flex-col min-h-0 flex-1">
-          <div className="p-5 sm:p-6 overflow-y-auto space-y-5 text-xs text-slate-700">
+          <div className="p-5 sm:p-6 overflow-y-auto overscroll-contain space-y-5 text-xs text-slate-700">
             {error && (
               <div
                 role="alert"
@@ -561,12 +564,12 @@ function ProfileSettingsDialog({ onClose, session, onProfileUpdated }) {
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2.5 bg-[#5C0612] hover:bg-[#42040B] dark:bg-[#7A1121] dark:hover:bg-[#8E1628] disabled:opacity-60 text-white rounded-xl text-xs font-semibold border-b-2 border-[#D4AF37] dark:border-b-0 dark:ring-1 dark:ring-white/10 shadow-sm transition-colors inline-flex items-center gap-2"
+              className="px-5 py-2.5 bg-[#6B0F1A] hover:bg-[#520B13] dark:bg-[#991B2E] dark:hover:bg-[#B02137] disabled:opacity-60 text-white rounded-lg text-xs font-semibold shadow-sm tfb-press inline-flex items-center gap-2"
             >
               {saving ? (
                 <>
                   <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  <span>Saving...</span>
+                  <span>Saving…</span>
                 </>
               ) : (
                 <span>Save Changes</span>

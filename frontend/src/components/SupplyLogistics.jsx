@@ -137,7 +137,7 @@ export default function SupplyLogistics() {
 
   if (loading) {
     return (
-      <div className="w-full max-w-sm bg-white border border-slate-200 rounded-3xl p-14 text-center shadow-sm mx-auto flex flex-col items-center justify-center">
+      <div className="w-full max-w-sm bg-white border border-slate-200 rounded-2xl p-14 text-center shadow-sm mx-auto flex flex-col items-center justify-center">
         <div className="w-8 h-8 border-4 border-slate-100 border-t-[#5C0612] rounded-full animate-spin mb-4" />
         <p className="text-xs text-slate-500 font-medium">Loading campus supply inventory...</p>
       </div>
@@ -325,7 +325,7 @@ export default function SupplyLogistics() {
               No inventory entries logged yet.
             </div>
           ) : (
-            <div className="space-y-3 max-h-[290px] overflow-y-auto pr-1">
+            <div className="space-y-3 max-h-[290px] overflow-y-auto overscroll-contain pr-1">
               {inventory.map((item) => {
                 const qty = Number(item.quantity) || 0;
                 const threshold = Number(item.min_threshold ?? 10);
@@ -351,7 +351,7 @@ export default function SupplyLogistics() {
                     <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
                       <div
                         style={{ width: `${widthPct}%` }}
-                        className={`h-full rounded-full transition-all duration-500 ${
+                        className={`h-full rounded-full transition-colors duration-500 ${
                           isDeficit ? 'bg-rose-500' : 'bg-[#5C0612]'
                         }`}
                       />
@@ -417,7 +417,7 @@ export default function SupplyLogistics() {
                   <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
                     <div
                       style={{ width: `${skuPercent}%` }}
-                      className={`h-full rounded-full transition-all duration-500 ${cat.color}`}
+                      className={`h-full rounded-full transition-colors duration-500 ${cat.color}`}
                     />
                   </div>
                 </div>

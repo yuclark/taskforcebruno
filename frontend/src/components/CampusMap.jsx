@@ -480,7 +480,7 @@ export default function CampusMap({
                   style={{ left: `${zone.x}%`, top: `${zone.y}%` }}
                   title={zone.name}
                   aria-label={`Select ${zone.name}`}
-                  className={`absolute -translate-x-1/2 -translate-y-1/2 group focus:outline-none transition-all duration-150 ${
+                  className={`absolute -translate-x-1/2 -translate-y-1/2 group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6B0F1A] dark:focus-visible:outline-[#DFBE6F] transition-[transform,opacity] duration-150 ease-out ${
                     isSelected ? 'z-30 scale-110' : urgentCount > 0 ? 'z-20' : 'z-10 hover:z-25 hover:scale-105'
                   } ${dimmed ? 'opacity-40' : 'opacity-100'}`}
                 >
@@ -596,7 +596,7 @@ export default function CampusMap({
             {loading ? (
               <div className="py-8 text-center text-xs text-slate-400">Loading building activity...</div>
             ) : (
-              <div className="space-y-4 max-h-[420px] overflow-y-auto pr-1">
+              <div className="space-y-4 max-h-[420px] overflow-y-auto overscroll-contain pr-1">
                 {/* Resident / Campus Pets in this Building */}
                 {(layerFilter === 'all' || layerFilter === 'pets') && (
                   <div className="space-y-2">

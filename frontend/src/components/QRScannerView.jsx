@@ -610,7 +610,7 @@ export default function QRScannerView({ onProfileIdentified }) {
                     value={manualId}
                     onChange={(e) => setManualId(e.target.value)}
                     placeholder="e.g. PET-001 or STRAY-004…"
-                    className="flex-1 min-w-0 bg-white dark:bg-[#121216] border border-[#D8D3C9] dark:border-[#2C2C36] rounded-lg px-3.5 h-10 text-base sm:text-sm focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 font-mono"
+                    className="flex-1 min-w-0 bg-white dark:bg-[#121216] border border-[#D8D3C9] dark:border-[#2C2C36] rounded-lg px-3.5 h-10 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]/15 focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 font-mono"
                   />
                   <button
                     type="submit"
@@ -700,7 +700,7 @@ export default function QRScannerView({ onProfileIdentified }) {
                       </button>
                     </div>
 
-                    <div className="space-y-2 max-h-[240px] overflow-y-auto pr-1">
+                    <div className="space-y-2 max-h-[240px] overflow-y-auto overscroll-contain pr-1">
                       {aiCandidates.map((candidate, idx) => (
                         <div
                           key={candidate.pet_id}
@@ -781,7 +781,7 @@ export default function QRScannerView({ onProfileIdentified }) {
                     value={petDescription}
                     onChange={(e) => setPetDescription(e.target.value)}
                     placeholder="e.g. Orange tabby cat with white paws near the canteen…"
-                    className="w-full bg-white dark:bg-[#121216] border border-[#D8D3C9] dark:border-[#2C2C36] rounded-lg p-3 text-base sm:text-sm focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 resize-none leading-relaxed"
+                    className="w-full bg-white dark:bg-[#121216] border border-[#D8D3C9] dark:border-[#2C2C36] rounded-lg p-3 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#6B0F1A]/15 focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 resize-none leading-relaxed"
                   />
                   <button
                     type="submit"

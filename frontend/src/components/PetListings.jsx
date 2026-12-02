@@ -391,7 +391,7 @@ export default function PetListings({
                 required
                 value={editFormData.name || ''}
                 onChange={handleEditChange}
-                className="w-full p-2 border border-slate-200 rounded-lg text-sm sm:text-xs"
+                className="w-full p-2 border border-slate-200 rounded-lg text-base sm:text-xs"
               />
             </div>
             <div>
@@ -400,7 +400,7 @@ export default function PetListings({
                 name="species"
                 value={editFormData.species || 'Cat'}
                 onChange={handleEditChange}
-                className="w-full p-2 border border-slate-200 rounded-lg text-sm sm:text-xs bg-white"
+                className="w-full p-2 border border-slate-200 rounded-lg text-base sm:text-xs bg-white"
               >
                 <option value="Cat">Cat</option>
                 <option value="Dog">Dog</option>
@@ -414,7 +414,7 @@ export default function PetListings({
                 name="pet_type"
                 value={editFormData.pet_type || 'Campus Pet'}
                 onChange={handleEditChange}
-                className="w-full p-2 border border-slate-200 rounded-lg text-sm sm:text-xs bg-white"
+                className="w-full p-2 border border-slate-200 rounded-lg text-base sm:text-xs bg-white"
               >
                 <option value="Campus Pet">Campus Pet</option>
                 <option value="Pet for Adoption">Pet for Adoption</option>
@@ -428,7 +428,7 @@ export default function PetListings({
                 name="breed"
                 value={editFormData.breed || ''}
                 onChange={handleEditChange}
-                className="w-full p-2 border border-slate-200 rounded-lg text-sm sm:text-xs"
+                className="w-full p-2 border border-slate-200 rounded-lg text-base sm:text-xs"
               />
             </div>
           </div>
@@ -440,7 +440,7 @@ export default function PetListings({
                 name="gender"
                 value={editFormData.gender || 'Male'}
                 onChange={handleEditChange}
-                className="w-full p-2 border border-slate-200 rounded-lg text-sm sm:text-xs bg-white"
+                className="w-full p-2 border border-slate-200 rounded-lg text-base sm:text-xs bg-white"
               >
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
@@ -453,7 +453,7 @@ export default function PetListings({
                 name="age"
                 value={editFormData.age || ''}
                 onChange={handleEditChange}
-                className="w-full p-2 border border-slate-200 rounded-lg text-sm sm:text-xs"
+                className="w-full p-2 border border-slate-200 rounded-lg text-base sm:text-xs"
               />
             </div>
             <div>
@@ -462,7 +462,7 @@ export default function PetListings({
                 name="size"
                 value={editFormData.size || 'Small'}
                 disabled
-                className="w-full p-2 border border-slate-200 bg-slate-100 text-slate-600 rounded-lg cursor-not-allowed text-sm sm:text-xs"
+                className="w-full p-2 border border-slate-200 bg-slate-100 text-slate-600 rounded-lg cursor-not-allowed text-base sm:text-xs"
               >
                 <option value="Small">Small (&lt; 10 kg)</option>
                 <option value="Medium">Medium (10 - 25 kg)</option>
@@ -480,7 +480,7 @@ export default function PetListings({
                 value={editFormData.weight || ''}
                 onChange={handleEditChange}
                 required
-                className="w-full p-2 border border-slate-200 rounded-lg font-mono text-sm sm:text-xs"
+                className="w-full p-2 border border-slate-200 rounded-lg font-mono text-base sm:text-xs"
               />
             </div>
           </div>
@@ -511,7 +511,7 @@ export default function PetListings({
                 name="found_near"
                 value={editFormData.found_near || CAMPUS_LOCATIONS[0]}
                 onChange={handleEditChange}
-                className="w-full p-2 border border-slate-200 bg-white rounded-lg text-sm sm:text-xs"
+                className="w-full p-2 border border-slate-200 bg-white rounded-lg text-base sm:text-xs"
               >
                 {CAMPUS_LOCATIONS.map((loc) => (
                   <option key={loc} value={loc}>
@@ -527,7 +527,7 @@ export default function PetListings({
                 name="rescue_date"
                 value={editFormData.rescue_date || ''}
                 onChange={handleEditChange}
-                className="w-full p-2 border border-slate-200 rounded-lg font-mono text-sm sm:text-xs"
+                className="w-full p-2 border border-slate-200 rounded-lg font-mono text-base sm:text-xs"
               />
             </div>
           </div>
@@ -542,7 +542,7 @@ export default function PetListings({
                 name="current_conditions"
                 value={editFormData.current_conditions || ''}
                 onChange={handleEditChange}
-                className="w-full p-2 border border-slate-200 rounded-lg text-sm sm:text-xs"
+                className="w-full p-2 border border-slate-200 rounded-lg text-base sm:text-xs"
               />
             </div>
             <div>
@@ -551,7 +551,7 @@ export default function PetListings({
                 name="behavior_notes"
                 value={editFormData.behavior_notes || 'Friendly'}
                 onChange={handleEditChange}
-                className="w-full p-2 border border-slate-200 rounded-lg text-sm sm:text-xs bg-white"
+                className="w-full p-2 border border-slate-200 rounded-lg text-base sm:text-xs bg-white"
               >
                 <option value="Friendly">Friendly</option>
                 <option value="Not Friendly">Not Friendly</option>
@@ -567,7 +567,7 @@ export default function PetListings({
               name="primary_image"
               value={editFormData.primary_image || ''}
               onChange={handleEditChange}
-              className="w-full p-2 border border-slate-200 rounded-lg font-mono text-sm sm:text-xs"
+              className="w-full p-2 border border-slate-200 rounded-lg font-mono text-base sm:text-xs"
             />
           </div>
 
@@ -579,7 +579,7 @@ export default function PetListings({
                 rows="2"
                 value={editFormData.about_text || ''}
                 onChange={handleEditChange}
-                className="w-full p-2 border border-slate-200 rounded-lg text-slate-800 text-sm sm:text-xs resize-none"
+                className="w-full p-2 border border-slate-200 rounded-lg text-slate-800 text-base sm:text-xs resize-none"
               />
             </div>
             <div>
@@ -593,7 +593,7 @@ export default function PetListings({
                 value={editFormData.description || ''}
                 onChange={handleEditChange}
                 placeholder="e.g. orange tabby, white paws, red collar"
-                className="w-full p-2 border border-slate-200 rounded-lg text-slate-800 text-sm sm:text-xs resize-none"
+                className="w-full p-2 border border-slate-200 rounded-lg text-slate-800 text-base sm:text-xs resize-none"
               />
             </div>
           </div>
@@ -630,7 +630,7 @@ export default function PetListings({
             <img
               src={safeImageUrl(detail?.primary_image, DEFAULT_PET_IMAGE)}
               alt={detail?.name || 'Campus companion'}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover tfb-img-frame"
               referrerPolicy="no-referrer"
             />
           )}
@@ -787,7 +787,7 @@ export default function PetListings({
                       <img
                         src={safeImageUrl(pet.primary_image, DEFAULT_PET_IMAGE)}
                         alt={pet.name}
-                        className="w-12 h-12 rounded-xl object-cover border border-slate-200 shrink-0 bg-slate-100"
+                        className="w-12 h-12 rounded-xl object-cover tfb-img-frame shrink-0 bg-slate-100"
                         loading="lazy"
                       />
                       <div className="min-w-0 flex-1 space-y-1">
@@ -1180,7 +1180,7 @@ export default function PetListings({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white border border-slate-200 shadow-2xl rounded-3xl max-w-sm w-full max-h-[92dvh] overflow-y-auto p-5 sm:p-6 text-center space-y-4 animate-scale-up tfb-print-modal-card"
+            className="bg-white border border-slate-200 shadow-2xl rounded-2xl max-w-sm w-full max-h-[92dvh] overflow-y-auto overscroll-contain p-5 sm:p-6 text-center space-y-4 animate-scale-up tfb-print-modal-card"
           >
             <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-white tfb-keep-light tfb-print-collar-tag">
               <img

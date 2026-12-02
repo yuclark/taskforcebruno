@@ -78,7 +78,7 @@ export default function PetProfileView({ petId, onBackToScanner }) {
   if (loading) {
     return (
       <div className="w-full max-w-4xl mx-auto py-16 px-4 text-center">
-        <div className="bg-white rounded-3xl p-10 border border-slate-200 shadow-xs max-w-md mx-auto space-y-3">
+        <div className="bg-white rounded-2xl p-10 border border-slate-200 shadow-xs max-w-md mx-auto space-y-3">
           <div className="w-9 h-9 border-3 border-slate-200 border-t-[#5C0612] rounded-full animate-spin mx-auto" />
           <h4 className="text-sm font-bold text-slate-900">Loading Animal Profile</h4>
           <p className="text-xs text-slate-500">Retrieving record #{petId}...</p>
@@ -90,7 +90,7 @@ export default function PetProfileView({ petId, onBackToScanner }) {
   if (error || !petData) {
     return (
       <div className="w-full max-w-4xl mx-auto py-12 px-4 text-center">
-        <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-xs max-w-md mx-auto space-y-4">
+        <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-xs max-w-md mx-auto space-y-4">
           <div className="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center mx-auto">
             <AlertTriangle className="w-6 h-6" />
           </div>
@@ -181,8 +181,8 @@ export default function PetProfileView({ petId, onBackToScanner }) {
       </div>
 
       {/* Main Profile Card */}
-      <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="bg-[#5C0612] dark:bg-[#1B1416] px-5 sm:px-6 py-4 flex items-center justify-between gap-3 text-white border-b-2 border-[#D4AF37] dark:border-b dark:border-zinc-800">
+      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="bg-[#5C0612] dark:bg-[#1B1416] px-5 sm:px-6 py-4 flex items-center justify-between gap-3 text-white border-b border-white/10 dark:border-[#24242C]">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-9 h-9 rounded-xl bg-white/10 border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] shrink-0">
               <ShieldCheck className="w-5 h-5" />
@@ -207,7 +207,7 @@ export default function PetProfileView({ petId, onBackToScanner }) {
               <img
                 src={safeImageUrl(petData.primary_image, DEFAULT_PET_IMAGE)}
                 alt={petData.name}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover tfb-img-frame"
               />
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
                 <span className="px-2.5 py-1 bg-black/65 backdrop-blur-sm text-white text-xs font-semibold rounded-lg">

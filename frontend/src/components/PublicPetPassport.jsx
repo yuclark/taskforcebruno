@@ -3,6 +3,7 @@ import { AlertTriangle, Check, PhoneCall, RotateCw, Share2, ShieldAlert, X } fro
 import ThemeToggle from './ThemeToggle';
 import { PUBLIC_APP_URL, apiGet } from '../lib/api';
 import { getVaccinationBadgeStyles, isPetQuarantined, safeImageUrl } from '../lib/pets';
+import { useDialogFocus } from '../lib/useDialogFocus';
 
 export default function PublicPetPassport({ petId, isLoggedIn = false, onClose, onGoLogin }) {
   const [pet, setPet] = useState(null);
@@ -82,19 +83,16 @@ export default function PublicPetPassport({ petId, isLoggedIn = false, onClose, 
     };
   }, [petId]);
 
-  // Lock background scroll & support Escape to close
+  // Lock background scroll & trap focus inside passport dialog
+  const dialogRef = useDialogFocus(true, { onEscape: onClose });
+
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape' && onClose) onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
     };
-  }, [onClose]);
+  }, []);
 
   const expiryMs = pet?.quarantine_expiry_date ? new Date(pet.quarantine_expiry_date).getTime() : NaN;
   const hasValidExpiry = !Number.isNaN(expiryMs);
@@ -111,9 +109,11 @@ export default function PublicPetPassport({ petId, isLoggedIn = false, onClose, 
       className="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6 animate-fade-in"
     >
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
         style={{ maxHeight: 'calc(100dvh - 1.5rem)' }}
-        className="bg-white dark:bg-[#16161B] rounded-xl max-w-lg w-full shadow-2xl border border-[#E5E1D8] dark:border-[#2C2C36] flex flex-col overflow-hidden text-zinc-900 dark:text-zinc-100 text-left animate-scale-up"
+        className="bg-white dark:bg-[#16161B] rounded-xl max-w-lg w-full shadow-2xl border border-[#E5E1D8] dark:border-[#2C2C36] flex flex-col overflow-hidden text-zinc-900 dark:text-zinc-100 text-left animate-scale-up focus:outline-none"
       >
         {/* Pinned Institutional Top Header — Clean & Uncluttered on 375px */}
         <div className="bg-[#580B15] dark:bg-[#141113] text-white px-4 py-3.5 flex items-center justify-between gap-2 border-b border-white/10 dark:border-[#24242C] shrink-0">
@@ -158,7 +158,7 @@ export default function PublicPetPassport({ petId, isLoggedIn = false, onClose, 
           {loading ? (
             <div className="p-12 text-center space-y-3">
               <div className="w-8 h-8 border-3 border-slate-200 dark:border-zinc-800 border-t-[#5C0612] dark:border-t-[#DFBE6F] rounded-full animate-spin mx-auto" />
-              <p className="text-xs text-slate-500 font-medium">Looking up collar tag #{petId}...</p>
+              <p className="text-xs text-slate-500 font-medium">Looking up collar tag #{petId}…</p>
             </div>
           ) : error ? (
             <div className="p-8 text-center space-y-3.5">
@@ -236,7 +236,7 @@ export default function PublicPetPassport({ petId, isLoggedIn = false, onClose, 
                 <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 pb-4 border-b border-[#E5E1D8] dark:border-[#272730] text-center sm:text-left">
                   <div className="w-20 h-20 sm:w-22 sm:h-22 rounded-xl overflow-hidden border border-[#E5E1D8] dark:border-[#2C2C36] shrink-0 bg-[#F1EFEA] dark:bg-[#1E1E25]">
                     {portraitUrl ? (
-                      <img src={portraitUrl} alt={pet.name} className="w-full h-full object-cover" />
+                      <img src={portraitUrl} alt={pet.name} className="w-full h-full object-cover tfb-img-frame" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-zinc-400 text-xs font-medium">
                         No Photo

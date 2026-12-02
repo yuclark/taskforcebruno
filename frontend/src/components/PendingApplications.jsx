@@ -332,7 +332,7 @@ export default function PendingApplications({ onRefresh }) {
                         <p className="text-xs text-slate-500 mt-0.5">{app.address}</p>
                       </div>
 
-                      <div className="bg-[#5C0612] text-white font-mono px-3 py-1.5 rounded-xl text-center border-b-2 border-[#D4AF37] shrink-0 self-start">
+                      <div className="bg-[#5C0612] text-white font-mono px-3 py-1.5 rounded-xl text-center shrink-0 self-start">
                         <span className="text-[9px] text-[#D4AF37] block uppercase font-semibold">
                           Target Pet
                         </span>
@@ -409,7 +409,7 @@ export default function PendingApplications({ onRefresh }) {
                           petId: app.pet_id,
                         })
                       }
-                      className="flex-1 sm:flex-initial px-5 py-2 bg-[#5C0612] hover:bg-[#42040B] text-white font-semibold rounded-xl border-b-2 border-[#D4AF37] text-xs inline-flex items-center justify-center gap-1.5"
+                      className="flex-1 sm:flex-initial px-5 py-2 bg-[#5C0612] hover:bg-[#42040B] text-white font-semibold rounded-xl text-xs inline-flex items-center justify-center gap-1.5"
                     >
                       <Check className="w-3.5 h-3.5 text-[#D4AF37]" />
                       <span>Approve Placement</span>
@@ -554,7 +554,7 @@ export default function PendingApplications({ onRefresh }) {
                                 name: vol.full_name,
                               })
                             }
-                            className="px-4 py-2 bg-[#5C0612] hover:bg-[#42040B] text-white font-semibold rounded-xl border-b-2 border-[#D4AF37] text-xs"
+                            className="px-4 py-2 bg-[#5C0612] hover:bg-[#42040B] text-white font-semibold rounded-xl text-xs"
                           >
                             Approve Volunteer
                           </button>
