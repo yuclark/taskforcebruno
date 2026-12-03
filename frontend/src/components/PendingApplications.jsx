@@ -2,10 +2,8 @@ import { useState, useEffect, useCallback } from 'react';
 import {
   AlertTriangle,
   Check,
-  CheckCircle2,
   RotateCw,
   Trash2,
-  Users,
   X,
 } from 'lucide-react';
 import { apiDelete, apiGet, apiPut } from '../lib/api';
@@ -302,11 +300,12 @@ export default function PendingApplications({ onRefresh }) {
               Loading adoption queue...
             </div>
           ) : pendingAdoptions.length === 0 ? (
-            <div className="w-full border border-dashed border-slate-300 rounded-2xl p-12 text-center bg-white space-y-2">
-              <CheckCircle2 className="w-9 h-9 text-emerald-600 mx-auto" />
-              <h4 className="text-sm font-bold text-slate-800">All Caught Up</h4>
-              <p className="text-xs text-slate-500 max-w-md mx-auto">
-                No pending adoption applications are awaiting review.
+            <div className="w-full border border-[#E5E1D8] dark:border-[#272730] rounded-xl p-12 text-center bg-white dark:bg-[#16161B] space-y-1.5">
+              <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                No pending adoption applications
+              </h4>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-md mx-auto">
+                New adoption requests from students and staff will appear here for review.
               </p>
             </div>
           ) : (
@@ -464,10 +463,11 @@ export default function PendingApplications({ onRefresh }) {
               Loading volunteer applications...
             </div>
           ) : filteredVolunteers.length === 0 ? (
-            <div className="w-full border border-dashed border-slate-300 rounded-2xl p-12 text-center bg-white space-y-2">
-              <Users className="w-9 h-9 text-slate-300 mx-auto" />
-              <h4 className="text-sm font-bold text-slate-800">No Volunteer Applications</h4>
-              <p className="text-xs text-slate-500">
+            <div className="w-full border border-[#E5E1D8] dark:border-[#272730] rounded-xl p-12 text-center bg-white dark:bg-[#16161B] space-y-1.5">
+              <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                No volunteer applications
+              </h4>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
                 No volunteer applications match the current filter.
               </p>
             </div>

@@ -2,7 +2,6 @@ import { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import {
   RefreshCw,
-  CheckCircle2,
   Image as ImageIcon,
   Plus,
   Check,
@@ -203,13 +202,10 @@ export default function SightingTriage({ session, onAdmitStray, onSummaryRefresh
 
       {/* Sighting Cards */}
       {displayedReports.length === 0 ? (
-        <div className="border-2 border-dashed border-slate-200 rounded-xl p-14 text-center text-slate-400 bg-white shadow-sm">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto mb-3 text-emerald-700">
-            <CheckCircle2 className="w-6 h-6" />
-          </div>
-          <h4 className="text-sm font-bold text-slate-800">No Reports in this View</h4>
-          <p className="text-xs text-slate-400 mt-1 max-w-md mx-auto">
-            All sighting reports matching the selected filter have been addressed.
+        <div className="border border-[#E5E1D8] dark:border-[#272730] rounded-xl p-12 text-center bg-white dark:bg-[#16161B] space-y-1.5">
+          <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">No reports in this view</h4>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-md mx-auto">
+            There are no sighting reports matching the selected filter.
           </p>
         </div>
       ) : (
