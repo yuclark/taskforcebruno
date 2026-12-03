@@ -1,22 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import {
-  AlertTriangle,
-  Box,
-  Cat,
-  Check,
-  CheckCircle2,
-  Clock,
-  Copy,
-  Cross,
-  Dog,
-  Lock,
-  MapPin,
-  Package,
-  Shield,
-  Tag,
-  Users,
-  Utensils,
-} from 'lucide-react';
+import { Check, Copy } from 'lucide-react';
 import { apiGet, apiPost, apiPut } from '../lib/api';
 import {
   ID_PATTERN,
@@ -53,50 +36,36 @@ const DEFAULT_WISHLIST_ITEMS = [
     name: 'Cat Kibble / Dry Food',
     tier: 'Urgent',
     desc: 'Adult cat maintenance or mother & kitten formula',
-    icon: Cat,
-    color: 'text-amber-700',
   },
   {
     name: 'Dog Kibble / Dry Food',
     tier: 'Urgent',
     desc: 'All-breed dog maintenance kibble for campus canine companions',
-    icon: Dog,
-    color: 'text-indigo-700',
   },
   {
     name: 'Canned Wet Recovery Food',
     tier: 'High',
     desc: 'Chicken/tuna loaf for sick, recovering, or post-surgery pets',
-    icon: Utensils,
-    color: 'text-rose-700',
   },
   {
     name: 'Antiseptic & Wound Care',
     tier: 'High',
     desc: 'Povidone-iodine (Betadine), sterile gauze, medical tape, cotton',
-    icon: Cross,
-    color: 'text-emerald-700',
   },
   {
     name: 'Anti-Flea & Tick Treatment',
     tier: 'Moderate',
     desc: 'Topical drops (Frontline/NexGard) or antiparasitic pet soaps',
-    icon: Shield,
-    color: 'text-cyan-700',
   },
   {
     name: 'Clumping Cat Litter',
     tier: 'Moderate',
     desc: 'Bentonite or tofu cat litter for clinic and observation crates',
-    icon: Box,
-    color: 'text-amber-800',
   },
   {
     name: 'Reflective Safety Collars',
     tier: 'Ongoing',
     desc: 'Breakaway safety collars for tagging registered campus companions',
-    icon: Tag,
-    color: 'text-purple-700',
   },
 ];
 
@@ -279,80 +248,70 @@ export default function SupportAndVolunteers({ session }) {
   };
 
   return (
-    <div className="w-full space-y-6 sm:space-y-8 font-sans text-xs text-slate-700 pb-10 animate-fade-in text-left">
-      {/* Header Banner */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 md:p-8 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-5">
+    <div className="w-full space-y-6 font-sans text-xs text-zinc-700 dark:text-zinc-300 pb-10 animate-fade-in text-left">
+      {/* Clean Page Header */}
+      <div className="bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl p-5 sm:p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37]" />
-            <span className="text-[11px] font-bold font-mono uppercase tracking-wider text-[#5C0612]">
-              Community Advocacy &amp; Support
-            </span>
-          </div>
-          <h1 className="text-xl md:text-2xl font-black text-slate-900 tracking-tight">
+          <h1 className="text-lg sm:text-xl font-semibold text-zinc-900 dark:text-zinc-100 tracking-tight">
             Support Task Force Bruno
           </h1>
-          <p className="text-xs text-slate-500 mt-1 max-w-2xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1 max-w-2xl leading-relaxed">
             Task Force Bruno is a volunteer-led CIT-U initiative supporting daily feeding, immunization, TNR sterilization, and rescue care for campus animals.
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2 shrink-0 font-mono text-[10px] font-bold">
-          <span className="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 flex items-center gap-1.5">
-            <Users className="w-3.5 h-3.5 text-amber-700" />
-            100% Volunteer Driven
-          </span>
-          <span className="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 flex items-center gap-1.5">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
-            Live Clinic Inventory Sync
-          </span>
-        </div>
+        <span className="text-xs text-zinc-500 dark:text-zinc-400 shrink-0">
+          Volunteer-run &middot; Synced with clinic inventory
+        </span>
       </div>
 
       {/* Main Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left 7 Cols: Live Wishlist & Donations */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
-            <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div className="bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl p-5 sm:p-6 space-y-5">
+            <div className="flex items-center justify-between gap-2 border-b border-[#ECE8E1] dark:border-[#24242C] pb-3.5">
               <div>
-                <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                  <Package className="w-4 h-4 text-[#5C0612]" />
+                <h3 className="font-semibold text-zinc-900 dark:text-zinc-100 text-sm">
                   Needed Supplies &amp; Food Wishlist
                 </h3>
-                <p className="text-[11px] text-slate-400 mt-0.5">
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
                   Physical donations go directly to CIT-U feeding stations and clinic care.
                 </p>
               </div>
-              <span className="font-mono text-[10px] bg-slate-100 px-2.5 py-1 rounded-lg text-slate-600 font-bold shrink-0">
-                {lowStockNeeds.length > 0 ? `${lowStockNeeds.length} Live Shortages` : 'Open Needs'}
+              <span className="text-xs text-zinc-500 dark:text-zinc-400 font-mono tabular-nums shrink-0">
+                {lowStockNeeds.length > 0
+                  ? `${lowStockNeeds.length} ${lowStockNeeds.length === 1 ? 'shortage' : 'shortages'}`
+                  : 'Open needs'}
               </span>
             </div>
 
             {/* Live Low-Stock Needs Pulled From Clinic Inventory */}
             {lowStockNeeds.length > 0 && (
-              <div className="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-2.5">
-                <div className="flex items-center gap-2 text-rose-800 font-bold text-xs">
-                  <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
-                  <span>Priority Clinic Shortages (Live Inventory)</span>
+              <div className="p-4 rounded-xl bg-[#FAF9F6] dark:bg-[#121216] border border-[#E5E1D8] dark:border-[#272730] space-y-3">
+                <div className="flex items-center gap-2 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" aria-hidden="true" />
+                  <span>Priority Clinic Shortages</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {lowStockNeeds.map((item) => (
                     <div
                       key={item.id}
-                      className="p-3 rounded-xl bg-white border border-rose-200/80 flex items-start justify-between gap-2"
+                      className="p-3 rounded-lg bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] flex items-start justify-between gap-2"
                     >
                       <div className="min-w-0 flex-1">
-                        <p className="font-bold text-slate-900 text-xs leading-snug break-words">{item.name}</p>
-                        <p className="text-[11px] text-slate-500 mt-0.5">
-                          {item.category} &bull; Only{' '}
-                          <strong className="text-rose-700">
-                            {item.quantity} {item.unit}
-                          </strong>{' '}
-                          left
+                        <p className="font-semibold text-zinc-900 dark:text-zinc-100 text-xs leading-snug break-words">
+                          {item.name}
+                        </p>
+                        <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5 tabular-nums">
+                          {item.category} &middot;{' '}
+                          <span className="font-medium text-rose-600 dark:text-rose-400">
+                            {item.quantity} {item.unit} left
+                          </span>
                         </p>
                       </div>
-                      <span className="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[9px] font-mono font-bold uppercase shrink-0 mt-0.5">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-rose-600 dark:text-rose-400 shrink-0">
+                        <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" aria-hidden="true" />
                         {item.tier}
                       </span>
                     </div>
@@ -363,53 +322,55 @@ export default function SupportAndVolunteers({ session }) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {DEFAULT_WISHLIST_ITEMS.map((item) => {
-                const Icon = item.icon;
+                const dotClass =
+                  item.tier === 'Urgent'
+                    ? 'bg-rose-500'
+                    : item.tier === 'High'
+                    ? 'bg-amber-500'
+                    : item.tier === 'Moderate'
+                    ? 'bg-sky-500'
+                    : 'bg-zinc-400';
+                const tierTextClass =
+                  item.tier === 'Urgent'
+                    ? 'text-rose-600 dark:text-rose-400'
+                    : item.tier === 'High'
+                    ? 'text-amber-700 dark:text-amber-400'
+                    : 'text-zinc-500 dark:text-zinc-400';
                 return (
                   <div
                     key={item.name}
-                    className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 hover:border-slate-200 transition-colors flex items-start gap-3"
+                    className="p-3.5 rounded-xl bg-[#FAF9F6] dark:bg-[#121216] border border-[#E5E1D8] dark:border-[#272730] space-y-1"
                   >
-                    <div className="shrink-0 p-2 bg-white rounded-xl shadow-xs border border-slate-200">
-                      <Icon className={`w-4 h-4 ${item.color}`} />
+                    <div className="flex items-start justify-between gap-2">
+                      <h4 className="font-semibold text-zinc-900 dark:text-zinc-100 text-xs leading-snug">
+                        {item.name}
+                      </h4>
+                      <span className={`inline-flex items-center gap-1.5 text-[11px] font-medium shrink-0 ${tierTextClass}`}>
+                        <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dotClass}`} aria-hidden="true" />
+                        {item.tier}
+                      </span>
                     </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-start justify-between gap-1.5">
-                        <h4 className="font-bold text-slate-800 text-xs leading-snug">{item.name}</h4>
-                        <span
-                          className={`px-1.5 py-0.5 rounded text-[8px] font-mono font-bold uppercase tracking-wider shrink-0 mt-0.5 ${
-                            item.tier === 'Urgent'
-                              ? 'bg-rose-100 text-rose-800'
-                              : item.tier === 'High'
-                              ? 'bg-amber-100 text-amber-800'
-                              : 'bg-blue-100 text-blue-800'
-                          }`}
-                        >
-                          {item.tier}
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">{item.desc}</p>
-                    </div>
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">{item.desc}</p>
                   </div>
                 );
               })}
             </div>
 
-            <div className="pt-3 border-t border-slate-100 space-y-3">
-              <h4 className="font-bold text-slate-900 text-xs uppercase font-mono tracking-wider">
-                Campus Drop-off Locations
+            <div className="pt-4 border-t border-[#ECE8E1] dark:border-[#24242C] space-y-3">
+              <h4 className="font-semibold text-zinc-900 dark:text-zinc-100 text-sm">
+                Campus Drop-Off Locations
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {DROP_OFF_POINTS.map((dp) => (
                   <div
                     key={dp.location}
-                    className="p-3.5 rounded-2xl bg-amber-50/50 border border-amber-200/60 space-y-1"
+                    className="p-3.5 rounded-xl bg-[#FAF9F6] dark:bg-[#121216] border border-[#E5E1D8] dark:border-[#272730] space-y-1"
                   >
-                    <div className="flex items-center gap-1.5 font-bold text-slate-900 text-xs">
-                      <MapPin className="w-3.5 h-3.5 text-[#5C0612] shrink-0" />
-                      <span>{dp.location}</span>
-                    </div>
-                    <p className="font-mono text-[10px] text-amber-800 font-medium">{dp.hours}</p>
-                    <p className="text-[11px] text-slate-600 leading-snug pt-0.5">{dp.instructions}</p>
+                    <p className="font-semibold text-zinc-900 dark:text-zinc-100 text-xs">{dp.location}</p>
+                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">{dp.hours}</p>
+                    <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed pt-0.5">
+                      {dp.instructions}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -417,30 +378,21 @@ export default function SupportAndVolunteers({ session }) {
           </div>
 
           {/* Veterinary Fund Card */}
-          <div className="bg-gradient-to-br from-[#5C0612] to-[#3B030B] dark:from-[#211216] dark:to-[#151216] text-white p-5 sm:p-6 rounded-2xl shadow-lg border-2 border-[#D4AF37]/50 dark:border dark:border-[#3A252B] relative overflow-hidden space-y-4">
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <span className="text-[10px] font-mono uppercase tracking-widest text-[#D4AF37] font-semibold block">
-                  Veterinary Care &amp; Emergency Fund
-                </span>
-                <h3 className="text-lg font-black tracking-tight text-white mt-0.5">
-                  Community Donation Account
-                </h3>
-              </div>
-              <span className="px-2.5 py-1 rounded-xl bg-white/10 text-white font-mono text-[10px] font-bold border border-white/20 shrink-0">
-                Verified MDC Channel
-              </span>
+          <div className="bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] p-5 sm:p-6 rounded-xl space-y-4">
+            <div>
+              <h3 className="text-base font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+                Community Donation Account
+              </h3>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed mt-1 max-w-xl">
+                Financial donations directly fund TNR sterilization surgeries, annual anti-rabies vaccinations, wound treatments, and emergency hospitalization for injured campus animals.
+              </p>
             </div>
 
-            <p className="text-stone-200 text-xs leading-relaxed max-w-xl">
-              Financial donations directly fund TNR sterilization surgeries, annual anti-rabies vaccinations, wound treatments, and emergency hospitalization for injured campus animals.
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              <div className="bg-black/30 p-4 rounded-2xl border border-white/10 space-y-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="bg-[#FAF9F6] dark:bg-[#121216] p-4 rounded-xl border border-[#E5E1D8] dark:border-[#272730] space-y-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-mono text-[#D4AF37] uppercase block font-semibold">
-                    GCash Care Account
+                  <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                    GCash Account
                   </span>
                   <button
                     type="button"
@@ -450,28 +402,32 @@ export default function SupportAndVolunteers({ session }) {
                         setTimeout(() => setCopiedGcash(false), 2000);
                       }).catch(() => {});
                     }}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-white transition-colors"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white dark:bg-[#1B1B21] hover:bg-[#F1EFEA] dark:hover:bg-[#23232B] border border-[#E5E1D8] dark:border-[#2C2C36] text-[11px] font-medium text-zinc-700 dark:text-zinc-200 transition-colors"
                     aria-label="Copy GCash number"
                   >
-                    {copiedGcash ? <Check className="w-3 h-3 text-emerald-300" /> : <Copy className="w-3 h-3" />}
+                    {copiedGcash ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3 text-zinc-400" />}
                     <span>{copiedGcash ? 'Copied' : 'Copy'}</span>
                   </button>
                 </div>
-                <p className="font-mono text-base font-black tracking-wider text-white">0917-849-2810</p>
-                <p className="text-[11px] text-stone-300">Task Force Bruno / MDC Coordinator</p>
+                <p className="font-mono text-base font-semibold tracking-wide text-zinc-900 dark:text-zinc-100 tabular-nums">
+                  0917-849-2810
+                </p>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">Task Force Bruno / MDC Coordinator</p>
               </div>
 
-              <div className="bg-black/30 p-4 rounded-2xl border border-white/10 space-y-1">
-                <span className="text-[10px] font-mono text-[#D4AF37] uppercase block font-semibold">
+              <div className="bg-[#FAF9F6] dark:bg-[#121216] p-4 rounded-xl border border-[#E5E1D8] dark:border-[#272730] space-y-1">
+                <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400 block">
                   Receipts &amp; Inquiries
                 </span>
                 <a
                   href="mailto:taskforcebruno@cit.edu"
-                  className="font-sans text-xs font-bold text-white hover:text-[#D4AF37] underline underline-offset-2 inline-block"
+                  className="text-sm font-semibold text-[#6B0F1A] dark:text-[#DFBE6F] hover:underline underline-offset-2 inline-block"
                 >
                   taskforcebruno@cit.edu
                 </a>
-                <p className="text-[11px] text-stone-300">Send transfer screenshots for official acknowledgment</p>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                  Send transfer screenshots for official acknowledgment
+                </p>
               </div>
             </div>
           </div>
@@ -479,24 +435,18 @@ export default function SupportAndVolunteers({ session }) {
 
         {/* Right 5 Cols: Volunteer Sign-up & My Applications */}
         <div className="lg:col-span-5 space-y-5">
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
-            <div className="border-b border-slate-100 pb-3">
-              <div className="flex items-center gap-2">
-                <Users className="w-4 h-4 text-[#5C0612]" />
-                <h3 className="font-bold text-slate-900 text-sm">Join the Volunteer Team</h3>
-              </div>
-              <p className="text-[11px] text-slate-400 mt-0.5">
-                Applications are synced directly to the CIT-U MDC Staff portal for review.
+          <div className="bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl p-5 sm:p-6 space-y-5">
+            <div className="border-b border-[#ECE8E1] dark:border-[#24242C] pb-3.5">
+              <h3 className="font-semibold text-zinc-900 dark:text-zinc-100 text-sm">Join the Volunteer Team</h3>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                Applications are sent directly to the CIT-U MDC Staff portal for review.
               </p>
             </div>
 
             {submitted ? (
-              <div className="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-3 animate-fade-in">
-                <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="w-6 h-6" />
-                </div>
-                <h4 className="font-bold text-emerald-900 text-sm">Volunteer Application Saved</h4>
-                <p className="text-xs text-emerald-700 leading-relaxed">
+              <div className="p-6 rounded-xl bg-[#FAF9F6] dark:bg-[#121216] border border-[#E5E1D8] dark:border-[#272730] text-center space-y-2.5 animate-fade-in">
+                <h4 className="font-semibold text-zinc-900 dark:text-zinc-100 text-sm">Application Submitted</h4>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
                   Your application is now in the MDC Staff review queue. Track its status below or check your CIT-U email for updates.
                 </p>
                 <button
@@ -514,7 +464,7 @@ export default function SupportAndVolunteers({ session }) {
                       notes: '',
                     });
                   }}
-                  className="mt-2 px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold transition-colors"
+                  className="mt-2 px-4 py-2 bg-[#6B0F1A] hover:bg-[#520B13] dark:bg-[#991B2E] dark:hover:bg-[#B02137] text-white rounded-lg text-xs font-medium transition-colors"
                 >
                   Apply for Another Role
                 </button>
@@ -522,23 +472,15 @@ export default function SupportAndVolunteers({ session }) {
             ) : (
               <form onSubmit={handleVolunteerSubmit} className="space-y-3.5">
                 {error && (
-                  <div className="p-3 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl text-xs font-medium">
+                  <div className="p-3 bg-rose-50 border border-rose-200 text-rose-800 rounded-lg text-xs font-medium">
                     {error}
                   </div>
                 )}
 
                 <div>
-                  <div className="flex items-center justify-between mb-1">
-                    <label className="block text-[10px] font-bold uppercase text-slate-600">
-                      Full Name *
-                    </label>
-                    {hasVerifiedName && (
-                      <span className="text-[9px] font-mono text-emerald-700 font-semibold flex items-center gap-1">
-                        <Lock className="w-3 h-3 text-emerald-600" />
-                        Verified Profile
-                      </span>
-                    )}
-                  </div>
+                  <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+                    Full Name *
+                  </label>
                   <input
                     type="text"
                     readOnly={hasVerifiedName}
@@ -546,7 +488,7 @@ export default function SupportAndVolunteers({ session }) {
                     placeholder="e.g. Juan Dela Cruz"
                     value={effectiveVolunteerName}
                     onChange={(e) => setVolunteerForm((prev) => ({ ...prev, name: e.target.value }))}
-                    className={`w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-slate-700 font-semibold text-base sm:text-xs focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 ${
+                    className={`w-full px-3.5 py-2.5 border border-slate-200 rounded-lg text-slate-700 font-medium text-base sm:text-xs focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 ${
                       hasVerifiedName
                         ? 'bg-slate-100 cursor-not-allowed select-none'
                         : 'bg-slate-50 focus:bg-white'
@@ -556,17 +498,9 @@ export default function SupportAndVolunteers({ session }) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <div className="flex items-center justify-between mb-1">
-                      <label className="block text-[10px] font-bold uppercase text-slate-600">
-                        Student ID *
-                      </label>
-                      {hasVerifiedStudentId && (
-                        <span className="text-[9px] font-mono text-emerald-700 font-semibold flex items-center gap-1">
-                          <Lock className="w-3 h-3 text-emerald-600" />
-                          Verified
-                        </span>
-                      )}
-                    </div>
+                    <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+                      Student ID *
+                    </label>
                     <input
                       type="text"
                       readOnly={hasVerifiedStudentId}
@@ -574,38 +508,38 @@ export default function SupportAndVolunteers({ session }) {
                       placeholder="XX-XXXX-XXX"
                       value={volunteerForm.studentId}
                       onChange={handleStudentIdChange}
-                      className={`w-full px-3.5 py-2.5 border border-slate-200 rounded-xl font-mono text-slate-700 font-bold text-base sm:text-xs focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 ${
+                      className={`w-full px-3.5 py-2.5 border border-slate-200 rounded-lg font-mono text-slate-700 font-semibold text-base sm:text-xs focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 ${
                         hasVerifiedStudentId
                           ? 'bg-slate-100 cursor-not-allowed select-none'
                           : 'bg-slate-50 focus:bg-white'
                       }`}
                     />
-                    <span className="text-[9px] text-slate-400 font-mono mt-0.5 block">
+                    <span className="text-[11px] text-zinc-500 mt-1 block">
                       Format: 22-4102-184
                     </span>
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold uppercase text-slate-600 mb-1">
-                      Contact Phone *
+                    <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+                      Contact Number *
                     </label>
                     <input
                       type="tel"
                       required
-                      placeholder="09XXXXXXXXX"
+                      placeholder="09171234567"
                       value={volunteerForm.contactNum}
                       onChange={(e) => setVolunteerForm((prev) => ({ ...prev, contactNum: e.target.value }))}
-                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 focus:bg-white font-mono text-base sm:text-xs"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 focus:bg-white font-mono text-base sm:text-xs"
                     />
-                    <span className="text-[9px] text-slate-400 font-mono mt-0.5 block">
+                    <span className="text-[11px] text-zinc-500 mt-1 block">
                       11-digit PH mobile
                     </span>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold uppercase text-slate-600 mb-1">
-                    Department / Degree Program *
+                  <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+                    Department / Program *
                   </label>
                   <input
                     type="text"
@@ -613,18 +547,18 @@ export default function SupportAndVolunteers({ session }) {
                     placeholder="e.g. BS Information Technology / CCS"
                     value={volunteerForm.program}
                     onChange={(e) => setVolunteerForm((prev) => ({ ...prev, program: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 focus:bg-white text-base sm:text-xs"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 focus:bg-white text-base sm:text-xs"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold uppercase text-slate-600 mb-1">
-                    Preferred Volunteer Role *
+                  <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+                    Preferred Role *
                   </label>
                   <select
                     value={volunteerForm.role}
                     onChange={(e) => setVolunteerForm((prev) => ({ ...prev, role: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 focus:bg-white text-base sm:text-xs font-semibold text-slate-800"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 focus:bg-white text-base sm:text-xs font-medium text-slate-800"
                   >
                     <option value="Feeding Patrol">Campus Daily Feeding Patrol</option>
                     <option value="Clinic Assistant">Clinic &amp; TNR Recovery Assistant</option>
@@ -634,8 +568,8 @@ export default function SupportAndVolunteers({ session }) {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold uppercase text-slate-600 mb-1">
-                    Availability / Free Schedule *
+                  <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+                    Availability *
                   </label>
                   <textarea
                     rows="2"
@@ -643,57 +577,58 @@ export default function SupportAndVolunteers({ session }) {
                     placeholder="e.g. MWF after 4:00 PM, or Saturday mornings"
                     value={volunteerForm.availability}
                     onChange={(e) => setVolunteerForm((prev) => ({ ...prev, availability: e.target.value }))}
-                    className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 focus:bg-white text-base sm:text-xs resize-none"
+                    className="w-full p-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-[#6B0F1A] dark:focus:border-[#DFBE6F] focus:ring-2 focus:ring-[#6B0F1A]/15 focus:bg-white text-base sm:text-xs resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-3 bg-[#5C0612] hover:bg-[#720817] disabled:opacity-60 text-white font-bold rounded-xl shadow-sm transition-colors text-xs uppercase tracking-wider"
+                  className="w-full py-2.5 bg-[#6B0F1A] hover:bg-[#520B13] dark:bg-[#991B2E] dark:hover:bg-[#B02137] disabled:opacity-60 text-white font-semibold rounded-lg transition-colors text-xs"
                 >
-                  {submitting ? 'Submitting Application...' : 'Submit Volunteer Application'}
+                  {submitting ? 'Submitting…' : 'Submit Volunteer Application'}
                 </button>
               </form>
             )}
-
-            <div className="p-3 bg-slate-50 rounded-xl border border-slate-100 text-[10px] text-slate-400 font-mono">
-              Coordinated by Task Force Bruno &amp; CIT-U Medical &amp; Dental Clinic
-            </div>
           </div>
 
           {/* Applicant Self-Service Volunteer Status Tracker */}
           {!loadingApps && myApplications.length > 0 && (
-            <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
-                <span className="font-bold text-slate-900 text-xs flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-[#5C0612]" />
-                  My Volunteer Applications ({myApplications.length})
+            <div className="bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl p-5 space-y-3">
+              <div className="flex items-center justify-between border-b border-[#ECE8E1] dark:border-[#24242C] pb-2.5">
+                <span className="font-semibold text-zinc-900 dark:text-zinc-100 text-sm">
+                  My Volunteer Applications
                 </span>
+                <span className="text-xs font-mono text-zinc-500 tabular-nums">{myApplications.length}</span>
               </div>
 
               <div className="space-y-2.5">
                 {myApplications.map((app) => {
                   const st = app.status || 'Pending';
+                  const dotClass =
+                    st === 'Approved' || st === 'Active'
+                      ? 'bg-emerald-500'
+                      : st === 'Declined' || st === 'Cancelled'
+                      ? 'bg-rose-500'
+                      : 'bg-amber-500';
+                  const textClass =
+                    st === 'Approved' || st === 'Active'
+                      ? 'text-emerald-700 dark:text-emerald-400'
+                      : st === 'Declined' || st === 'Cancelled'
+                      ? 'text-rose-600 dark:text-rose-400'
+                      : 'text-amber-700 dark:text-amber-400';
                   return (
                     <div
                       key={app.application_id}
-                      className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start justify-between gap-2"
+                      className="p-3 rounded-lg bg-[#FAF9F6] dark:bg-[#121216] border border-[#E5E1D8] dark:border-[#272730] flex items-start justify-between gap-2"
                     >
                       <div className="min-w-0">
-                        <p className="font-bold text-slate-900 text-xs">{app.role}</p>
-                        <p className="text-[11px] text-slate-500 mt-0.5 truncate">{app.availability}</p>
+                        <p className="font-semibold text-zinc-900 dark:text-zinc-100 text-xs">{app.role}</p>
+                        <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5 truncate">{app.availability}</p>
                       </div>
                       <div className="flex flex-col items-end gap-1.5 shrink-0">
-                        <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
-                            st === 'Approved' || st === 'Active'
-                              ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                              : st === 'Declined' || st === 'Cancelled'
-                              ? 'bg-rose-50 text-rose-700 border-rose-200'
-                              : 'bg-amber-50 text-amber-800 border-amber-200'
-                          }`}
-                        >
+                        <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${textClass}`}>
+                          <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dotClass}`} aria-hidden="true" />
                           {st}
                         </span>
                         {st === 'Pending' && (
@@ -701,9 +636,9 @@ export default function SupportAndVolunteers({ session }) {
                             type="button"
                             disabled={withdrawingId === app.application_id}
                             onClick={() => handleWithdrawApplication(app.application_id)}
-                            className="text-[10px] font-semibold text-rose-600 hover:underline disabled:opacity-50"
+                            className="text-[11px] font-medium text-rose-600 dark:text-rose-400 hover:underline disabled:opacity-50"
                           >
-                            {withdrawingId === app.application_id ? 'Withdrawing...' : 'Withdraw'}
+                            {withdrawingId === app.application_id ? 'Withdrawing…' : 'Withdraw'}
                           </button>
                         )}
                       </div>
