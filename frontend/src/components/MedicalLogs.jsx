@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import {
-  ShieldCheck,
   User,
   FileText,
   Plus,
@@ -472,24 +471,25 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
 
     if (diffDays < 0) {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[9px] font-bold font-mono bg-rose-50 text-rose-700 border border-rose-200">
-          <span className="w-1.5 h-1.5 rounded-full bg-rose-600" />
-          OVERDUE ({Math.abs(diffDays)}d ago)
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-rose-600 dark:text-rose-400 tabular-nums">
+          <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" aria-hidden="true" />
+          Overdue · {Math.abs(diffDays)}d ago
         </span>
       );
     }
     if (diffDays <= 30) {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[9px] font-bold font-mono bg-amber-50 text-amber-800 border border-amber-200">
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-          DUE SOON ({diffDays}d)
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400 tabular-nums">
+          <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" aria-hidden="true" />
+          Due in {diffDays}d
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[9px] font-bold font-mono bg-emerald-50 text-emerald-700 border border-emerald-200">
-        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-        CURRENT (Due: {dueDateStr})
+      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-200 tabular-nums">
+        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
+        <span>Current</span>
+        <span className="text-zinc-500 dark:text-zinc-400 font-normal">· Due {dueDateStr}</span>
       </span>
     );
   };
@@ -576,7 +576,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
     if (minDays <= 30) {
       return {
         status: 'duesoon',
-        label: `DUE SOON (${minDays}d)`,
+        label: `Due in ${minDays}d`,
         badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
         latestRabies,
         rabiesDays,
@@ -588,7 +588,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
 
     return {
       status: 'uptodate',
-      label: `CURRENT (Due in ${minDays}d)`,
+      label: `Current · Due in ${minDays}d`,
       badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
       latestRabies,
       rabiesDays,
@@ -672,19 +672,14 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
   return (
     <div className="w-full space-y-5 sm:space-y-6 animate-fade-in text-xs text-slate-700 pb-8">
       {/* Top View Switcher */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-sm">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-[#5C0612]/10 border border-[#5C0612]/20 flex items-center justify-center text-[#5C0612] shrink-0">
-            <ShieldCheck className="w-5 h-5" />
-          </div>
-          <div>
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#B69020]">
-              CIT-U Veterinary Registry
-            </span>
-            <h2 className="text-sm sm:text-base font-black text-slate-900 tracking-tight">
-              Clinical Records &amp; Booster Tracker
-            </h2>
-          </div>
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#16161B] p-4 rounded-xl border border-[#E5E1D8] dark:border-[#272730]">
+        <div>
+          <h2 className="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100 tracking-tight">
+            Clinical Records &amp; Booster Tracker
+          </h2>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+            CIT-U veterinary registry, examinations, and vaccination schedules.
+          </p>
         </div>
 
         <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl font-mono text-[11px]">
@@ -751,20 +746,18 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                       {activePet?.pet_id || 'N/A'}
                     </span>
                     <span
-                      className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border ${getVaccinationBadgeStyles(
+                      className={`px-2 py-0.5 rounded-md text-[11px] font-medium border ${getVaccinationBadgeStyles(
                         activePetVaccinationStatus
                       )}`}
                     >
                       {activePetVaccinationStatus}
                     </span>
-                    <span className="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200">
-                      {activePet?.spayed_neutered ? 'TNR Sterilized' : 'Intact'}
+                    <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                      &middot; {activePet?.spayed_neutered ? 'TNR Sterilized' : 'Intact'}
                     </span>
                     {activePetBooster && (
-                      <span
-                        className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border ${activePetBooster.badgeClass}`}
-                      >
-                        {activePetBooster.label}
+                      <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                        &middot; {activePetBooster.label}
                       </span>
                     )}
                   </div>
@@ -886,7 +879,7 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                       type="button"
                       onClick={() => handleTypeChange('Spay / Neuter')}
                       className={`px-2.5 py-1.5 rounded-lg transition-colors ${
-                        medType === 'Spay / Neuter' ? 'bg-purple-700 text-white shadow-sm' : 'text-slate-500 hover:text-purple-700'
+                        medType === 'Spay / Neuter' ? 'bg-[#6B0F1A] text-white dark:bg-[#991B2E]' : 'text-slate-500 hover:text-slate-900'
                       }`}
                     >
                       Spay / Neuter
@@ -1010,38 +1003,38 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                   )}
 
                   {medType === 'Spay / Neuter' && (
-                    <div className="p-3.5 bg-purple-50/70 border border-purple-200 rounded-2xl space-y-3 text-purple-900">
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-purple-200/60 pb-2">
-                        <span className="text-[10px] font-black text-purple-800 font-mono uppercase tracking-wider">
+                    <div className="p-3.5 bg-[#FAF9F6] dark:bg-[#121216] border border-[#E5E1D8] dark:border-[#272730] rounded-xl space-y-3 text-zinc-700 dark:text-zinc-300">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ECE8E1] dark:border-[#24242C] pb-2">
+                        <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
                           TNR Sterilization Surgical Log
                         </span>
-                        <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-purple-200 text-purple-900 font-mono">
-                          UPDATES TNR STATUS
+                        <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                          Updates TNR status
                         </span>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
                         <div>
-                          <label className="block text-[9px] font-bold text-purple-700 uppercase mb-1">
+                          <label className="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1">
                             Surgical Procedure *
                           </label>
                           <select
                             value={spayProcedure}
                             onChange={(e) => setSpayProcedure(e.target.value)}
-                            className="w-full px-2.5 py-2 bg-white border border-purple-200 rounded-lg text-base sm:text-xs font-semibold text-slate-800"
+                            className="w-full px-2.5 py-2 bg-white border border-slate-200 rounded-lg text-base sm:text-xs font-medium text-slate-800"
                           >
                             <option value="Spay (Ovariohysterectomy)">Spay (Ovariohysterectomy — Female)</option>
                             <option value="Neuter (Castration)">Neuter (Castration — Male)</option>
                           </select>
                         </div>
                         <div className="pt-1 sm:pt-4">
-                          <label className="flex items-center gap-2 cursor-pointer select-none bg-white px-3 py-2 rounded-lg border border-purple-200">
+                          <label className="flex items-center gap-2 cursor-pointer select-none bg-white dark:bg-[#16161B] px-3 py-2 rounded-lg border border-[#E5E1D8] dark:border-[#272730]">
                             <input
                               type="checkbox"
                               checked={earTipApplied}
                               onChange={(e) => setEarTipApplied(e.target.checked)}
-                              className="w-4 h-4 accent-purple-700 rounded"
+                              className="w-4 h-4 accent-[#6B0F1A] rounded"
                             />
-                            <span className="text-[11px] font-semibold text-purple-900">
+                            <span className="text-xs font-medium text-zinc-800 dark:text-zinc-200">
                               TNR Ear-Tip Notch Applied
                             </span>
                           </label>
@@ -1279,55 +1272,44 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                       const isIntakeCondLog =
                         (log.notes || '').toLowerCase().includes('[intake medical condition]') ||
                         (log.notes || '').toLowerCase().includes('[condition update]');
+                      const typeLabel = isSpayLog
+                        ? 'Spay / Neuter (TNR)'
+                        : isIntakeCondLog
+                        ? 'Intake / Condition Log'
+                        : log.record_type;
+                      const dotClass =
+                        log.record_type === 'Bite Incident'
+                          ? 'bg-rose-500'
+                          : log.record_type === 'Scratch Incident'
+                          ? 'bg-amber-500'
+                          : isSpayLog
+                          ? 'bg-[#6B0F1A] dark:bg-[#DFBE6F]'
+                          : 'bg-zinc-400';
                       return (
                         <div
                           key={log.record_id}
-                          className={`p-4 rounded-2xl border transition-colors ${
-                            log.record_type === 'Bite Incident'
-                              ? 'bg-rose-50/40 border-rose-200 border-l-4 border-l-rose-600'
-                              : log.record_type === 'Scratch Incident'
-                              ? 'bg-amber-50/40 border-amber-200 border-l-4 border-l-amber-500'
-                              : isSpayLog
-                              ? 'bg-purple-50/40 border-purple-200 border-l-4 border-l-purple-600'
-                              : 'bg-white border-slate-200 border-l-4 border-l-slate-700'
-                          }`}
+                          className="p-4 rounded-xl border border-[#E5E1D8] dark:border-[#272730] bg-[#FAF9F6] dark:bg-[#121216] transition-colors"
                         >
-                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#ECE8E1] dark:border-[#24242C] pb-2.5">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span
-                                className={`px-2 py-0.5 rounded-lg font-mono text-[9px] font-bold uppercase tracking-wider ${
-                                  log.record_type === 'Bite Incident'
-                                    ? 'bg-rose-100 text-rose-800'
-                                    : log.record_type === 'Scratch Incident'
-                                    ? 'bg-amber-100 text-amber-800'
-                                    : isSpayLog
-                                    ? 'bg-purple-100 text-purple-800'
-                                    : isIntakeCondLog
-                                    ? 'bg-indigo-100 text-indigo-800'
-                                    : log.record_type === 'Clinical Treatment'
-                                    ? 'bg-blue-100 text-blue-800'
-                                    : 'bg-slate-100 text-slate-800'
-                                }`}
-                              >
-                                {isSpayLog
-                                  ? 'Spay / Neuter (TNR)'
-                                  : isIntakeCondLog
-                                  ? 'Intake / Condition Log'
-                                  : log.record_type}
+                              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                                <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dotClass}`} aria-hidden="true" />
+                                {typeLabel}
                               </span>
-                              <span className="font-mono text-[10px] text-slate-400">
+                              <span className="text-zinc-300 dark:text-zinc-700" aria-hidden="true">&middot;</span>
+                              <span className="font-mono text-[11px] text-zinc-500 tabular-nums">
                                 {log.log_date}
                               </span>
                             </div>
 
-                            <div className="text-[10px] font-mono text-slate-500 flex flex-wrap items-center gap-3">
+                            <div className="text-[11px] text-zinc-500 flex flex-wrap items-center gap-3">
                               {log.weight_at_log && log.weight_at_log !== 'N/A' && (
-                                <span>
-                                  Weight: <strong className="text-slate-800">{log.weight_at_log}</strong>
+                                <span className="tabular-nums">
+                                  Weight: <strong className="font-mono text-zinc-800 dark:text-zinc-200 font-semibold">{log.weight_at_log}</strong>
                                 </span>
                               )}
                               <span>
-                                Clinician: <strong className="text-slate-800">{log.veterinarian || 'Staff Vet'}</strong>
+                                Clinician: <strong className="text-zinc-800 dark:text-zinc-200 font-medium">{log.veterinarian || 'Staff Vet'}</strong>
                               </span>
                               {log.record_id && (
                                 <button
@@ -1344,9 +1326,9 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                                       veterinarian: log.veterinarian || '',
                                     });
                                   }}
-                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 font-sans font-semibold transition-colors"
+                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-[#E5E1D8] dark:border-[#2C2C36] bg-white dark:bg-[#1B1B21] hover:bg-[#F1EFEA] dark:hover:bg-[#23232B] text-zinc-700 dark:text-zinc-200 font-medium transition-colors"
                                 >
-                                  <Edit3 className="w-3 h-3" />
+                                  <Edit3 className="w-3 h-3" strokeWidth={1.75} aria-hidden="true" />
                                   <span>Edit</span>
                                 </button>
                               )}
@@ -1354,30 +1336,30 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                           </div>
 
                           <div className="py-2.5 space-y-2">
-                            <p className="text-slate-800 text-xs whitespace-pre-line leading-relaxed">
+                            <p className="text-zinc-800 dark:text-zinc-200 text-xs whitespace-pre-line leading-relaxed">
                               {log.notes}
                             </p>
 
                             {log.medication_prescribed && log.medication_prescribed !== 'None' && (
-                              <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-200/60 flex items-start gap-2 text-[11px]">
-                                <span className="font-bold text-slate-600 font-mono text-[10px] uppercase shrink-0 pt-0.5">
+                              <div className="p-2.5 bg-white dark:bg-[#16161B] rounded-lg border border-[#E5E1D8] dark:border-[#272730] flex items-start gap-2 text-xs">
+                                <span className="font-semibold text-zinc-500 dark:text-zinc-400 shrink-0">
                                   Rx:
                                 </span>
-                                <span className="text-slate-800 font-medium">{log.medication_prescribed}</span>
+                                <span className="text-zinc-800 dark:text-zinc-200 font-medium">{log.medication_prescribed}</span>
                               </div>
                             )}
                           </div>
 
                           {log.next_followup_date && (
-                            <div
-                              className={`mt-2 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] ${
-                                isIncident ? 'text-rose-700' : 'text-blue-700'
-                              }`}
-                            >
-                              <span className="font-bold">
-                                {isIncident ? 'QUARANTINE RELEASE / RECHECK:' : 'SCHEDULED RECHECK:'}
+                            <div className="mt-2 pt-2.5 border-t border-[#ECE8E1] dark:border-[#24242C] flex flex-wrap items-center justify-between gap-2 text-xs">
+                              <span
+                                className={`font-medium ${
+                                  isIncident ? 'text-rose-600 dark:text-rose-400' : 'text-zinc-500 dark:text-zinc-400'
+                                }`}
+                              >
+                                {isIncident ? 'Quarantine release / recheck' : 'Scheduled recheck'}
                               </span>
-                              <span className="font-black px-2 py-0.5 rounded bg-white border border-slate-200 shadow-sm">
+                              <span className="font-mono font-medium text-zinc-900 dark:text-zinc-100 tabular-nums">
                                 {log.next_followup_date}
                               </span>
                             </div>
@@ -1394,11 +1376,10 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
             <div className="lg:col-span-5 space-y-5">
               <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm text-left space-y-4">
                 <div className="border-b border-slate-100 pb-3">
-                  <h3 className="text-sm font-black text-slate-900 tracking-tight flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-[#5C0612]" />
+                  <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 tracking-tight">
                     Record Vaccination
                   </h3>
-                  <p className="text-[11px] text-slate-400 mt-0.5">
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
                     Log administered vaccines, lot numbers, and upcoming booster dates.
                   </p>
                 </div>
@@ -1551,16 +1532,16 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                     {vaccineLogs.map((vac, idx) => (
                       <div
                         key={vac.log_id || vac.vaccine_id || vac.id || idx}
-                        className="p-3.5 bg-slate-50/70 border border-slate-200/80 rounded-2xl hover:bg-white transition-colors space-y-2 shadow-sm"
+                        className="p-3.5 bg-[#FAF9F6] dark:bg-[#121216] border border-[#E5E1D8] dark:border-[#272730] rounded-xl space-y-2.5"
                       >
                         <div className="flex flex-wrap justify-between items-start gap-2">
                           <div>
-                            <h4 className="font-bold text-slate-900 text-xs">{vac.vaccine_name}</h4>
-                            <span className="text-[10px] font-mono text-slate-500">
-                              Given: {vac.administered_date}
+                            <h4 className="font-semibold text-zinc-900 dark:text-zinc-100 text-xs">{vac.vaccine_name}</h4>
+                            <span className="text-[11px] font-mono text-zinc-500 tabular-nums">
+                              Given {vac.administered_date}
                             </span>
                           </div>
-                          <div className="flex items-center gap-1.5">
+                          <div className="flex items-center gap-2">
                             {getVaccineDueBadge(vac.next_due_date)}
                             {vac.log_id && (
                               <button
@@ -1578,24 +1559,24 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
                                   });
                                 }}
                                 aria-label="Edit vaccination log"
-                                className="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-amber-50 hover:border-amber-300 text-slate-600 hover:text-amber-900 transition-colors"
+                                className="p-1.5 rounded-md bg-white dark:bg-[#1B1B21] border border-[#E5E1D8] dark:border-[#2C2C36] hover:bg-[#F1EFEA] dark:hover:bg-[#23232B] text-zinc-600 dark:text-zinc-300 transition-colors"
                               >
-                                <Edit3 className="w-3 h-3" />
+                                <Edit3 className="w-3 h-3" strokeWidth={1.75} aria-hidden="true" />
                               </button>
                             )}
                           </div>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-2 text-[10px] font-mono text-slate-500 pt-1 border-t border-slate-200/50">
+                        <div className="grid grid-cols-2 gap-2 text-[11px] text-zinc-500 pt-2 border-t border-[#ECE8E1] dark:border-[#24242C]">
                           <div>
-                            Lot: <strong className="text-slate-700">{vac.batch_lot_number || 'N/A'}</strong>
+                            Lot: <strong className="font-mono text-zinc-800 dark:text-zinc-200 font-medium">{vac.batch_lot_number || 'N/A'}</strong>
                           </div>
                           <div>
-                            Weight: <strong className="text-slate-700">{vac.weight_at_vaccination || 'N/A'}</strong>
+                            Weight: <strong className="font-mono text-zinc-800 dark:text-zinc-200 font-medium tabular-nums">{vac.weight_at_vaccination || 'N/A'}</strong>
                           </div>
                           <div className="col-span-2">
                             Clinician:{' '}
-                            <strong className="text-slate-700 font-sans">
+                            <strong className="text-zinc-800 dark:text-zinc-200 font-medium">
                               {vac.administered_by || 'MDC Staff'}
                             </strong>
                           </div>
@@ -1629,70 +1610,61 @@ export default function MedicalLogs({ pets = [], onRefresh }) {
             </div>
           )}
 
-          {/* Metrics Row */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            <div className="bg-rose-50/70 border border-rose-200 rounded-2xl p-4 sm:p-5 shadow-sm text-left">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-rose-800">
-                  Overdue
-                </span>
-                <span className="w-2.5 h-2.5 rounded-full bg-rose-600" />
-              </div>
-              <div className="mt-2 flex items-baseline gap-1.5">
-                <span className="text-2xl sm:text-3xl font-black text-rose-950 font-mono">
+          {/* Architectural Metrics Strip */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-[#E5E1D8] dark:divide-[#272730] bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl overflow-hidden">
+            <div className="p-4 sm:p-5 text-left">
+              <span className="text-xs text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" aria-hidden="true" />
+                Overdue
+              </span>
+              <div className="mt-1.5 flex items-baseline gap-1.5">
+                <span className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
                   {matrixStats.overdue}
                 </span>
-                <span className="text-[11px] font-bold text-rose-700">Animals</span>
+                <span className="text-xs text-zinc-500">animals</span>
               </div>
-              <p className="text-[11px] text-rose-700/80 mt-1">Priority booster needed (RA 9482)</p>
+              <p className="text-[11px] text-zinc-500 mt-0.5">Priority booster needed (RA 9482)</p>
             </div>
 
-            <div className="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 sm:p-5 shadow-sm text-left">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-800">
-                  Due Soon
-                </span>
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
-              </div>
-              <div className="mt-2 flex items-baseline gap-1.5">
-                <span className="text-2xl sm:text-3xl font-black text-amber-950 font-mono">
+            <div className="p-4 sm:p-5 text-left">
+              <span className="text-xs text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" aria-hidden="true" />
+                Due Soon
+              </span>
+              <div className="mt-1.5 flex items-baseline gap-1.5">
+                <span className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
                   {matrixStats.dueSoon}
                 </span>
-                <span className="text-[11px] font-bold text-amber-700">&le; 30 Days</span>
+                <span className="text-xs text-zinc-500">&le; 30 days</span>
               </div>
-              <p className="text-[11px] text-amber-700/80 mt-1">Upcoming booster renewal</p>
+              <p className="text-[11px] text-zinc-500 mt-0.5">Upcoming booster renewal</p>
             </div>
 
-            <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 sm:p-5 shadow-sm text-left">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-800">
-                  Up to Date
-                </span>
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-              </div>
-              <div className="mt-2 flex items-baseline gap-1.5">
-                <span className="text-2xl sm:text-3xl font-black text-emerald-950 font-mono">
+            <div className="p-4 sm:p-5 text-left">
+              <span className="text-xs text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
+                Up to Date
+              </span>
+              <div className="mt-1.5 flex items-baseline gap-1.5">
+                <span className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
                   {matrixStats.upToDate}
                 </span>
-                <span className="text-[11px] font-bold text-emerald-700">Animals</span>
+                <span className="text-xs text-zinc-500">animals</span>
               </div>
-              <p className="text-[11px] text-emerald-700/80 mt-1">Active rabies &amp; core coverage</p>
+              <p className="text-[11px] text-zinc-500 mt-0.5">Active rabies &amp; core coverage</p>
             </div>
 
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm text-left">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
-                  Total Tracked
-                </span>
-                <span className="text-[10px] font-mono font-bold text-[#5C0612]">CIT-U</span>
-              </div>
-              <div className="mt-2 flex items-baseline gap-1.5">
-                <span className="text-2xl sm:text-3xl font-black text-slate-900 font-mono">
+            <div className="p-4 sm:p-5 text-left">
+              <span className="text-xs text-zinc-500 dark:text-zinc-400 block">
+                Total Tracked
+              </span>
+              <div className="mt-1.5 flex items-baseline gap-1.5">
+                <span className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
                   {pets.length}
                 </span>
-                <span className="text-[11px] font-bold text-slate-600">Registered</span>
+                <span className="text-xs text-zinc-500">registered</span>
               </div>
-              <p className="text-[11px] text-slate-500 mt-1">Campus animal registry</p>
+              <p className="text-[11px] text-zinc-500 mt-0.5">Campus animal registry</p>
             </div>
           </div>
 
