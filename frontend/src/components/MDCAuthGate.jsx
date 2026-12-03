@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { ShieldOff } from 'lucide-react';
 import { isStaffSession } from '../lib/auth';
 
 export default function MDCAuthGate({ session, onRedirectToNewsfeed, children }) {
@@ -27,17 +26,16 @@ export default function MDCAuthGate({ session, onRedirectToNewsfeed, children })
         aria-labelledby="mdc-auth-denied-title"
         className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fade-in"
       >
-        <div className="bg-white rounded-2xl shadow-2xl border border-rose-200 p-6 max-w-sm w-full text-center space-y-3 animate-scale-up">
-          <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center mx-auto">
-            <ShieldOff className="w-6 h-6" />
+        <div className="bg-white dark:bg-[#1B1B22] rounded-xl shadow-2xl border border-[#E5E1D8] dark:border-[#2E2E38] p-6 max-w-sm w-full text-left space-y-2.5 animate-scale-up">
+          <div className="flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" aria-hidden="true" />
+            <h3 id="mdc-auth-denied-title" className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              Access Denied: MDC Personnel Only
+            </h3>
           </div>
-          <h3 id="mdc-auth-denied-title" className="text-base font-bold text-slate-900">
-            Access Denied
-          </h3>
-          <p className="text-xs text-rose-800 font-semibold bg-rose-50 p-2.5 rounded-xl border border-rose-200">
-            Access Denied: MDC Personnel Only
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+            This portal is restricted to verified CIT-U Medical-Dental Clinic staff. Redirecting you to the campus portal…
           </p>
-          <p className="text-xs text-slate-500">Redirecting you to the campus portal...</p>
         </div>
       </div>
     );

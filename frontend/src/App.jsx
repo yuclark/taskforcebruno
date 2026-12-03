@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
-import { AlertCircle, CheckCircle2, Clock, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import Login from './components/Login';
 import Register from './components/Register';
 import MDCAuthGate from './components/MDCAuthGate';
@@ -441,26 +441,23 @@ export default function App() {
         className="fixed top-4 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-[120] flex justify-center pointer-events-none"
       >
         {toast?.text && (
-          <div
-            className={`pointer-events-auto max-w-md w-full sm:w-auto px-4 py-3 rounded-xl shadow-xl border flex items-center gap-3 text-xs font-semibold animate-fade-in ${
-              toast.type === 'error'
-                ? 'bg-rose-950 text-white border-rose-500/40'
-                : toast.type === 'success'
-                ? 'bg-emerald-950 text-white border-emerald-500/40'
-                : 'bg-slate-900 text-white border-slate-700'
-            }`}
-          >
-            {toast.type === 'success' ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-300 shrink-0" aria-hidden="true" />
-            ) : (
-              <AlertCircle className="w-4 h-4 text-rose-300 shrink-0" aria-hidden="true" />
-            )}
+          <div className="pointer-events-auto max-w-md w-full sm:w-auto pl-3.5 pr-2 py-2.5 rounded-lg shadow-lg border border-[#E5E1D8] dark:border-[#2E2E38] bg-white dark:bg-[#1B1B22] text-zinc-900 dark:text-zinc-100 flex items-center gap-2.5 text-xs font-medium animate-fade-in">
+            <span
+              className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                toast.type === 'error'
+                  ? 'bg-rose-500'
+                  : toast.type === 'success'
+                  ? 'bg-emerald-500'
+                  : 'bg-zinc-400'
+              }`}
+              aria-hidden="true"
+            />
             <span className="flex-1 leading-snug">{toast.text}</span>
             <button
               type="button"
               onClick={() => setToast(null)}
               aria-label="Dismiss notification"
-              className="p-1.5 rounded-lg hover:bg-white/10 text-white/70 hover:text-white transition-colors shrink-0"
+              className="p-1.5 rounded-md hover:bg-[#F1EFEA] dark:hover:bg-[#272730] text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors shrink-0"
             >
               <X className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
@@ -479,16 +476,13 @@ export default function App() {
           <div
             ref={idleDialogRef}
             tabIndex={-1}
-            className="bg-white border border-slate-200 rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4 animate-scale-up overscroll-contain focus:outline-none"
+            className="bg-white dark:bg-[#1B1B22] border border-[#E5E1D8] dark:border-[#2E2E38] rounded-xl max-w-sm w-full p-6 shadow-2xl text-left space-y-4 animate-scale-up overscroll-contain focus:outline-none"
           >
-            <div className="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center mx-auto">
-              <Clock className="w-5 h-5" aria-hidden="true" />
-            </div>
             <div>
-              <h3 id="idle-warning-title" className="text-base font-bold text-slate-900">
+              <h3 id="idle-warning-title" className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
                 Session Expiring Soon
               </h3>
-              <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1.5 leading-relaxed">
                 For campus device security, you will be automatically signed out in{' '}
                 <strong className="font-mono tabular-nums text-[#6B0F1A] dark:text-[#DFBE6F]">{idleWarningSeconds}s</strong> due to inactivity.
               </p>
@@ -497,14 +491,14 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => handleLogout('You have signed out.', 'info')}
-                className="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-lg text-xs tfb-press"
+                className="flex-1 py-2.5 bg-[#F1EFEA] dark:bg-[#23232B] hover:bg-[#E5E1D8] dark:hover:bg-[#2C2C36] text-zinc-700 dark:text-zinc-200 font-medium rounded-lg text-xs tfb-press"
               >
                 Sign Out
               </button>
               <button
                 type="button"
                 onClick={handleDismissIdleWarning}
-                className="flex-1 py-2.5 bg-[#6B0F1A] hover:bg-[#520B13] text-white font-semibold rounded-lg text-xs shadow-sm tfb-press"
+                className="flex-1 py-2.5 bg-[#6B0F1A] hover:bg-[#520B13] dark:bg-[#991B2E] dark:hover:bg-[#B02137] text-white font-semibold rounded-lg text-xs tfb-press"
               >
                 Stay Signed In
               </button>
