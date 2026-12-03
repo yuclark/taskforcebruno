@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import jsQR from 'jsqr';
-import { Camera, Image as ImageIcon, QrCode, Search, X } from 'lucide-react';
+import { Camera, Image as ImageIcon, Search, X } from 'lucide-react';
 import { extractPetIdFromQr } from '../lib/qr';
 import { useDialogFocus } from '../lib/useDialogFocus';
 
@@ -244,18 +244,13 @@ export default function CollarQRScanner({ onScanSuccess, onClose }) {
       >
         {/* Header */}
         <div className="bg-[#580B15] dark:bg-[#141113] text-white px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between border-b border-white/10 dark:border-[#24242C] shrink-0">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-[#DFBE6F] shrink-0">
-              <QrCode className="w-4 h-4" aria-hidden="true" />
-            </div>
-            <div className="min-w-0">
-              <span className="text-[11px] font-medium text-[#E5C97B] block">
-                Public Passport Lookup
-              </span>
-              <h3 id="collar-scanner-title" className="text-sm font-bold truncate">
-                Scan Collar QR Tag
-              </h3>
-            </div>
+          <div className="min-w-0">
+            <span className="text-[11px] font-medium text-[#E5C97B] block">
+              Public Passport Lookup
+            </span>
+            <h3 id="collar-scanner-title" className="text-sm font-semibold truncate">
+              Scan Collar QR Tag
+            </h3>
           </div>
           {onClose && (
             <button
@@ -298,8 +293,8 @@ export default function CollarQRScanner({ onScanSuccess, onClose }) {
             )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <label className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 bg-[#5C0612] hover:bg-[#42040B] text-white rounded-xl text-xs font-semibold cursor-pointer transition-colors">
-                <Camera className="w-4 h-4 text-[#D4AF37]" />
+              <label className="inline-flex items-center justify-center gap-2 h-10 px-3.5 bg-[#6B0F1A] hover:bg-[#520B13] dark:bg-[#991B2E] dark:hover:bg-[#B02137] text-white rounded-lg text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap">
+                <Camera className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 <span>Take Photo</span>
                 <input
                   type="file"
@@ -310,9 +305,9 @@ export default function CollarQRScanner({ onScanSuccess, onClose }) {
                 />
               </label>
 
-              <label className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 bg-amber-50 hover:bg-amber-100 text-[#5C0612] border border-[#D4AF37]/60 rounded-xl text-xs font-semibold cursor-pointer transition-colors">
-                <ImageIcon className="w-4 h-4" />
-                <span>Upload QR Photo from Gallery</span>
+              <label className="inline-flex items-center justify-center gap-2 h-10 px-3.5 bg-white dark:bg-[#1B1B21] hover:bg-[#F1EFEA] dark:hover:bg-[#23232B] text-zinc-800 dark:text-zinc-100 border border-[#E5E1D8] dark:border-[#2C2C36] rounded-lg text-xs font-medium cursor-pointer transition-colors whitespace-nowrap">
+                <ImageIcon className="w-4 h-4 text-zinc-500 dark:text-zinc-400 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                <span>Upload from Gallery</span>
                 <input
                   type="file"
                   accept="image/*"
@@ -324,19 +319,19 @@ export default function CollarQRScanner({ onScanSuccess, onClose }) {
           </div>
 
           {/* Manual Tag Lookup */}
-          <form onSubmit={handleManualLookup} className="pt-3 border-t border-slate-100 flex gap-2">
+          <form onSubmit={handleManualLookup} className="pt-3 border-t border-[#ECE8E1] dark:border-[#24242C] flex gap-2">
             <input
               type="text"
               value={manualTagId}
               onChange={(e) => setManualTagId(e.target.value)}
               placeholder="Tag ID (e.g. PET-001)"
-              className="flex-1 min-w-0 px-3.5 py-2.5 text-base sm:text-xs rounded-xl border border-slate-200 uppercase placeholder:normal-case font-mono focus:outline-none focus:ring-2 focus:ring-[#5C0612]/25 focus:border-[#5C0612]"
+              className="flex-1 min-w-0 px-3.5 py-2.5 text-base sm:text-xs rounded-lg border border-slate-200 uppercase placeholder:normal-case font-mono focus:outline-none focus:ring-2 focus:ring-[#5C0612]/25 focus:border-[#5C0612]"
             />
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#5C0612] hover:bg-[#42040B] text-white text-xs font-semibold rounded-xl transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#6B0F1A] hover:bg-[#520B13] dark:bg-[#991B2E] dark:hover:bg-[#B02137] text-white text-xs font-semibold rounded-lg transition-colors shrink-0"
             >
-              <Search className="w-3.5 h-3.5" />
+              <Search className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
               <span>Lookup</span>
             </button>
           </form>
