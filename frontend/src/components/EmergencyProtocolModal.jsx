@@ -1,8 +1,5 @@
 import { useState, useEffect } from 'react';
-import {
-  AlertTriangle,
-  X,
-} from 'lucide-react';
+import { X } from 'lucide-react';
 import { useDialogFocus } from '../lib/useDialogFocus';
 
 export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToReport }) {
@@ -98,66 +95,67 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
           {/* TAB 1: IMMEDIATE FIRST AID */}
           {activeTab === 'first_aid' && (
             <div className="space-y-4 animate-fade-in">
-              <div className="p-4 bg-rose-50/80 border border-rose-200 rounded-xl flex items-start gap-3">
-                <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
-                <div>
-                  <h3 className="text-sm font-bold text-rose-950">
+              <div className="p-4 bg-[#FAF9F6] dark:bg-[#121216] border border-[#E5E1D8] dark:border-[#272730] rounded-xl space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" aria-hidden="true" />
+                  <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                     The Critical 15-Minute Rule
                   </h3>
-                  <p className="text-xs text-rose-800 mt-0.5 leading-relaxed">
-                    Immediate wound cleansing with soap and running water for at least <strong>15 continuous minutes</strong> removes up to <strong>90% of the rabies viral load</strong> before it binds to nerve endings.
-                  </p>
                 </div>
+                <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed pl-3.5">
+                  Immediate wound cleansing with soap and running water for at least{' '}
+                  <strong className="text-zinc-900 dark:text-zinc-200 font-semibold">15 continuous minutes</strong> removes up to{' '}
+                  <strong className="text-zinc-900 dark:text-zinc-200 font-semibold">90% of the rabies viral load</strong> before it binds to nerve endings.
+                </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-                <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
+                <div className="bg-white dark:bg-[#16161B] p-4 rounded-xl border border-[#E5E1D8] dark:border-[#272730] space-y-2">
                   <span className="text-[11px] font-mono font-semibold text-zinc-400 block">01</span>
-                  <h4 className="font-bold text-slate-900 text-xs">Flush Immediately</h4>
-                  <p className="text-[11px] text-slate-500 leading-relaxed">
+                  <h4 className="font-semibold text-zinc-900 dark:text-zinc-100 text-xs">Flush Immediately</h4>
+                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
                     Hold the bitten or scratched area under gentle running water. Lather thoroughly with antibacterial or laundry soap for a full 15 minutes.
                   </p>
                 </div>
 
-                <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
+                <div className="bg-white dark:bg-[#16161B] p-4 rounded-xl border border-[#E5E1D8] dark:border-[#272730] space-y-2">
                   <span className="text-[11px] font-mono font-semibold text-zinc-400 block">02</span>
-                  <h4 className="font-bold text-slate-900 text-xs">Apply Antiseptic</h4>
-                  <p className="text-[11px] text-slate-500 leading-relaxed">
+                  <h4 className="font-semibold text-zinc-900 dark:text-zinc-100 text-xs">Apply Antiseptic</h4>
+                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
                     Disinfect with Povidone-Iodine (Betadine) or 70% ethyl/isopropyl alcohol. Leave the wound open to air or loosely covered with sterile gauze.
                   </p>
                 </div>
 
-                <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
+                <div className="bg-white dark:bg-[#16161B] p-4 rounded-xl border border-[#E5E1D8] dark:border-[#272730] space-y-2">
                   <span className="text-[11px] font-mono font-semibold text-zinc-400 block">03</span>
-                  <h4 className="font-bold text-slate-900 text-xs">Report &amp; Proceed to Clinic</h4>
-                  <p className="text-[11px] text-slate-500 leading-relaxed">
+                  <h4 className="font-semibold text-zinc-900 dark:text-zinc-100 text-xs">Report &amp; Proceed to Clinic</h4>
+                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
                     Proceed directly to the CIT-U Medical &amp; Dental Clinic (GLE Building) for tetanus toxoid evaluation and anti-rabies vaccine (ARV) referral.
                   </p>
                 </div>
               </div>
 
               {/* Prohibited Actions */}
-              <div className="p-4 bg-amber-50/80 border border-amber-200 rounded-xl space-y-3">
-                <h4 className="font-bold text-amber-950 text-xs">
-                  Strictly Prohibited Actions (Unsafe Folk Practices)
-                </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-[11px] text-amber-900">
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-600 mt-1.5 shrink-0" />
-                    <p><strong>Do not suck or squeeze the wound:</strong> Squeezing forces viral particles deeper into capillary beds.</p>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-600 mt-1.5 shrink-0" />
-                    <p><strong>Do not apply garlic, coins, or battery acid (&ldquo;Tandok&rdquo;):</strong> Scientifically ineffective and risks severe secondary sepsis.</p>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-600 mt-1.5 shrink-0" />
-                    <p><strong>Do not cauterize or burn tissue:</strong> Damages lymphatic tissue and worsens wound necrosis.</p>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-600 mt-1.5 shrink-0" />
-                    <p><strong>Do not harm or discard the animal:</strong> Containment is essential for the mandatory 14-day observation period.</p>
-                  </div>
+              <div className="p-4 bg-[#FAF9F6] dark:bg-[#121216] border border-[#E5E1D8] dark:border-[#272730] rounded-xl space-y-3">
+                <div className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" aria-hidden="true" />
+                  <h4 className="font-semibold text-zinc-900 dark:text-zinc-100 text-xs">
+                    Prohibited Actions (Unsafe Folk Practices)
+                  </h4>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-xs text-zinc-600 dark:text-zinc-400">
+                  <p>
+                    <strong className="text-zinc-900 dark:text-zinc-200 font-medium">Do not suck or squeeze the wound:</strong> Squeezing forces viral particles deeper into capillary beds.
+                  </p>
+                  <p>
+                    <strong className="text-zinc-900 dark:text-zinc-200 font-medium">Do not apply garlic, coins, or battery acid (&ldquo;Tandok&rdquo;):</strong> Scientifically ineffective and risks severe secondary sepsis.
+                  </p>
+                  <p>
+                    <strong className="text-zinc-900 dark:text-zinc-200 font-medium">Do not cauterize or burn tissue:</strong> Damages lymphatic tissue and worsens wound necrosis.
+                  </p>
+                  <p>
+                    <strong className="text-zinc-900 dark:text-zinc-200 font-medium">Do not harm or discard the animal:</strong> Containment is essential for the mandatory 14-day observation period.
+                  </p>
                 </div>
               </div>
             </div>
@@ -270,56 +268,60 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
           {/* TAB 3: 14-DAY OBSERVATION PROTOCOL */}
           {activeTab === 'quarantine' && (
             <div className="space-y-4 animate-fade-in">
-              <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
-                <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded-md bg-[#5C0612] text-[#D4AF37] text-[10px] font-bold uppercase tracking-wide">
-                    RA 9482 Mandate
-                  </span>
-                  <h4 className="text-xs font-bold text-slate-900">
-                    Why the 14-Day Observation Period is Mandatory
-                  </h4>
-                </div>
-                <p className="text-xs text-slate-600">
-                  Under the <strong>Philippine Anti-Rabies Act of 2007 (RA 9482)</strong> and WHO guidelines, an animal shedding the rabies virus in its saliva will exhibit clinical symptoms within 10 to 14 days of transmission.
+              <div className="p-4 bg-[#FAF9F6] dark:bg-[#121216] rounded-xl border border-[#E5E1D8] dark:border-[#272730] space-y-1.5">
+                <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 block">
+                  RA 9482 · Anti-Rabies Act of 2007
+                </span>
+                <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  Why the 14-Day Observation Period is Mandatory
+                </h4>
+                <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  Under the <strong className="text-zinc-900 dark:text-zinc-200 font-medium">Philippine Anti-Rabies Act of 2007 (RA 9482)</strong> and WHO guidelines, an animal shedding the rabies virus in its saliva will exhibit clinical symptoms within 10 to 14 days of transmission.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="p-3.5 bg-emerald-50/70 border border-emerald-200 rounded-xl space-y-1">
-                  <div className="flex items-center gap-2 text-emerald-900">
+                <div className="p-4 bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl space-y-1.5">
+                  <div className="flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
-                    <h5 className="font-bold text-xs">If Animal Remains Healthy after 14 Days</h5>
+                    <h5 className="font-semibold text-xs text-zinc-900 dark:text-zinc-100">
+                      If Animal Remains Healthy after 14 Days
+                    </h5>
                   </div>
-                  <p className="text-[11px] text-emerald-800">
-                    The animal did <strong>not</strong> have communicable rabies at the time of contact. The victim&apos;s subsequent vaccine series may be adjusted per physician guidance.
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    The animal did <strong className="text-zinc-900 dark:text-zinc-200 font-medium">not</strong> have communicable rabies at the time of contact. The victim&apos;s subsequent vaccine series may be adjusted per physician guidance.
                   </p>
                 </div>
 
-                <div className="p-3.5 bg-rose-50/70 border border-rose-200 rounded-xl space-y-1">
-                  <div className="flex items-center gap-2 text-rose-900">
+                <div className="p-4 bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl space-y-1.5">
+                  <div className="flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" aria-hidden="true" />
-                    <h5 className="font-bold text-xs">If Animal Shows Symptoms or Dies</h5>
+                    <h5 className="font-semibold text-xs text-zinc-900 dark:text-zinc-100">
+                      If Animal Shows Symptoms or Dies
+                    </h5>
                   </div>
-                  <p className="text-[11px] text-rose-800">
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
                     The victim must complete Post-Exposure Prophylaxis (PEP) immediately, including Rabies Immunoglobulin (RIG), and specimens must be submitted for laboratory FAT testing.
                   </p>
                 </div>
               </div>
 
-              <div className="bg-white p-4 rounded-xl border border-slate-200">
-                <h5 className="font-bold text-slate-900 text-xs mb-3">Clinical Warning Signs During 14-Day Confinement</h5>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left font-medium text-[11px]">
-                  <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-                    <span className="text-slate-700 leading-snug block">Hydrophobia / Refusing Water</span>
+              <div className="bg-white dark:bg-[#16161B] p-4 rounded-xl border border-[#E5E1D8] dark:border-[#272730]">
+                <h5 className="font-semibold text-zinc-900 dark:text-zinc-100 text-xs mb-3">
+                  Clinical Warning Signs During 14-Day Confinement
+                </h5>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left font-medium text-xs">
+                  <div className="p-3 rounded-lg bg-[#FAF9F6] dark:bg-[#121216] border border-[#E5E1D8] dark:border-[#272730]">
+                    <span className="text-zinc-700 dark:text-zinc-300 leading-snug block">Hydrophobia / Refusing Water</span>
                   </div>
-                  <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-                    <span className="text-slate-700 leading-snug block">Excessive Hypersalivation</span>
+                  <div className="p-3 rounded-lg bg-[#FAF9F6] dark:bg-[#121216] border border-[#E5E1D8] dark:border-[#272730]">
+                    <span className="text-zinc-700 dark:text-zinc-300 leading-snug block">Excessive Hypersalivation</span>
                   </div>
-                  <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-                    <span className="text-slate-700 leading-snug block">Unprovoked Erratic Aggression</span>
+                  <div className="p-3 rounded-lg bg-[#FAF9F6] dark:bg-[#121216] border border-[#E5E1D8] dark:border-[#272730]">
+                    <span className="text-zinc-700 dark:text-zinc-300 leading-snug block">Unprovoked Erratic Aggression</span>
                   </div>
-                  <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-                    <span className="text-slate-700 leading-snug block">Hind Leg Paralysis / Stumbling</span>
+                  <div className="p-3 rounded-lg bg-[#FAF9F6] dark:bg-[#121216] border border-[#E5E1D8] dark:border-[#272730]">
+                    <span className="text-zinc-700 dark:text-zinc-300 leading-snug block">Hind Leg Paralysis / Stumbling</span>
                   </div>
                 </div>
               </div>
@@ -328,44 +330,53 @@ export default function EmergencyProtocolModal({ isOpen, onClose, onNavigateToRe
 
           {/* TAB 4: EXPOSURE CATEGORIES */}
           {activeTab === 'faqs' && (
-            <div className="space-y-4 animate-fade-in">
-              <h4 className="font-bold text-slate-900 text-xs">
+            <div className="space-y-3 animate-fade-in">
+              <h4 className="font-semibold text-zinc-900 dark:text-zinc-100 text-xs">
                 WHO / DOH Rabies Exposure Classification Matrix
               </h4>
 
-              <div className="space-y-2.5">
-                <div className="p-3.5 rounded-2xl border border-slate-200 bg-white">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="font-bold text-slate-900 text-xs">Category I: Low / No Risk</span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">
+              <div className="rounded-xl border border-[#E5E1D8] dark:border-[#272730] bg-white dark:bg-[#16161B] divide-y divide-[#ECE8E1] dark:divide-[#24242C]">
+                <div className="p-4 space-y-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-semibold text-zinc-900 dark:text-zinc-100 text-xs">
+                      Category I · Low / No Risk
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                      <span className="w-1.5 h-1.5 rounded-full bg-zinc-400 shrink-0" aria-hidden="true" />
                       No PEP Required
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
                     Touching or feeding campus pets; licks on intact, unbroken skin without lesions. Wash thoroughly with soap and water.
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-2xl border border-amber-200 bg-amber-50/50">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="font-bold text-amber-900 text-xs">Category II: Moderate Risk</span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 border border-amber-300">
+                <div className="p-4 space-y-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-semibold text-zinc-900 dark:text-zinc-100 text-xs">
+                      Category II · Moderate Risk
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400">
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" aria-hidden="true" />
                       Vaccine Required
                     </span>
                   </div>
-                  <p className="text-[11px] text-amber-900">
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
                     Minor scratches or abrasions without bleeding; nibbling of uncovered skin. Immediate 15-min wash + anti-rabies vaccine regimen.
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-2xl border border-rose-200 bg-rose-50/50">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="font-bold text-rose-900 text-xs">Category III: Severe / High Risk</span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-rose-100 text-rose-800 border border-rose-300">
+                <div className="p-4 space-y-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-semibold text-zinc-900 dark:text-zinc-100 text-xs">
+                      Category III · Severe / High Risk
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-rose-700 dark:text-rose-400">
+                      <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" aria-hidden="true" />
                       RIG + Vaccine Required
                     </span>
                   </div>
-                  <p className="text-[11px] text-rose-900">
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
                     Single or multiple transdermal bites or scratches; licks on broken skin; contamination of mucous membranes. Requires immediate wash, Rabies Immunoglobulin (RIG), and full vaccine schedule.
                   </p>
                 </div>
