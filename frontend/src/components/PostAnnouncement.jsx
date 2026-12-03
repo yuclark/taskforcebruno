@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Image as ImageIcon, Heart, MessageCircle, X } from 'lucide-react';
+import UserAvatar from './UserAvatar';
 import { apiPost } from '../lib/api';
 import { compressImageFile } from '../lib/imageCompression';
 import { getUserDisplayName, getUserInitials } from '../lib/auth';
@@ -122,9 +123,14 @@ export default function PostAnnouncement({ session }) {
         <div className="lg:col-span-7 bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl p-4 sm:p-6 text-left">
           <form onSubmit={handlePublish} className="space-y-4">
             <div className="flex items-center gap-3 border-b border-[#ECE8E1] dark:border-[#24242C] pb-4">
-              <div className="w-10 h-10 rounded-xl bg-[#5C0612] text-[#D4AF37] flex items-center justify-center font-semibold text-xs shrink-0">
-                {staffInitials}
-              </div>
+              <UserAvatar
+                src={session?.avatar_url}
+                initials={staffInitials}
+                name={staffName}
+                size="lg"
+                roundedClass="rounded-xl"
+                fallbackClassName="bg-[#5C0612] text-[#D4AF37]"
+              />
               <div className="min-w-0">
                 <p className="font-semibold text-zinc-900 dark:text-zinc-100 text-xs truncate">{staffName}</p>
                 <span className="text-[11px] text-zinc-500 block mt-0.5 truncate">
@@ -207,9 +213,14 @@ export default function PostAnnouncement({ session }) {
           <div className="bg-white dark:bg-[#16161B] border border-[#E5E1D8] dark:border-[#272730] rounded-xl p-5 space-y-4">
             <div className="flex items-center justify-between border-b border-[#ECE8E1] dark:border-[#24242C] pb-3">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-[#5C0612] text-[#D4AF37] flex items-center justify-center font-semibold text-xs shrink-0">
-                  {staffInitials}
-                </div>
+                <UserAvatar
+                  src={session?.avatar_url}
+                  initials={staffInitials}
+                  name={staffName}
+                  size="md"
+                  roundedClass="rounded-full"
+                  fallbackClassName="bg-[#5C0612] text-[#D4AF37]"
+                />
                 <div>
                   <div className="flex items-center gap-1.5 flex-wrap text-xs">
                     <span className="font-semibold text-zinc-900 dark:text-zinc-100">{staffName}</span>
